@@ -67,6 +67,31 @@
   .venue-site-btn:hover, .venue-site-btn:focus-visible { background:#14293d; border-color:#14293d; color:#fff; }
   .venue-site-btn:focus-visible { outline:3px solid #e0a526; outline-offset:2px; }
   /* Venue cards: anchor targets and landing highlight */
+  /* Letter buttons: jump to venues by starting letter (By Venue tab) */
+  .alpha-bar { flex:1 1 100%; display:flex; flex-wrap:wrap; gap:.22rem; align-items:center; padding-top:.45rem; border-top:1px solid var(--line); }
+  .alpha-bar[hidden] { display:none; }
+  .alpha-bar .alpha-label { font-size:.8rem; color:var(--muted); margin-right:.2rem; }
+  .alpha-btn { font:inherit; font-size:.84rem; font-weight:650; line-height:1; min-width:1.85rem; height:1.85rem; padding:0 .3rem; border:1px solid #1d5f73; border-radius:6px; background:#fff; color:#1d5f73; cursor:pointer; transition:background .12s, color .12s; }
+  .tools .alpha-btn:hover { background:#14293d; border-color:#14293d; color:#fff; }
+  .alpha-btn:focus-visible { outline:3px solid #e0a526; outline-offset:1px; }
+  .tools .alpha-btn:disabled, .tools .alpha-btn:disabled:hover { background:#e8eef3; border-color:#d3dde5; color:#9aa8b4; cursor:default; }
+  /* + / - button next to the event count of a multi-date venue */
+  .counts .venue-expand-btn { display:inline-flex; align-items:center; justify-content:center; vertical-align:middle; margin:0 0 0 .45rem; min-width:2.85rem; padding:.14rem .55rem; font-family:Arial, Helvetica, sans-serif; font-size:.82rem; font-weight:700; line-height:1.2; border:1px solid #1d5f73; border-radius:999px; background:#fff; color:#1d5f73; cursor:pointer; transition:background .12s, color .12s, border-color .12s; }
+  .counts .venue-expand-btn:hover, .counts .venue-expand-btn:focus-visible { background:#14293d; border-color:#14293d; color:#fff; }
+  .counts .venue-expand-btn:focus-visible { outline:3px solid #e0a526; outline-offset:2px; }
+  .card-side { margin-left:auto; display:flex; flex-direction:column; align-items:flex-end; justify-content:space-between; align-self:stretch; gap:.3rem; }
+  .card-side .counts { margin-left:0; }
+  button.top-btn { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; min-width:2.85rem; padding:.14rem .55rem; font:inherit; font-size:.74rem; font-weight:650; letter-spacing:.02em; line-height:1.2; white-space:nowrap; border:1px solid #1d5f73; border-radius:999px; background:#fff; color:#1d5f73; cursor:pointer; transition:background .12s, color .12s, border-color .12s; }
+  button.top-btn:hover, button.top-btn:focus-visible { background:#14293d; border-color:#14293d; color:#fff; }
+  button.top-btn:focus-visible { outline:3px solid #e0a526; outline-offset:2px; }
+  @media (max-width:600px) {
+    .tools { position:static; }
+    .alpha-bar { flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:thin; padding-bottom:.2rem; }
+    .alpha-bar .alpha-label { flex:0 0 auto; white-space:nowrap; }
+    .alpha-btn { flex:0 0 auto; min-width:1.95rem; height:2rem; font-size:.82rem; }
+    details.card.venue[id], .area-block { scroll-margin-top:.75rem; }
+    .card-side { flex-basis:100%; margin-left:1.5rem; flex-direction:row; align-items:center; justify-content:space-between; }
+  }
   details.card.venue[id] { scroll-margin-top:7.5rem; }
   details.card.venue.venue-flash > summary { animation: venue-flash 2.2s ease-out; }
   @keyframes venue-flash { 0% { background:#fff0b3; box-shadow:inset 0 0 0 2px #e0a526; } 60% { background:#fff7d6; box-shadow:inset 0 0 0 2px rgba(224,165,38,.5); } 100% { background:transparent; box-shadow:none; } }
@@ -875,6 +900,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button type="button" id="collapse">Collapse all</button>
       <button type="button" id="reset">Reset</button>
     </div>
+    <div class="alpha-bar" id="alpha-bar" role="group" aria-label="Jump to venues by starting letter" hidden><span class="alpha-label" aria-hidden="true">Jump to:</span><button type="button" class="alpha-btn" data-letter="A" aria-label="Jump to venues starting with A">A</button><button type="button" class="alpha-btn" data-letter="B" aria-label="Jump to venues starting with B">B</button><button type="button" class="alpha-btn" data-letter="C" aria-label="Jump to venues starting with C">C</button><button type="button" class="alpha-btn" data-letter="D" aria-label="Jump to venues starting with D">D</button><button type="button" class="alpha-btn" data-letter="E" aria-label="Jump to venues starting with E">E</button><button type="button" class="alpha-btn" data-letter="F" aria-label="Jump to venues starting with F">F</button><button type="button" class="alpha-btn" data-letter="G" aria-label="Jump to venues starting with G">G</button><button type="button" class="alpha-btn" data-letter="H" aria-label="Jump to venues starting with H">H</button><button type="button" class="alpha-btn" data-letter="I" aria-label="Jump to venues starting with I">I</button><button type="button" class="alpha-btn" data-letter="J" aria-label="Jump to venues starting with J">J</button><button type="button" class="alpha-btn" data-letter="K" aria-label="Jump to venues starting with K">K</button><button type="button" class="alpha-btn" data-letter="L" aria-label="Jump to venues starting with L">L</button><button type="button" class="alpha-btn" data-letter="M" aria-label="Jump to venues starting with M">M</button><button type="button" class="alpha-btn" data-letter="N" aria-label="Jump to venues starting with N">N</button><button type="button" class="alpha-btn" data-letter="O" aria-label="Jump to venues starting with O">O</button><button type="button" class="alpha-btn" data-letter="P" aria-label="Jump to venues starting with P">P</button><button type="button" class="alpha-btn" data-letter="Q" aria-label="Jump to venues starting with Q">Q</button><button type="button" class="alpha-btn" data-letter="R" aria-label="Jump to venues starting with R">R</button><button type="button" class="alpha-btn" data-letter="S" aria-label="Jump to venues starting with S">S</button><button type="button" class="alpha-btn" data-letter="T" aria-label="Jump to venues starting with T">T</button><button type="button" class="alpha-btn" data-letter="U" aria-label="Jump to venues starting with U">U</button><button type="button" class="alpha-btn" data-letter="V" aria-label="Jump to venues starting with V">V</button><button type="button" class="alpha-btn" data-letter="W" aria-label="Jump to venues starting with W">W</button><button type="button" class="alpha-btn" data-letter="X" aria-label="Jump to venues starting with X">X</button><button type="button" class="alpha-btn" data-letter="Y" aria-label="Jump to venues starting with Y">Y</button><button type="button" class="alpha-btn" data-letter="Z" aria-label="Jump to venues starting with Z">Z</button></div>
     <p class="result" id="result" aria-live="polite"></p>
   </div>
   <main id="list" role="tabpanel" aria-labelledby="tab-venue"><p class="empty">Loading photos&hellip;</p></main>
@@ -1567,6 +1593,38 @@ svg.leaflet-image-layer.leaflet-interactive path {
    "lon": -82.5056426,
    "mapped": true,
    "coord_source": "Nominatim house/POI level; US Census cross-check"
+  },
+  "Blue Dolphin Cafe": {
+   "area": "st-armands-lido",
+   "address": "470 John Ringling Blvd, Sarasota, FL 34236",
+   "lat": 27.3188282,
+   "lon": -82.5759804,
+   "mapped": true,
+   "coord_source": "Nominatim POI node \"Blue Dolphin Cafe\" 470 John Ringling Blvd (ArcGIS point address 14 m, US Census 35 m)"
+  },
+  "Deep Lagoon Seafood & Oyster House": {
+   "area": "osprey-casey-key",
+   "address": "482 Blackburn Point Road, Osprey, FL 34229",
+   "lat": 27.180846,
+   "lon": -82.4918541,
+   "mapped": true,
+   "coord_source": "Nominatim POI way \"Deep Lagoon Seafood and Oyster House\" 482 Blackburn Point Rd (OSM building way 1462619726 center 3 m away; ArcGIS point address 101 m, US Census 131 m)"
+  },
+  "GROVE": {
+   "area": "lakewood-ranch",
+   "address": "10670 Boardwalk Loop, Lakewood Ranch, FL 34202",
+   "lat": 27.3934312,
+   "lon": -82.4362151,
+   "mapped": true,
+   "coord_source": "Nominatim POI node \"GROVE - Restaurant - Patio - Ballroom\" 10670 Boardwalk Loop (ArcGIS point address 7 m, US Census 33 m)"
+  },
+  "Hyde Park Prime Steakhouse": {
+   "area": "downtown-sarasota",
+   "address": "35 South Lemon Avenue, Sarasota, FL 34236",
+   "lat": 27.3361387,
+   "lon": -82.5405495,
+   "mapped": true,
+   "coord_source": "Restaurant Finder geocode cache (restaurant geocode_cache: nominatim+census)"
   }
  }
 }</script>
@@ -2610,6 +2668,18 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "pathname": "Meetup/Bowling/2025/PXL_20251008_002926393~2.jpg"
   },
   {
+    "id": "1eoMIKQeToNafnYM_oSE1858h3jr8MZbm",
+    "date": "2025-04-26",
+    "venue_id": 105,
+    "pathname": "Meetup/Breackfast/Blue Dolphin/PXL_20250426_124015020~2.jpg"
+  },
+  {
+    "id": "1ZZwn6f-c83jNu3KAiJ9T0YkRrR_ySipl",
+    "date": "2025-05-24",
+    "venue_id": 105,
+    "pathname": "Meetup/Breackfast/Blue Dolphin/PXL_20250524_132218030.jpg"
+  },
+  {
     "id": "1g33gYAsn-TUsu1789TQnE2RM7DSrtalW",
     "date": "2026-03-05",
     "venue_id": 92,
@@ -2736,6 +2806,24 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "pathname": "Meetup/Buffet city/2024/Screenshot_20250220-113741~3.png"
   },
   {
+    "id": "1sBHpGbbC6euU_9V16kOHeXt-CeVTkUoX",
+    "date": "2025-01-22",
+    "venue_id": 8,
+    "pathname": "Meetup/Buffet city/2025/IMG_20250122_124652~2.jpg"
+  },
+  {
+    "id": "1MFGJotAfODkX4159gntEG5pCcjRRFzvy",
+    "date": "2025-03-19",
+    "venue_id": 8,
+    "pathname": "Meetup/Buffet city/2025/PXL_20250319_164747586~2.jpg"
+  },
+  {
+    "id": "1q5sQs9TaZYgXMvP6htA2oadVit0bLsII",
+    "date": "2025-04-16",
+    "venue_id": 8,
+    "pathname": "Meetup/Buffet city/2025/PXL_20250416_162316262~2.jpg"
+  },
+  {
     "id": "1WonSTc94qpWqeeQ-OtD4tZ5NkmObsCcp",
     "date": "2025-05-21",
     "venue_id": 8,
@@ -2754,10 +2842,28 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "pathname": "Meetup/Buffet city/2025/PXL_20250709_160801124~2.jpg"
   },
   {
+    "id": "1tiy_0aSkMalBW4QnTnA7nRTzeSNCdFRF",
+    "date": "2025-08-06",
+    "venue_id": 8,
+    "pathname": "Meetup/Buffet city/2025/PXL_20250806_163858277~2.jpg"
+  },
+  {
+    "id": "119NwYNFpV6-fruQNqM48QFmunp_1TCE7",
+    "date": "2025-08-13",
+    "venue_id": 8,
+    "pathname": "Meetup/Buffet city/2025/PXL_20250813_161703628~2 (1).jpg"
+  },
+  {
     "id": "1jDzLZXBJQGtLy7NQSsa5Sx_bLp6_tLSn",
     "date": "2025-08-13",
     "venue_id": 8,
     "pathname": "Meetup/Buffet city/2025/PXL_20250813_161703628~2.jpg"
+  },
+  {
+    "id": "12WcC_8gQC_Zx-qY2XLT-iwF6HZR2WiSq",
+    "date": "2025-08-20",
+    "venue_id": 8,
+    "pathname": "Meetup/Buffet city/2025/PXL_20250820_162629256~2.jpg"
   },
   {
     "id": "1co6WLmlN8-ALMJcqteDzrVEJn8fjDO3Y",
@@ -2772,10 +2878,22 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "pathname": "Meetup/Buffet city/2025/PXL_20251008_163716115~2.jpg"
   },
   {
+    "id": "1Jrn9LX_F4dAIRbvFscQ0_hJ_VLpVAhbn",
+    "date": "2025-12-03",
+    "venue_id": 8,
+    "pathname": "Meetup/Buffet city/2025/PXL_20251203_171823910~2.jpg"
+  },
+  {
     "id": "1ORXz0KLVZziPVlaD6e313QY7z1dgxSfw",
     "date": "2025-12-31",
     "venue_id": 8,
     "pathname": "Meetup/Buffet city/2025/PXL_20251231_175648362~2.jpg"
+  },
+  {
+    "id": "1ynNcs02ZLVWfQbeRT2ku9V1EaMt2tZax",
+    "date": "2025-02-20",
+    "venue_id": 8,
+    "pathname": "Meetup/Buffet city/2025/Screenshot_20250220-113741~3.png"
   },
   {
     "id": "1P8eCUhQpLpZy69dB4AAk3ISAxeLVJ87T",
@@ -3082,6 +3200,24 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "date": "2025-01-17",
     "venue_id": 15,
     "pathname": "Meetup/Casey Key resort/2025 Jan/IMG_8049~2.JPG"
+  },
+  {
+    "id": "1rcfE0wg0ctVrBq17H2VpLeQXvTR65kFY",
+    "date": "2025-06-30",
+    "venue_id": 15,
+    "pathname": "Meetup/Casey Key resort/2025 June/highres_528826148.jpg"
+  },
+  {
+    "id": "1kP3sfiYXWRVxxQ_mowweBYnD736i16fG",
+    "date": "2025-06-30",
+    "venue_id": 15,
+    "pathname": "Meetup/Casey Key resort/2025 June/highres_528826149~2.jpg"
+  },
+  {
+    "id": "1ozFMSKniaViXWhkkwXtGzsLKtRbUsAjs",
+    "date": "2025-06-30",
+    "venue_id": 15,
+    "pathname": "Meetup/Casey Key resort/2025 June/highres_528826560~2.jpg"
   },
   {
     "id": "1aM0Y4IPq4v-N-0LsD6sVU_tQoM92ZXdt",
@@ -5064,6 +5200,24 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "pathname": "Meetup/Concerts /Jimmy Buffett /PXL_20250619_230528276.MP~2.jpg"
   },
   {
+    "id": "1Oh_Y82lFsaMcZuWGQ_ggiqzRm9rA9Idl",
+    "date": "2025-04-12",
+    "venue_id": 74,
+    "pathname": "Meetup/Croissant crawl /PXL_20250412_130233838~2.jpg"
+  },
+  {
+    "id": "1J2YFRkMkoPHguqka5_SA9Rk3EMdtpAVH",
+    "date": "2025-04-12",
+    "venue_id": 74,
+    "pathname": "Meetup/Croissant crawl /PXL_20250412_130305867~2.jpg"
+  },
+  {
+    "id": "1EKeVLeY6ECxkK2utRY-5VCPARDad5jGp",
+    "date": "2025-04-12",
+    "venue_id": 74,
+    "pathname": "Meetup/Croissant crawl /PXL_20250412_130325562~2.jpg"
+  },
+  {
     "id": "1r2cbCHXYdxMwCMH1QmipkSZN2UAWdyon",
     "date": "2025-05-10",
     "venue_id": 74,
@@ -5074,6 +5228,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "date": "2025-06-07",
     "venue_id": 74,
     "pathname": "Meetup/Croissant crawl /PXL_20250607_121846972~2.jpg"
+  },
+  {
+    "id": "1iqQA4O8IaRlShq7JZckaAzQxaKlaID6T",
+    "date": "2025-06-07",
+    "venue_id": 74,
+    "pathname": "Meetup/Croissant crawl /PXL_20250607_160529778~2.jpg"
   },
   {
     "id": "1r-ckmcak8x3G6Ur-K3FdwZk5E-JehmFS",
@@ -5092,6 +5252,18 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "date": "2025-09-06",
     "venue_id": 74,
     "pathname": "Meetup/Croissant crawl /PXL_20250906_133540628.MP~3.jpg"
+  },
+  {
+    "id": "1SkGsIH7bXwzo8iYER85J787aWS_L-cOs",
+    "date": "2025-10-18",
+    "venue_id": 74,
+    "pathname": "Meetup/Croissant crawl /PXL_20251018_125145099~2.jpg"
+  },
+  {
+    "id": "1hcUeFz9Q0NfCLFPHWfDLauS2rmSRs9KZ",
+    "date": "2025-11-29",
+    "venue_id": 74,
+    "pathname": "Meetup/Croissant crawl /PXL_20251129_144152173~2.jpg"
   },
   {
     "id": "12VZxVoXB-OvjzYRZ8KEEiSJd1GugWp89",
@@ -5278,6 +5450,18 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "date": "2024-10-16",
     "venue_id": 19,
     "pathname": "Meetup/Der Dutchman/PXL_20241016_164914658~2.jpg"
+  },
+  {
+    "id": "1hRRoKonWO0414ZVQgGgpFzZJLbHVGNVd",
+    "date": "2025-01-15",
+    "venue_id": 19,
+    "pathname": "Meetup/Der Dutchman/PXL_20250115_173749355~2.jpg"
+  },
+  {
+    "id": "1Jr_CLH8Jgp7ZS4bUGWJ7PvawpRndTgLd",
+    "date": "2025-01-15",
+    "venue_id": 19,
+    "pathname": "Meetup/Der Dutchman/PXL_20250115_173749355~3.jpg"
   },
   {
     "id": "1TabbrBG8j_NfjeAm0gDLdTvGrIBxtnE1",
@@ -5926,6 +6110,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "date": "2025-12-14",
     "venue_id": 4,
     "pathname": "Meetup/Dinner/Bevardi's Salute/2025 Christmas /Screenshot_20251214-092016~3.png"
+  },
+  {
+    "id": "14UAhEQIQAc5o-Oz6mLmMw71EKlGBTrwe",
+    "date": "2024-12-31",
+    "venue_id": 4,
+    "pathname": "Meetup/Dinner/Bevardi's Salute/PXL_20250101_032555221.MP~3.jpg"
   },
   {
     "id": "1llKCBMU9X_UQwE1UpRIUtetDMZw5XTaM",
@@ -7044,16 +7234,46 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "pathname": "Meetup/Dinner/Conners/IMG_20260619_213510~2.jpg"
   },
   {
+    "id": "1C_qR00x364A7kPW0K1kbC5SZgSWW-PwN",
+    "date": "2025-08-03",
+    "venue_id": 106,
+    "pathname": "Meetup/Dinner/Deep Lagoon/PXL_20250803_235151094~2.jpg"
+  },
+  {
     "id": "1pI1lOvFjcdhuUGDWpJyP0liitnpJca8O",
     "date": "2026-08-11",
     "venue_id": 95,
     "pathname": "Meetup/Dinner/Fuzzys/PXL_20260811_215642042~2.jpg"
   },
   {
+    "id": "1SfS3HT4kKm7i6dNjTdHSTLaJbxWVYXL3",
+    "date": "2025-02-11",
+    "venue_id": 107,
+    "pathname": "Meetup/Dinner/gROVE/PXL_20250212_000024121~2.jpg"
+  },
+  {
+    "id": "1UTvgONXmVIbQHeFKWJ2XKwqfsHJklO_h",
+    "date": "2025-01-02",
+    "venue_id": 28,
+    "pathname": "Meetup/Dinner/Heritage oaks/IMG_20250102_162537.jpg"
+  },
+  {
     "id": "1Mv-fQkxLehTzpnbCQXtVCgwaQzotB18k",
     "date": "2024-10-03",
     "venue_id": 28,
     "pathname": "Meetup/Dinner/Heritage oaks/PXL_20241003_230148334~2.jpg"
+  },
+  {
+    "id": "1NsJB63_KtX6ZEgHyTEa9L4Ryi1Angxjs",
+    "date": "2025-04-13",
+    "venue_id": 28,
+    "pathname": "Meetup/Dinner/Heritage oaks/PXL_20250413_233502665~2.jpg"
+  },
+  {
+    "id": "14MIKuceTUfD1gvnUpfXld5cSlhwCtwjY",
+    "date": "2025-03-12",
+    "venue_id": 108,
+    "pathname": "Meetup/Dinner/Hyde pARK/PXL_20250313_004733590~2.jpg"
   },
   {
     "id": "1ZYny8ciuybryAhT72JWYk59sW0wvBjU4",
@@ -7846,6 +8066,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "date": "2024-10-14",
     "venue_id": 56,
     "pathname": "Meetup/Dinner/Patricks/Oct 2024/PXL_20241015_000427832.PORTRAIT~2.jpg"
+  },
+  {
+    "id": "1BwInVqtwtUmlMr_qKYPkC-cqurRdLkwz",
+    "date": "2025-06-19",
+    "venue_id": 56,
+    "pathname": "Meetup/Dinner/Patricks/PXL_20250619_213922785.jpg"
   },
   {
     "id": "158zgHelJMBe25uEKv4BWRbOezS_uvZwT",
@@ -14322,6 +14548,30 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "pathname": "Meetup/Marina Jack's /2025 July - cruise /PXL_20250801_003139116~2.jpg"
   },
   {
+    "id": "1YzvuCdf2S18KxjEujjTE6K5KQMp8m5iu",
+    "date": "2025-11-29",
+    "venue_id": 44,
+    "pathname": "Meetup/Marina Jack's /2025 November/PXL_20251129_222526825~3.jpg"
+  },
+  {
+    "id": "1PnPOdjHNs3uKs4SmAbBhcQJjjyC0oq8n",
+    "date": "2025-11-29",
+    "venue_id": 44,
+    "pathname": "Meetup/Marina Jack's /2025 November/PXL_20251129_222559073~2.jpg"
+  },
+  {
+    "id": "1uSFTmUIU-iEwRhH-6MNLNVWdkcL9dN7_",
+    "date": "2025-11-29",
+    "venue_id": 44,
+    "pathname": "Meetup/Marina Jack's /2025 November/PXL_20251129_222640823~2.jpg"
+  },
+  {
+    "id": "1vzsT2_5e9lmzkI5q3oGB0GKnlyqiPjWo",
+    "date": "2025-11-29",
+    "venue_id": 44,
+    "pathname": "Meetup/Marina Jack's /2025 November/PXL_20251129_222735011.MP~2.jpg"
+  },
+  {
     "id": "1VBta57VZVbnO6lmtB1uN4DiXuuckbVKh",
     "date": "2026-01-01",
     "venue_id": 44,
@@ -16050,6 +16300,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "pathname": "Meetup/Mattisons/2026/October 30/PXL_20261030_010353424~2.jpg"
   },
   {
+    "id": "1Wrw_0LLRLih7Cy4XWybeCVA5kZDAcuzI",
+    "date": "2025-10-20",
+    "venue_id": 49,
+    "pathname": "Meetup/Mattisons/PXL_20251021_011718333~2.jpg"
+  },
+  {
     "id": "1q_VECBZq0iSIxaFKJif8rtQSSKRWujpT",
     "date": "2026-09-27",
     "venue_id": 97,
@@ -16094,103 +16350,103 @@ svg.leaflet-image-layer.leaflet-interactive path {
   {
     "id": "1MfodYMW23owTd6-pMBXB8rAsBn6CyMdQ",
     "date": "2024-04-21",
-    "venue_id": 83,
+    "venue_id": 109,
     "pathname": "Meetup/Nick's b'day /2024/20240421180412_IMG_6212~2.JPG"
   },
   {
     "id": "1MeNq4cEt9NXkiPUIiWGDjQnALgLnVD74",
     "date": "2024-04-21",
-    "venue_id": 83,
+    "venue_id": 109,
     "pathname": "Meetup/Nick's b'day /2024/20240421180437_IMG_6215~2.JPG"
   },
   {
     "id": "1MkXV53ou6lzx4Rg6RFapy-7y0bJt0aXf",
     "date": "2024-04-21",
-    "venue_id": 83,
+    "venue_id": 109,
     "pathname": "Meetup/Nick's b'day /2024/20240421180513_IMG_6219~2.JPG"
   },
   {
     "id": "1MJQwD7D6jVMaLs5C1xKFuOJ4KUT3KXGY",
     "date": "2024-04-21",
-    "venue_id": 83,
+    "venue_id": 109,
     "pathname": "Meetup/Nick's b'day /2024/20240421180514_IMG_6221~2.JPG"
   },
   {
     "id": "1MlWT6Vj3NIXoOlmQ8mDxS4xyj6f-Gn9B",
     "date": "2024-04-21",
-    "venue_id": 83,
+    "venue_id": 109,
     "pathname": "Meetup/Nick's b'day /2024/20240421180514_IMG_6221~3.JPG"
   },
   {
     "id": "1MLqB6sRTGjE9gcXiAH67fuQmZf5hCcOj",
     "date": "2024-04-21",
-    "venue_id": 83,
+    "venue_id": 109,
     "pathname": "Meetup/Nick's b'day /2024/20240421180514_IMG_6221~4.JPG"
   },
   {
     "id": "1MJ4XGtyYhxk1Wzy82YRFv63gyjTRzSmU",
     "date": "2024-04-21",
-    "venue_id": 83,
+    "venue_id": 109,
     "pathname": "Meetup/Nick's b'day /2024/20240421180539_IMG_6223~2.JPG"
   },
   {
     "id": "1MI6AZyQIbyXSJWlc3QriX-_v9uRspIvv",
     "date": "2024-04-21",
-    "venue_id": 83,
+    "venue_id": 109,
     "pathname": "Meetup/Nick's b'day /2024/20240421180555_IMG_6226~2.JPG"
   },
   {
     "id": "1Mlq2XIv1i2oPRKFkt5n-H1PspoSdnKFs",
     "date": "2024-04-21",
-    "venue_id": 83,
+    "venue_id": 109,
     "pathname": "Meetup/Nick's b'day /2024/20240421180555_IMG_6226~3.JPG"
   },
   {
     "id": "1MOjRWG5VMc2JEzWbo74AbCuDjW4fbxrA",
     "date": "2024-04-21",
-    "venue_id": 83,
+    "venue_id": 109,
     "pathname": "Meetup/Nick's b'day /2024/20240421180612_IMG_6227~2.JPG"
   },
   {
     "id": "1Mn4Vh_C0uJXLaYN-LsE_jg3YEisVv4dn",
     "date": "2024-04-21",
-    "venue_id": 83,
+    "venue_id": 109,
     "pathname": "Meetup/Nick's b'day /2024/20240421180622_IMG_6230~3.JPG"
   },
   {
     "id": "1McHkeiPhKsBLSvB6krTx8i7mYmun40D1",
     "date": "2024-04-21",
-    "venue_id": 83,
+    "venue_id": 109,
     "pathname": "Meetup/Nick's b'day /2024/20240421180735_IMG_6238~2.JPG"
   },
   {
     "id": "1M_vLclGYkgehu8ifxhN62e4oe5jUQyLP",
     "date": "2024-04-21",
-    "venue_id": 83,
+    "venue_id": 109,
     "pathname": "Meetup/Nick's b'day /2024/20240421180756_IMG_6242~2.JPG"
   },
   {
     "id": "1MaOW3gsFoyZkjss1fcNTKTO2p8586b8n",
     "date": "2024-04-21",
-    "venue_id": 83,
+    "venue_id": 109,
     "pathname": "Meetup/Nick's b'day /2024/20240421180756_IMG_6242~3.JPG"
   },
   {
     "id": "1MczZgBFq7dg5Dg-9EiJ3N1RnOdwjHvrT",
     "date": "2024-04-21",
-    "venue_id": 83,
+    "venue_id": 109,
     "pathname": "Meetup/Nick's b'day /2024/20240421180918_IMG_6243~2.JPG"
   },
   {
     "id": "1Md8c7t6SuPk27iFgp94vME9pP9kjgK7a",
     "date": "2024-04-21",
-    "venue_id": 83,
+    "venue_id": 109,
     "pathname": "Meetup/Nick's b'day /2024/20240421181027_IMG_6252~2.JPG"
   },
   {
     "id": "1MmjXicT-0E1_4oGpnLyN2LTDL0wf9gVf",
     "date": "2024-04-21",
-    "venue_id": 83,
+    "venue_id": 109,
     "pathname": "Meetup/Nick's b'day /2024/20240421181053_IMG_6255~2.JPG"
   },
   {
@@ -21708,6 +21964,18 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "pathname": "Meetup/Stottlemyers /2025 May 4/PXL_20250504_212506945.PORTRAIT~2.jpg"
   },
   {
+    "id": "1bbfzJ67Wl2xSMySkxV-aw7vH4paTXN7s",
+    "date": "2025-09-15",
+    "venue_id": 63,
+    "pathname": "Meetup/Stottlemyers /2025 September/FB_IMG_1757922891834.jpg"
+  },
+  {
+    "id": "1X_dYgn0wG6LqabbAJ_vixGNt9aExzKZk",
+    "date": "2025-09-15",
+    "venue_id": 63,
+    "pathname": "Meetup/Stottlemyers /2025 September/FB_IMG_1757922916967.jpg"
+  },
+  {
     "id": "1pyP6xUudKpuBRJ5jVyJ_qEhxgTin0nAk",
     "date": "2026-08-27",
     "venue_id": 63,
@@ -21736,6 +22004,210 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "date": "2026-11-08",
     "venue_id": 63,
     "pathname": "Meetup/Stottlemyers /2026 November /PXL_20261108_223542786.MP~4.jpg"
+  },
+  {
+    "id": "1tu_XENXBfp1OKIIUd1YNCle0lC7OgWcq",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /IMG-20251202-WA0019.jpg"
+  },
+  {
+    "id": "1orohuzmJdoZt-xOIX02xHIVLrW1-0nNn",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251201_232816366.MP~2.jpg"
+  },
+  {
+    "id": "1F7qY8RGHYv727JBciN0sDez5S7ImvGSH",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251201_232926117~2.jpg"
+  },
+  {
+    "id": "1ZJQ2b805Zr0d6LGBYVds-4uAhd8HOQmm",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251201_233058213~3.jpg"
+  },
+  {
+    "id": "1HKRBQTQrM19mlxfmea_rEraHPjsIzSjR",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251201_233112168~3.jpg"
+  },
+  {
+    "id": "1BwmZcKyqKWebrDimChINWXopXbdjrPA2",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251201_233126048.MP~2.jpg"
+  },
+  {
+    "id": "1NwAMq1l_t6dDU7xQ704_KFOZbkStCHnK",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251201_233235741~3.jpg"
+  },
+  {
+    "id": "1DT8z-T_7_A0tEvj24r0ZZ69gnNrmI2Ms",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251201_233247870~3.jpg"
+  },
+  {
+    "id": "1lnCSVH8t7LKXunQkHMXFVJ0GEZvsJq2a",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251201_233338448~3.jpg"
+  },
+  {
+    "id": "13Rey6CJI5XCCLKXrbC5ILCaMO9bvYoS3",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251201_233426856.MP~3.jpg"
+  },
+  {
+    "id": "1xwr2sB1PbaqSYgX2mDIaFOSP9MmUFWZv",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251201_233442215~3.jpg"
+  },
+  {
+    "id": "1l8hAVosfIdQks6DsHqjejE8sqj6l-sU9",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251201_233900987~3.jpg"
+  },
+  {
+    "id": "1HYdvhU44H12YbxgJO1dz2EBM8rQyJ-ug",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251201_234122658.MP~3.jpg"
+  },
+  {
+    "id": "1NEYYmTnoGACXoF_WdvRNDs51LrQJYE6L",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251201_234148010.MP~3.jpg"
+  },
+  {
+    "id": "1GtaHKOiD2q3cLVmIx3ISza6d9lg5FT_k",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251201_234255784.MP~2.jpg"
+  },
+  {
+    "id": "1tjwUBrnOP_Yk756pnN-9UoXgxdgW5DM1",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251201_234323491~3.jpg"
+  },
+  {
+    "id": "13CAf_xKN02jwjtFZxsm_9eqClFIjxpn8",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251201_234403875~3.jpg"
+  },
+  {
+    "id": "1VIyBrjTq8noB8ZczhjonZLtCISoLHBLy",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251201_234430001~4.jpg"
+  },
+  {
+    "id": "17Ksf3-0OMFvWekHFAS_MLeZuk8UV-_jD",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251201_234950152~3.jpg"
+  },
+  {
+    "id": "1d4HTuxbacFo9IUCBWfsbugnpVINQyWmj",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251201_235009747.MP~3.jpg"
+  },
+  {
+    "id": "1WtDSXn66iywaUWMMIWonhXIIp0qlWuds",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251201_235439945~3.jpg"
+  },
+  {
+    "id": "1-YXqmnfIKAQKmCALwvxL6w8zwU2LzIFK",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251201_235519597.MP~3.jpg"
+  },
+  {
+    "id": "1yD-ZAlsK2YbMIzDubcAB-JES8BnoVViy",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251202_000959563~3.jpg"
+  },
+  {
+    "id": "1oBjDRO0yGJJbLWygsqHxhSVFNmSx1o3a",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251202_002045862.MP~3.jpg"
+  },
+  {
+    "id": "1rhFn0U2SKy5Obx_860iOCzIZ-NcYiqdh",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251202_003851637.MP~3.jpg"
+  },
+  {
+    "id": "1V9oGCQ8L7sKnK-fKADZJy98jnV3wSwBs",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251202_005935718.NIGHT~2.jpg"
+  },
+  {
+    "id": "11ul39dOyBD5rd94jUuuqRXOHtxURoe93",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251202_010252676.NIGHT~2.jpg"
+  },
+  {
+    "id": "1WSMq3bbWH3F8jpB6kqrhQVILTdI6E5x4",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251202_010302261.NIGHT~2.jpg"
+  },
+  {
+    "id": "1GPYXj3iLQg6Ocu_q9gX1NgvK86blIQOv",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251202_013815888.PANO~3.jpg"
+  },
+  {
+    "id": "1WYCOZJQwHMwk9l8f4XogfxqjY1c1qlic",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251202_014039175.MP~2.jpg"
+  },
+  {
+    "id": "1bSN1p4a5tmYjIrwXBeZDYJ_-XxsY_9w8",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251202_014224095.jpg"
+  },
+  {
+    "id": "1rSqGlJKbRuu2Hz7E108Rhp1i8Z5zrnP6",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251202_021426675.MP~2.jpg"
+  },
+  {
+    "id": "1ad4N4EV8-7M7HxCmYr2GCFK4Jtb6--3G",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /PXL_20251202_021614054.PANO~2.jpg"
+  },
+  {
+    "id": "1py4ckZYBt2OameuF_EDkQUj2aUlezRyG",
+    "date": "2025-12-01",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/2025 December /Screenshot_20251201-224348~2.jpg"
   },
   {
     "id": "13V7f_NIKzuNab69W0nB6SeHczkQ_wKg_",
@@ -21868,6 +22340,36 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "date": "2024-06-22",
     "venue_id": 64,
     "pathname": "Meetup/TJ Carneys/June 2024/PXL_20240623_001856950~2.jpg"
+  },
+  {
+    "id": "1oCRSq5fK-2ytPZOLRmCjINPjZZmQpxka",
+    "date": "2025-10-25",
+    "venue_id": 64,
+    "pathname": "Meetup/TJ Carneys/PXL_20251026_005759181~2.jpg"
+  },
+  {
+    "id": "1zuOvehH97jPh9GGgwwyDcS22Z1OaMqQS",
+    "date": "2025-07-01",
+    "venue_id": 103,
+    "pathname": "Meetup/Toasted Mango/PXL_20250701_154342965~2.jpg"
+  },
+  {
+    "id": "1SCgyXCJq2HH9bHORHjZM3iHbuGcK40hr",
+    "date": "2025-08-26",
+    "venue_id": 103,
+    "pathname": "Meetup/Toasted Mango/PXL_20250826_162728122~2.jpg"
+  },
+  {
+    "id": "1_xM_KjnBgF7RFk58_rtB9biioDezrCFx",
+    "date": "2025-10-28",
+    "venue_id": 103,
+    "pathname": "Meetup/Toasted Mango/PXL_20251028_160348280~2.jpg"
+  },
+  {
+    "id": "1flZoJlZjB01wcNVTRWHEZqPbcXolck8u",
+    "date": "2025-12-18",
+    "venue_id": 103,
+    "pathname": "Meetup/Toasted Mango/PXL_20251218_150641844~2.jpg"
   },
   {
     "id": "1CVHNizRMs8zNUU8Y0x6s3QIm3HSXFalo",
@@ -22512,6 +23014,18 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "pathname": "Meetup/UTC Green/2025 May/IMG_8759~4.JPG"
   },
   {
+    "id": "1jWw0sSojh4914lr0lPVV8aLPMBMSXdv5",
+    "date": "2025-10-02",
+    "venue_id": 67,
+    "pathname": "Meetup/UTC Green/2025 Oct/09e91cc6-5bf8-4a33-9fd0-93deaf424f9e~2.jpg"
+  },
+  {
+    "id": "1kKGcDhw9FLXy6ZJIi7-HR0VPpBK_Qtv0",
+    "date": "2025-10-02",
+    "venue_id": 67,
+    "pathname": "Meetup/UTC Green/2025 Oct/PXL_20251003_002804335.jpg"
+  },
+  {
     "id": "11sBPUtxuyZqLH6ISs6WqXTjK7oM4EpSH",
     "date": "2026-06-05",
     "venue_id": 67,
@@ -22744,6 +23258,36 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "date": "2024-05-02",
     "venue_id": 67,
     "pathname": "Meetup/UTC Green/May 2024/PXL_20240502_235733120.jpg"
+  },
+  {
+    "id": "1gLDUQd5qpc7l9ViHWDLLeYIlMwm4z-sg",
+    "date": "2025-02-22",
+    "venue_id": 86,
+    "pathname": "Meetup/Wendy's party /2025 fEB/IMG_20250222_222344~2.jpg"
+  },
+  {
+    "id": "17PmDWR20ysP1imOf3KhEInUWiMmU_ViO",
+    "date": "2025-02-22",
+    "venue_id": 86,
+    "pathname": "Meetup/Wendy's party /2025 fEB/PXL_20250223_013154116~2.jpg"
+  },
+  {
+    "id": "174BRKdVAzOsU0C8TqpAhsx9lVgoqEGLN",
+    "date": "2025-02-22",
+    "venue_id": 86,
+    "pathname": "Meetup/Wendy's party /2025 fEB/PXL_20250223_013434314.MP.jpg"
+  },
+  {
+    "id": "1Q1BqFOXpFUlUtzY_yhVtIU8aN_pCjI5v",
+    "date": "2025-02-22",
+    "venue_id": 86,
+    "pathname": "Meetup/Wendy's party /2025 fEB/PXL_20250223_013447101.MP.jpg"
+  },
+  {
+    "id": "1OWovg-cujRCpzvYGgRw5xwtk108PaZKX",
+    "date": "2025-02-22",
+    "venue_id": 86,
+    "pathname": "Meetup/Wendy's party /2025 fEB/PXL_20250223_013538118.MP.jpg"
   },
   {
     "id": "110wKvyIbX1Y31D36PD17aLr-89N_OySU",
@@ -23345,7 +23889,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   },
   {
     "id": 83,
-    "venue": "Patricks 1481",
+    "venue": "Raffurty's Bar & Grill",
     "activity": "Nick's birthday"
   },
   {
@@ -23380,7 +23924,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   },
   {
     "id": 90,
-    "venue": "Café on St. Armands",
+    "venue": "Caf\u00e9 on St. Armands",
     "activity": "Dinner"
   },
   {
@@ -23452,6 +23996,31 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "id": 104,
     "venue": "The Westin Sarasota",
     "activity": "Drinks / Social"
+  },
+  {
+    "id": 105,
+    "venue": "Blue Dolphin Cafe",
+    "activity": "Breakfast"
+  },
+  {
+    "id": 106,
+    "venue": "Deep Lagoon Seafood & Oyster House",
+    "activity": "Dinner"
+  },
+  {
+    "id": 107,
+    "venue": "GROVE",
+    "activity": "Dinner"
+  },
+  {
+    "id": 108,
+    "venue": "Hyde Park Prime Steakhouse",
+    "activity": "Dinner"
+  },
+  {
+    "id": 109,
+    "venue": "Stottlemyer's Smokehouse",
+    "activity": "Nick's birthday"
   }
 ]</script>
 <script type="application/json" id="embedded-contacts">{
@@ -23489,6 +24058,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "address": "5263 Ocean Blvd, Siesta Key, FL 34242",
     "phone": "(941) 349-9822",
     "website": "https://blasepisiesta.com/"
+  },
+  "Blue Dolphin Cafe": {
+    "address": "470 John Ringling Blvd, Sarasota, FL 34236",
+    "phone": "(941) 388-3566"
   },
   "Bowlero Gulf Gate": {
     "address": "7221 S Tamiami Trail, Sarasota, FL 34231",
@@ -23564,6 +24137,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "phone": "(941) 260-3232",
     "website": "https://www.connorsrestaurant.com/sarasota-fl-steakhouse.html"
   },
+  "Deep Lagoon Seafood & Oyster House": {
+    "address": "482 Blackburn Point Road, Osprey, FL 34229",
+    "phone": "(941) 770-3337"
+  },
   "Der Dutchman": {
     "address": "3713 Bahia Vista Street, Sarasota, FL 34232",
     "phone": "(941) 955-8007",
@@ -23609,10 +24186,18 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "phone": "(941) 822-8933",
     "website": "https://www.fuzzystacoshop.com/locations/florida/sarasota"
   },
+  "GROVE": {
+    "address": "10670 Boardwalk Loop, Lakewood Ranch, FL 34202",
+    "phone": "(941) 893-4321"
+  },
   "Heritage Oaks Golf & Country Club": {
     "address": null,
     "phone": null,
     "website": null
+  },
+  "Hyde Park Prime Steakhouse": {
+    "address": "35 South Lemon Avenue, Sarasota, FL 34236",
+    "phone": "(941) 366-7788"
   },
   "Jane & Oriane's house": {
     "address": null,
@@ -24114,7 +24699,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       var vid = venueDomId(g);
       var site = websiteBtn(g);
       var card = '<details class="card venue" id="' + esc(vid) + '" data-kind="card" data-key="' + esc(g.key) + '"' + ((autoOpen && shownEvents <= 60) || isOpen("card", g.key) ? " open" : "") + '><summary><span class="caret">&#9654;</span><span class="vhead"><span class="vtitle"><span class="vname">' + hl(g.name, q) + "</span>" + site + gtags + "</span>" + contactLines(g) + "</span>" +
-        '<span class="counts">' + counts + '</span></summary><div class="events">' + evHtml + "</div></details>";
+        '<span class="card-side"><span class="counts">' + counts + venueExpandBtn(g, evs.length) + '</span><button type="button" class="top-btn" data-scroll-top aria-label="Jump to top" title="Jump to top">Top</button></span></summary><div class="events">' + evHtml + "</div></details>";
       html[g.noVenue ? "other" : "venue"].push(card);
     });
     var out = "";
@@ -24152,7 +24737,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       var counts = plural(evs.length, "event", "events") + " &middot; " + plural(mPhotos, "photo", "photos");
       cards.push('<details class="card month' + (mo.key ? "" : " undated") + '" data-kind="card" data-key="' + esc(mo.key || "undated") + '"' + ((autoOpen && shownEvents <= 60) || isOpen("card", mo.key || "undated") ? " open" : "") + '><summary><span class="caret">&#9654;</span><span class="vname">' + hl(mo.label, q) + "</span>" +
         (mo.key ? "" : '<span class="tag none">no date recorded</span>') +
-        '<span class="counts">' + counts + '</span></summary><div class="events">' + evHtml + "</div></details>");
+        '<span class="card-side"><span class="counts">' + counts + '</span><button type="button" class="top-btn" data-scroll-top aria-label="Jump to top" title="Jump to top">Top</button></span></summary><div class="events">' + evHtml + "</div></details>");
     });
     var out = cards.length ? '<div class="section-head"><h2>By month</h2><span class="n">' + plural(shownMonths, "group", "groups") + " &middot; " + plural(shownEvents, "event", "events") + '</span></div>' + cards.join("")
       : '<p class="empty">No months, venues, dates or photos match your search.</p>';
@@ -24348,6 +24933,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
     listEl.setAttribute("aria-labelledby", "tab-" + state.tab);
     if (state.tab === "area") initAreaMap();
     document.getElementById("result").textContent = r.result;
+    updateAlphaBar();
+    syncVenueExpandButtons();
   }
 
   function rememberOpen() {
@@ -24617,6 +25204,149 @@ svg.leaflet-image-layer.leaflet-interactive path {
     setAreas(emb.areas);
     start(emb.photos, emb.venues, "embedded copy of the JSON files", emb.contacts);
   }
+
+
+  // ---------- Letter buttons: jump to venues by starting letter (By Venue tab) ----------
+  function alphaLetter(name) {
+    var s = String(name == null ? "" : name).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    var c = s.charAt(0).toUpperCase();
+    if (/[A-Z]/.test(c)) return c;
+    if (/[0-9]/.test(c)) return "#";
+    return "";
+  }
+  function visibleVenueCards() {
+    return Array.prototype.slice.call(listEl.querySelectorAll("details.card.venue"));
+  }
+  function cardLetter(card) {
+    var n = card.querySelector("summary .vname");
+    return alphaLetter(n ? n.textContent : "");
+  }
+  function updateAlphaBar() {
+    var bar = document.getElementById("alpha-bar");
+    if (!bar) return;
+    var show = state.tab === "venue";
+    bar.hidden = !show;
+    if (!show) return;
+    var have = {};
+    visibleVenueCards().forEach(function (c) { var L = cardLetter(c); if (L) have[L] = true; });
+    var hash = bar.querySelector('.alpha-btn[data-letter="#"]');
+    if (have["#"] && !hash) {
+      hash = document.createElement("button");
+      hash.type = "button"; hash.className = "alpha-btn"; hash.setAttribute("data-letter", "#");
+      hash.setAttribute("aria-label", "Jump to venues starting with a number"); hash.textContent = "#";
+      var label = bar.querySelector(".alpha-label");
+      bar.insertBefore(hash, label ? label.nextSibling : bar.firstChild);
+    } else if (!have["#"] && hash && !state.groups.some(function (g) { return alphaLetter(g.name) === "#"; })) {
+      hash.parentNode.removeChild(hash); hash = null;
+    }
+    if (hash) hash.disabled = !have["#"];
+    Array.prototype.forEach.call(bar.querySelectorAll(".alpha-btn"), function (b) {
+      var L = b.getAttribute("data-letter");
+      if (L !== "#") b.disabled = !have[L];
+    });
+  }
+  function toolsOffset() {
+    var tools = document.querySelector(".tools");
+    var isSticky = tools && window.getComputedStyle(tools).position === "sticky";
+    return (isSticky ? tools.getBoundingClientRect().height : 0) + 10;
+  }
+  function scrollCardBelowTools(card) {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var y = card.getBoundingClientRect().top + window.pageYOffset - toolsOffset();
+    try { window.scrollTo({ top: Math.max(0, y), behavior: reduce ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
+  }
+  function flashCard(card) {
+    card.classList.remove("venue-flash");
+    void card.offsetWidth;
+    card.classList.add("venue-flash");
+    setTimeout(function () { card.classList.remove("venue-flash"); }, 2400);
+  }
+  function jumpToLetter(L) {
+    if (state.tab !== "venue") return;
+    var cards = visibleVenueCards().filter(function (c) { return cardLetter(c) === L; });
+    if (!cards.length) return;
+    // first in displayed order (the list is sorted by name, so take the topmost)
+    cards.sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
+    var card = cards[0];
+    scrollCardBelowTools(card);
+    flashCard(card);
+  }
+  document.getElementById("alpha-bar").addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("button.alpha-btn") : null;
+    if (!b || b.disabled) return;
+    jumpToLetter(b.getAttribute("data-letter"));
+  });
+
+  // ---------- + / - button: expand or collapse all events of one venue ----------
+  function venueExpandBtn(g, n) {
+    if (n <= 1) return "";
+    return '<button type="button" class="venue-expand-btn" data-venue-expand aria-label="Expand all events for ' + esc(g.name) + '" title="Expand all events">+</button>';
+  }
+  function venueEvents(card) {
+    return Array.prototype.slice.call(card.querySelectorAll(":scope > .events > details.event"));
+  }
+  function venueAllOpen(card) {
+    return card.open && venueEvents(card).every(function (d) { return d.open; });
+  }
+  function setVenueExpandBtn(btn, allOpen, name) {
+    btn.textContent = allOpen ? "\u2212" : "+";
+    btn.title = allOpen ? "Collapse all events" : "Expand all events";
+    btn.setAttribute("aria-label", (allOpen ? "Collapse all events for " : "Expand all events for ") + name);
+    btn.setAttribute("aria-expanded", allOpen ? "true" : "false");
+  }
+  function syncVenueExpandButtons(scope) {
+    var btns = (scope || listEl).querySelectorAll("button.venue-expand-btn");
+    for (var i = 0; i < btns.length; i++) {
+      var card = btns[i].closest("details.card.venue");
+      if (!card) continue;
+      var n = card.querySelector("summary .vname");
+      setVenueExpandBtn(btns[i], venueAllOpen(card), n ? n.textContent : "");
+    }
+  }
+  listEl.addEventListener("click", function (e) {
+    var topBtn = e.target && e.target.closest ? e.target.closest("button.top-btn") : null;
+    if (topBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+  });
+  listEl.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    if (e.target && e.target.closest && e.target.closest("button.top-btn")) e.stopPropagation();
+  });
+  listEl.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest("button.venue-expand-btn") : null;
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var card = btn.closest("details.card.venue");
+    if (!card) return;
+    var evs = venueEvents(card);
+    if (venueAllOpen(card)) {
+      evs.forEach(function (d) { d.open = false; });
+    } else {
+      card.open = true;
+      evs.forEach(function (d) { d.open = true; });
+    }
+    try { rememberOpenSafe(); } catch (x) {}
+    syncVenueExpandButtons(card);
+  });
+  listEl.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    if (e.target && e.target.closest && e.target.closest("button.venue-expand-btn")) e.stopPropagation();
+  });
+  function rememberOpenSafe() { if (state.tab !== "area") rememberOpen(); }
+  listEl.addEventListener("toggle", function (e) {
+    var d = e.target;
+    if (!d || d.tagName !== "DETAILS") return;
+    var card = d.closest("details.card.venue");
+    if (card && card.querySelector("button.venue-expand-btn")) syncVenueExpandButtons(card);
+  }, true);
+  ["expand", "collapse"].forEach(function (id) {
+    document.getElementById(id).addEventListener("click", function () { setTimeout(function () { syncVenueExpandButtons(); }, 0); });
+  });
 
   // By Date: clicking a venue name jumps to that venue's heading on the By Venue tab.
   listEl.addEventListener("click", function (e) {
