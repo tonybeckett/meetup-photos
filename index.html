@@ -95,6 +95,15 @@
   details.card.venue[id] { scroll-margin-top:7.5rem; }
   details.card.venue.venue-flash > summary { animation: venue-flash 2.2s ease-out; }
   @keyframes venue-flash { 0% { background:#fff0b3; box-shadow:inset 0 0 0 2px #e0a526; } 60% { background:#fff7d6; box-shadow:inset 0 0 0 2px rgba(224,165,38,.5); } 100% { background:transparent; box-shadow:none; } }
+  /* By Activities: activity cards match the venue and month cards */
+  details.card.activity > summary .vname { font-weight:700; }
+  details.card.activity.none > summary .vname { font-style:italic; }
+  @media (max-width:600px) {
+    .tabs { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:.3rem; }
+    .tabs button { padding:.45rem .3rem; font-size:.95rem; white-space:nowrap; }
+    .tabs button .n { margin-left:.25rem; font-size:.78rem; }
+  }
+  @media (max-width:340px) { .tabs button { font-size:.88rem; } }
   /* By Date: venue name linking to its By Venue heading */
   a.date-venue-link { color:var(--link); font-weight:650; text-decoration:none; }
   a.date-venue-link:hover, a.date-venue-link:focus-visible { text-decoration:underline; text-underline-offset:2px; }
@@ -883,14 +892,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <header>
     <h1>Sarasota Meetup Event Photos</h1>
     <p class="disclaimer">These photos are for the group's benefit.<br>No commercial use is allowed.</p>
-    <p class="lede">Meetup photos from Google Drive. Use <b>By Venue</b> to browse venues and their event dates, or <b>By Area</b> to see venues grouped by area on a map, or <b>By Date</b> to browse by month. Open an event to see its photo thumbnails. Click a thumbnail to view it large and swipe through that event's photos, or use &ldquo;Open in Drive&rdquo; for the full-size photo.</p>
+    <p class="lede">Meetup photos from Google Drive. Use <b>By Venue</b> to browse venues and their event dates, or <b>By Area</b> to see venues grouped by area on a map, or <b>By Activities</b> to browse events grouped by activity, or <b>By Date</b> to browse by month. Open an event to see its photo thumbnails. Click a thumbnail to view it large and swipe through that event's photos, or use &ldquo;Open in Drive&rdquo; for the full-size photo.</p>
   </header>
   <ul class="stats" id="stats"></ul>
   <div class="tabs" role="tablist" aria-label="Browse photos">
     <button type="button" role="tab" id="tab-venue" aria-controls="list" aria-selected="true">By Venue<span class="n" id="tabn-venue"></span></button>
     <button type="button" role="tab" id="tab-area" aria-controls="list" aria-selected="false" tabindex="-1">By Area<span class="n" id="tabn-area"></span></button>
+    <button type="button" role="tab" id="tab-activities" aria-controls="list" aria-selected="false" tabindex="-1">By Activities<span class="n" id="n-activities"></span></button>
     <button type="button" role="tab" id="tab-date" aria-controls="list" aria-selected="false" tabindex="-1">By Date<span class="n" id="tabn-date"></span></button>
   </div>
+  <p class="tabnote" id="tabnote"></p>
   <div class="tools" role="search">
     <label class="search">Search<input type="search" id="q" placeholder="Venue, activity, date (e.g. Joyland, Halloween, Nov 2024) or filename" autocomplete="off"></label>
     <label>Activity<select id="act"><option value="">All activities</option></select></label>
@@ -23509,7 +23520,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   {
     "id": 2,
     "venue": "Apollonia Grill",
-    "activity": "Dinner"
+    "activity": "Dining"
   },
   {
     "id": 3,
@@ -23519,7 +23530,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   {
     "id": 4,
     "venue": "Bevardi's Salute",
-    "activity": "Christmas dinner"
+    "activity": "Christmas"
   },
   {
     "id": 5,
@@ -23534,7 +23545,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   {
     "id": 7,
     "venue": "Brick's Smoked Meats",
-    "activity": "Dinner"
+    "activity": "Dining"
   },
   {
     "id": 8,
@@ -23549,12 +23560,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
   {
     "id": 10,
     "venue": "Cafe Gabbiano",
-    "activity": "Christmas dinner"
+    "activity": "Christmas"
   },
   {
     "id": 11,
     "venue": "Cafe Gabbiano",
-    "activity": "Dinner"
+    "activity": "Dining"
   },
   {
     "id": 12,
@@ -23564,12 +23575,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
   {
     "id": 13,
     "venue": "Casey Key Resort - Mainland",
-    "activity": "Toga party"
+    "activity": "Live music / Dancing"
   },
   {
     "id": 14,
     "venue": "Casey Key Resort - Mainland",
-    "activity": "Viking party"
+    "activity": "Live music / Dancing"
   },
   {
     "id": 15,
@@ -23579,7 +23590,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   {
     "id": 16,
     "venue": "Cask & Ale",
-    "activity": "Dancing"
+    "activity": "Live music / Dancing"
   },
   {
     "id": 17,
@@ -23614,7 +23625,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   {
     "id": 23,
     "venue": "Encore Live",
-    "activity": "Dancing"
+    "activity": "Live music / Dancing"
   },
   {
     "id": 24,
@@ -23624,7 +23635,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   {
     "id": 25,
     "venue": "Florida Studio Theatre",
-    "activity": "Jazz cabaret"
+    "activity": "Live music / Dancing"
   },
   {
     "id": 26,
@@ -23639,17 +23650,17 @@ svg.leaflet-image-layer.leaflet-interactive path {
   {
     "id": 28,
     "venue": "Heritage Oaks Golf & Country Club",
-    "activity": "Dinner"
+    "activity": "Dining"
   },
   {
     "id": 29,
     "venue": "Encore Live",
-    "activity": "70s glow party"
+    "activity": "Live music / Dancing"
   },
   {
     "id": 30,
     "venue": "Encore Live",
-    "activity": "Glow party"
+    "activity": "Live music / Dancing"
   },
   {
     "id": 31,
@@ -23664,17 +23675,17 @@ svg.leaflet-image-layer.leaflet-interactive path {
   {
     "id": 33,
     "venue": "Encore Live",
-    "activity": "Spasmatics"
+    "activity": "Live music / Dancing"
   },
   {
     "id": 34,
     "venue": "Encore Live",
-    "activity": "TL Jentgen"
+    "activity": "Live music / Dancing"
   },
   {
     "id": 35,
     "venue": "Encore Live",
-    "activity": "Totally tubular"
+    "activity": "Live music / Dancing"
   },
   {
     "id": 36,
@@ -23684,12 +23695,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
   {
     "id": 37,
     "venue": "Jungle Hideaway",
-    "activity": "Dancing"
+    "activity": "Live music / Dancing"
   },
   {
     "id": 38,
     "venue": "Kendo Asian Cuisine Sushi and Hibachi",
-    "activity": "Dinner"
+    "activity": "Dining"
   },
   {
     "id": 39,
@@ -23714,7 +23725,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   {
     "id": 43,
     "venue": "Marcel",
-    "activity": "Dinner"
+    "activity": "Dining"
   },
   {
     "id": 44,
@@ -23724,7 +23735,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   {
     "id": 45,
     "venue": "Mattison's City Grille",
-    "activity": "Amy's birthday"
+    "activity": "Birthdays"
   },
   {
     "id": 46,
@@ -23734,12 +23745,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
   {
     "id": 47,
     "venue": "Mattison's City Grille",
-    "activity": "Dinner"
+    "activity": "Dining"
   },
   {
     "id": 48,
     "venue": "Mattison's City Grille",
-    "activity": "Sue & Tony birthday"
+    "activity": "Birthdays"
   },
   {
     "id": 49,
@@ -23749,7 +23760,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   {
     "id": 50,
     "venue": "Miguel's Restaurant",
-    "activity": "Dinner"
+    "activity": "Dining"
   },
   {
     "id": 51,
@@ -23769,7 +23780,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   {
     "id": 54,
     "venue": "The O Bar",
-    "activity": "Dancing"
+    "activity": "Live music / Dancing"
   },
   {
     "id": 55,
@@ -23779,7 +23790,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   {
     "id": 56,
     "venue": "Patricks 1481",
-    "activity": "Dinner"
+    "activity": "Dining"
   },
   {
     "id": 57,
@@ -23819,7 +23830,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   {
     "id": 64,
     "venue": "T.J. Carney's Pub & Grille",
-    "activity": "Dancing"
+    "activity": "Live music / Dancing"
   },
   {
     "id": 65,
@@ -23859,12 +23870,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
   {
     "id": 72,
     "venue": "Sarasota Opera House",
-    "activity": "Concert - Beegees"
+    "activity": "Live music / Dancing"
   },
   {
     "id": 73,
     "venue": "Sarasota Opera House",
-    "activity": "Concert - Jimmy Buffett"
+    "activity": "Live music / Dancing"
   },
   {
     "id": 74,
@@ -23879,12 +23890,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
   {
     "id": 76,
     "venue": "Jane & Oriane's house",
-    "activity": "Dinner"
+    "activity": "Dining"
   },
   {
     "id": 77,
     "venue": "Strathmore Villas Clubhouse",
-    "activity": "DJ Birthday party"
+    "activity": "Birthdays"
   },
   {
     "id": 78,
@@ -23914,7 +23925,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   {
     "id": 83,
     "venue": "Raffurty's Bar & Grill",
-    "activity": "Nick's birthday"
+    "activity": "Birthdays"
   },
   {
     "id": 84,
@@ -23948,8 +23959,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
   },
   {
     "id": 90,
-    "venue": "Caf\u00e9 on St. Armands",
-    "activity": "Dinner"
+    "venue": "Café on St. Armands",
+    "activity": "Dining"
   },
   {
     "id": 91,
@@ -23969,17 +23980,17 @@ svg.leaflet-image-layer.leaflet-interactive path {
   {
     "id": 94,
     "venue": "Connors Steak & Seafood",
-    "activity": "Dinner"
+    "activity": "Dining"
   },
   {
     "id": 95,
     "venue": "Fuzzy's Taco Shop",
-    "activity": "Dinner"
+    "activity": "Dining"
   },
   {
     "id": 96,
     "venue": "Sharky's on the Pier",
-    "activity": "Dinner"
+    "activity": "Dining"
   },
   {
     "id": 97,
@@ -24029,22 +24040,22 @@ svg.leaflet-image-layer.leaflet-interactive path {
   {
     "id": 106,
     "venue": "Deep Lagoon Seafood & Oyster House",
-    "activity": "Dinner"
+    "activity": "Dining"
   },
   {
     "id": 107,
     "venue": "GROVE",
-    "activity": "Dinner"
+    "activity": "Dining"
   },
   {
     "id": 108,
     "venue": "Hyde Park Prime Steakhouse",
-    "activity": "Dinner"
+    "activity": "Dining"
   },
   {
     "id": 109,
     "venue": "Stottlemyer's Smokehouse",
-    "activity": "Nick's birthday"
+    "activity": "Birthdays"
   }
 ]</script>
 <script type="application/json" id="embedded-contacts">{
@@ -24447,7 +24458,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   var MON3 = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var DOW = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   var lbGroups = [];
-  var state = { tab: "venue", groups: [], months: [], q: "", act: "", sort: "desc", source: "", photos: [], venues: [], open: { venue: {}, date: {} } };
+  var state = { tab: "venue", groups: [], months: [], activities: [], q: "", act: "", sort: "desc", source: "", photos: [], venues: [], open: { venue: {}, date: {}, activities: {} } };
   var listEl = document.getElementById("list");
 
   function esc(s) {
@@ -24544,6 +24555,22 @@ svg.leaflet-image-layer.leaflet-interactive path {
     });
     state.groups = order;
     state.months = morder;
+    // activity view: each distinct activity; an event with several activities appears under each
+    var acts = {}, aorder = [];
+    morder.forEach(function (mo) {
+      mo.eventList.forEach(function (ev) {
+        var names = ev.activities.length ? ev.activities : [""];
+        names.forEach(function (a) {
+          var k = norm(a);
+          var ag = acts[k];
+          if (!ag) { ag = acts[k] = { key: k || "__none__", name: a || "No activity listed", none: !a, events: [] }; aorder.push(ag); }
+          ag.events.push(ev);
+        });
+      });
+    });
+    aorder.forEach(function (ag) { ag.eventList = ag.events; delete ag.events; ag.search = norm(ag.name); });
+    aorder.sort(function (a, b) { if (a.none !== b.none) return a.none ? 1 : -1; return cmpName(a.name, b.name); });
+    state.activities = aorder;
   }
 
   function hl(text, q) {
@@ -24761,12 +24788,42 @@ svg.leaflet-image-layer.leaflet-interactive path {
       var counts = plural(evs.length, "event", "events") + " &middot; " + plural(mPhotos, "photo", "photos");
       cards.push('<details class="card month' + (mo.key ? "" : " undated") + '" data-kind="card" data-key="' + esc(mo.key || "undated") + '"' + ((autoOpen && shownEvents <= 60) || isOpen("card", mo.key || "undated") ? " open" : "") + '><summary><span class="caret">&#9654;</span><span class="vname">' + hl(mo.label, q) + "</span>" +
         (mo.key ? "" : '<span class="tag none">no date recorded</span>') +
-        '<span class="card-side"><span class="counts">' + counts + '</span><button type="button" class="top-btn" data-scroll-top aria-label="Jump to top" title="Jump to top">Top</button></span></summary><div class="events">' + evHtml + "</div></details>");
+        '<span class="card-side"><span class="counts">' + counts + cardExpandBtn(mo.label) + '</span><button type="button" class="top-btn" data-scroll-top aria-label="Jump to top" title="Jump to top">Top</button></span></summary><div class="events">' + evHtml + "</div></details>");
     });
     var out = cards.length ? '<div class="section-head"><h2>By month</h2><span class="n">' + plural(shownMonths, "group", "groups") + " &middot; " + plural(shownEvents, "event", "events") + '</span></div>' + cards.join("")
       : '<p class="empty">No months, venues, dates or photos match your search.</p>';
     var filtered = !!q || !!act;
     var res = filtered ? "Showing " + shownMonths + " of " + state.months.filter(function (m) { return !!m.key; }).length + " months, " + shownEvents + " events, " + shownPhotos.toLocaleString() + " photos." : "";
+    return { html: out, result: res };
+  }
+
+  function renderActivities(q, act, dir) {
+    var autoOpen = !!q || !!act, shownActs = 0, shownEvents = 0, shownPhotos = 0;
+    var cards = [];
+    state.activities.forEach(function (ag) {
+      var aMatch = !!q && ag.search.indexOf(q) >= 0;
+      var evs = filterEvents(ag.eventList, q, act, aMatch, function (ev) { return norm(ev.venue).indexOf(q) >= 0; });
+      if (!evs.length) return;
+      evs = sortByDate(evs, dir, true);
+      var aPhotos = 0, venues = [];
+      var evHtml = evs.map(function (ev) {
+        aPhotos += ev.photos.length;
+        if (venues.indexOf(ev.venueKey) < 0) venues.push(ev.venueKey);
+        var tags = ev.activities.length > 1 ? ev.activities.filter(function (a) { return norm(a) !== ag.key; }).map(function (a) { return '<span class="tag">' + hl(a, q) + "</span>"; }).join("") : "";
+        var ek = ag.key + "|" + ev.venueKey + "|" + ev.date;
+        return '<details class="event" data-kind="ev" data-key="' + esc(ek) + '"' + ((autoOpen && q && !aMatch) || isOpen("ev", ek) ? " open" : "") + '><summary><span class="caret">&#9654;</span>' + dateLabel(ev, q) +
+          dateVenueLabel(ev, q) + tags + folderLabel(ev) +
+          '<span class="counts">' + photoCount(ev) + '</span></summary>' + photoList(ev, q, ev.venue) + "</details>";
+      }).join("");
+      shownActs++; shownEvents += evs.length; shownPhotos += aPhotos;
+      var counts = plural(evs.length, "event", "events") + " &middot; " + plural(venues.length, "venue", "venues") + " &middot; " + plural(aPhotos, "photo", "photos");
+      cards.push('<details class="card activity' + (ag.none ? " none" : "") + '" data-kind="card" data-key="' + esc(ag.key) + '"' + ((autoOpen && shownEvents <= 60) || isOpen("card", ag.key) ? " open" : "") + '><summary><span class="caret">&#9654;</span><span class="vname">' + hl(ag.name, q) + "</span>" +
+        '<span class="card-side"><span class="counts">' + counts + cardExpandBtn(ag.name) + '</span><button type="button" class="top-btn" data-scroll-top aria-label="Jump to top" title="Jump to top">Top</button></span></summary><div class="events">' + evHtml + "</div></details>");
+    });
+    var out = cards.length ? '<div class="section-head"><h2>By activity</h2><span class="n">' + plural(shownActs, "activity", "activities") + " &middot; " + plural(shownEvents, "event", "events") + '</span></div>' + cards.join("")
+      : '<p class="empty">No activities, venues, dates or photos match your search.</p>';
+    var filtered = !!q || !!act;
+    var res = filtered ? "Showing " + shownActs + " of " + state.activities.length + " activities, " + shownEvents + " events, " + shownPhotos.toLocaleString() + " photos." : "";
     return { html: out, result: res };
   }
 
@@ -24930,8 +24987,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     else map.setView([27.25, -82.49], 10);
     areaMapState.map = map;
     areaMapState.layer = layer;
-    requestAnimationFrame(function () { map.invalidateSize(); });
-    setTimeout(function () { map.invalidateSize(); }, 250);
+    // skip if the map was removed (tab switched away) before these run
+    requestAnimationFrame(function () { if (areaMapState.map === map) map.invalidateSize(); });
+    setTimeout(function () { if (areaMapState.map === map) map.invalidateSize(); }, 250);
     window.__meetupAreaMap = areaMapState;
   }
   function jumpToArea(id) {
@@ -24948,15 +25006,26 @@ svg.leaflet-image-layer.leaflet-interactive path {
     }
   }
 
+  var TAB_NOTES = {
+    venue: "Venues A\u2013Z. Open a venue to see its event dates, then an event to see its photos. Use the letter buttons to jump to a starting letter.",
+    area: "Venues grouped by area, with a map. Hover or tap a pin to see the venue name.",
+    activities: "Activities A\u2013Z. Open an activity to see its events; click a venue name to jump to that venue on the By Venue tab.",
+    date: "Months. Open a month to see its events; click a venue name to jump to that venue on the By Venue tab."
+  };
+  function updateTabNote() {
+    var n = document.getElementById("tabnote");
+    if (n) n.textContent = TAB_NOTES[state.tab] || "";
+  }
   function render() {
     var q = norm(state.q), act = state.act, dir = state.sort === "asc" ? 1 : -1;
     lbGroups = [];
     destroyAreaMap();
-    var r = state.tab === "date" ? renderMonths(q, act, dir) : state.tab === "area" ? renderArea(q, act) : renderVenues(q, act, dir);
+    var r = state.tab === "date" ? renderMonths(q, act, dir) : state.tab === "area" ? renderArea(q, act) : state.tab === "activities" ? renderActivities(q, act, dir) : renderVenues(q, act, dir);
     listEl.innerHTML = r.html;
     listEl.setAttribute("aria-labelledby", "tab-" + state.tab);
     if (state.tab === "area") initAreaMap();
     document.getElementById("result").textContent = r.result;
+    updateTabNote();
     updateAlphaBar();
     syncVenueExpandButtons();
   }
@@ -24973,7 +25042,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       state.tab = tab;
       state.open[tab] = state.open[tab] || {};
     }
-    ["venue", "area", "date"].forEach(function (t) {
+    TAB_ORDER.forEach(function (t) {
       var b = document.getElementById("tab-" + t);
       b.setAttribute("aria-selected", t === tab ? "true" : "false");
       b.tabIndex = t === tab ? 0 : -1;
@@ -25005,6 +25074,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     document.getElementById("tabn-venue").textContent = venues + other;
     document.getElementById("tabn-date").textContent = String(nMonths);
     var an = document.getElementById("tabn-area"); if (an) an.textContent = String(venues);
+    var acn = document.getElementById("n-activities"); if (acn) acn.textContent = String(state.activities.length);
     var acts = [];
     state.groups.forEach(function (g) { g.activities.forEach(function (a) { if (acts.indexOf(a) < 0) acts.push(a); }); });
     acts.sort(cmpName);
@@ -25186,7 +25256,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     }
   }, { passive: true });
   stage.addEventListener("touchcancel", function () { lb.touch = null; }, { passive: true });
-  var TAB_ORDER = ["venue", "area", "date"];
+  var TAB_ORDER = ["venue", "area", "activities", "date"];
   TAB_ORDER.forEach(function (t) {
     document.getElementById("tab-" + t).addEventListener("click", function () { setTab(t); });
   });
@@ -25210,6 +25280,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   });
   if (location.hash === "#date") state.tab = "date";
   if (location.hash === "#area") state.tab = "area";
+  if (location.hash === "#activities") state.tab = "activities";
   if (state.tab !== "venue") setTab(state.tab);
 
   var emb = embedded();
@@ -25302,9 +25373,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
   });
 
   // ---------- + / - button: expand or collapse all events of one venue ----------
+  function cardExpandBtn(label) {
+    return '<button type="button" class="venue-expand-btn" data-venue-expand aria-label="Expand all events for ' + esc(label) + '" title="Expand all events">+</button>';
+  }
   function venueExpandBtn(g, n) {
     if (n <= 1) return "";
-    return '<button type="button" class="venue-expand-btn" data-venue-expand aria-label="Expand all events for ' + esc(g.name) + '" title="Expand all events">+</button>';
+    return cardExpandBtn(g.name);
   }
   function venueEvents(card) {
     return Array.prototype.slice.call(card.querySelectorAll(":scope > .events > details.event"));
@@ -25321,7 +25395,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   function syncVenueExpandButtons(scope) {
     var btns = (scope || listEl).querySelectorAll("button.venue-expand-btn");
     for (var i = 0; i < btns.length; i++) {
-      var card = btns[i].closest("details.card.venue");
+      var card = btns[i].closest("details.card");
       if (!card) continue;
       var n = card.querySelector("summary .vname");
       setVenueExpandBtn(btns[i], venueAllOpen(card), n ? n.textContent : "");
@@ -25345,7 +25419,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     if (!btn) return;
     e.preventDefault();
     e.stopPropagation();
-    var card = btn.closest("details.card.venue");
+    var card = btn.closest("details.card");
     if (!card) return;
     var evs = venueEvents(card);
     if (venueAllOpen(card)) {
@@ -25365,7 +25439,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   listEl.addEventListener("toggle", function (e) {
     var d = e.target;
     if (!d || d.tagName !== "DETAILS") return;
-    var card = d.closest("details.card.venue");
+    var card = d.closest("details.card");
     if (card && card.querySelector("button.venue-expand-btn")) syncVenueExpandButtons(card);
   }, true);
   ["expand", "collapse"].forEach(function (id) {
