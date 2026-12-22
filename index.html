@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="googlebot" content="noindex, nofollow, noarchive, noimageindex">
 <title>Sarasota Meetup Event Photos</title>
@@ -12,8 +13,9 @@
   html { color-scheme: light; }
   body { margin:0; background:var(--bg); color:var(--ink); font-family:"Palatino Linotype", Palatino, "Iowan Old Style", "Times New Roman", serif; line-height:1.45; }
   .wrap { max-width:72rem; margin:0 auto; padding:1.75rem 1.2rem 3rem; }
-  h1 { margin:0 0 .3rem; font-size:clamp(1.5rem, 2.8vw, 2.05rem); letter-spacing:-.02em; font-weight:650; color:var(--head); }
+  h1 { margin:0 0 .3rem; font-size:clamp(1.5rem, 2.8vw, 2.05rem); letter-spacing:-.02em; font-weight:650; color:var(--head); text-align:center; }
   .back { margin:0 0 .5rem; font-size:.9rem; }
+  .disclaimer { margin:0 0 .55rem; font-size:.86rem; color:var(--muted); text-align:center; line-height:1.35; }
   .lede { margin:0 0 .9rem; color:var(--muted); max-width:48rem; }
   a { color:var(--link); }
   .stats { display:flex; flex-wrap:wrap; gap:.4rem .6rem; margin:0 0 1rem; padding:0; list-style:none; }
@@ -40,11 +42,12 @@
   .section-head.other { background:var(--teal); }
   .section-head h2 { margin:0; font-size:1.08rem; font-weight:650; letter-spacing:.03em; text-transform:uppercase; }
   .section-head .n { margin-left:auto; font-size:.8rem; opacity:.85; }
-  .card { border:1px solid #b9c3cc; border-radius:8px; background:#fff; margin:0 0 .55rem; box-shadow:0 1px 3px rgba(20,40,60,.06); }
-  .card > summary { list-style:none; cursor:pointer; display:flex; flex-wrap:wrap; align-items:center; gap:.35rem .6rem; padding:.5rem .8rem; border-radius:8px; }
+  .card { border:1px solid #9fb3c4; border-radius:8px; background:#fff; margin:0 0 .55rem; box-shadow:0 1px 3px rgba(20,40,60,.08); }
+  .card > summary { list-style:none; cursor:pointer; display:flex; flex-wrap:wrap; align-items:center; gap:.35rem .6rem; padding:.5rem .8rem; border-radius:7px; background:#e6eef5; }
   .card > summary::-webkit-details-marker, .event > summary::-webkit-details-marker { display:none; }
-  .card > summary:hover { background:#f4f7f9; }
-  .card[open] > summary { border-bottom:1px solid #e3e8ec; border-radius:8px 8px 0 0; background:#f4f7f9; }
+  .card > summary:hover { background:#d8e5f0; }
+  .card[open] > summary { border-bottom:1px solid #a9bfd2; border-radius:7px 7px 0 0; background:#d8e5f0; }
+  .card > summary .tag { background:#fff; border:1px solid #bfd0df; }
   .caret { display:inline-block; width:.9rem; color:var(--teal); transition:transform .15s; font-size:.85rem; }
   details[open] > summary > .caret { transform:rotate(90deg); }
   .vname { font-size:1.08rem; font-weight:650; color:var(--accent); }
@@ -54,11 +57,13 @@
   .vhead { display:flex; flex-direction:column; align-items:flex-start; flex:1 1 14rem; min-width:0; max-width:100%; }
   .vtitle { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem .6rem; max-width:100%; }
   .vhead .vb-addr { margin:.2rem 0 0; color:var(--muted); font-size:.78rem; line-height:1.35; max-width:38rem; overflow-wrap:anywhere; }
-  .vhead .vb-phone { margin:.15rem 0 0; font-size:.88rem; line-height:1.35; }
-  .vhead .vb-phone a.vb-phone-text { color:var(--ink); text-decoration:none; }
-  .vhead .vb-phone a.vb-phone-text:hover, .vhead .vb-phone a.vb-phone-text:focus-visible { text-decoration:underline; }
+  .vhead .vb-phone { display:flex; align-items:center; flex-wrap:wrap; margin:.15rem 0 0; font-size:.88rem; line-height:1.35; color:var(--ink); }
+  .vb-phone-text { color:var(--ink); }
+  a.call-btn { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; min-width:2.85rem; margin:0 0 0 .5rem; padding:.14rem .55rem; font:inherit; font-size:.74rem; font-weight:650; letter-spacing:.02em; line-height:1.2; white-space:nowrap; text-decoration:none; color:#1d5f73; background:#fff; border:1px solid #1d5f73; border-radius:999px; cursor:pointer; transition:background .12s, color .12s, border-color .12s; }
+  a.call-btn:hover, a.call-btn:focus-visible { background:#14293d; border-color:#14293d; color:#fff; text-decoration:none; }
+  a.call-btn:focus-visible { outline:3px solid #e0a526; outline-offset:2px; }
   /* Right-arrow website button next to a venue name */
-  .venue-site-btn { display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; width:1.45rem; height:1.45rem; border-radius:50%; border:1px solid #1d5f73; background:#fff; color:#1d5f73; font-family:Arial, Helvetica, sans-serif; font-size:.95rem; font-weight:700; line-height:1; text-decoration:none; vertical-align:middle; transition:background .12s, color .12s, border-color .12s; }
+  .venue-site-btn { display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; min-width:2.85rem; padding:.14rem .55rem; border-radius:999px; border:1px solid #1d5f73; background:#fff; color:#1d5f73; font-family:Arial, Helvetica, sans-serif; font-size:.82rem; font-weight:700; line-height:1.2; text-decoration:none; vertical-align:middle; transition:background .12s, color .12s, border-color .12s; }
   .venue-site-btn:hover, .venue-site-btn:focus-visible { background:#14293d; border-color:#14293d; color:#fff; }
   .venue-site-btn:focus-visible { outline:3px solid #e0a526; outline-offset:2px; }
   /* Venue cards: anchor targets and landing highlight */
@@ -826,9 +831,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   a.area-venue-link:hover, a.area-venue-link:focus-visible { text-decoration:underline; text-underline-offset:2px; }
   ul.area-venues .av-counts { margin-left:auto; color:var(--muted); font-size:.82rem; white-space:nowrap; }
   ul.area-venues .vb-addr { display:block; margin:.15rem 0 0; color:var(--muted); font-size:.78rem; line-height:1.35; overflow-wrap:anywhere; }
-  ul.area-venues .vb-phone { display:block; margin:.1rem 0 0; font-size:.86rem; }
-  ul.area-venues .vb-phone a { color:var(--ink); text-decoration:none; }
-  ul.area-venues .vb-phone a:hover { text-decoration:underline; }
+  ul.area-venues .vb-phone { display:flex; align-items:center; flex-wrap:wrap; margin:.15rem 0 0; font-size:.86rem; color:var(--ink); }
   ul.area-venues .av-note { display:block; margin:.15rem 0 0; color:var(--muted); font-size:.8rem; font-style:italic; }
   .leaflet-popup-content .map-popup { min-width:14rem; max-width:21rem; font-family:inherit; }
   .map-popup h3 { margin:0 0 .2rem; font-size:1rem; font-weight:650; color:var(--accent); }
@@ -854,6 +857,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <p class="back"><a href="index.html">&larr; Sarasota Events</a></p>
   <header>
     <h1>Sarasota Meetup Event Photos</h1>
+    <p class="disclaimer">These photos are for the group's benefit.<br>No commercial use is allowed.</p>
     <p class="lede">Meetup photos from Google Drive. Use <b>By Venue</b> to browse venues and their event dates, or <b>By Area</b> to see venues grouped by area on a map, or <b>By Date</b> to browse by month. Open an event to see its photo thumbnails. Click a thumbnail to view it large and swipe through that event's photos, or use &ldquo;Open in Drive&rdquo; for the full-size photo.</p>
   </header>
   <ul class="stats" id="stats"></ul>
@@ -24024,7 +24028,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     if (c.address) out += '<span class="vb-addr"><span class="vb-addr-text">' + esc(c.address) + "</span></span>";
     if (c.phone) {
       var h = telHref(c.phone);
-      out += '<span class="vb-phone">' + (h ? '<a class="vb-phone-text" href="' + esc(h) + '">' + esc(c.phone) + "</a>" : '<span class="vb-phone-text">' + esc(c.phone) + "</span>") + "</span>";
+      out += '<span class="vb-phone"><span class="vb-phone-text">' + esc(c.phone) + "</span>" + (h ? '<a class="call-btn" href="' + esc(h) + '">Call</a>' : "") + "</span>";
     }
     return out;
   }
@@ -24208,7 +24212,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       var h = '<li><span class="av-top">' + venueLink(g, q, "area-venue-link") +
         '<span class="av-counts">' + plural(st.dated, "event date", "event dates") + (st.events > st.dated ? " + undated" : "") + " &middot; " + plural(st.photos, "photo", "photos") + "</span></span>";
       if (c.address) h += '<span class="vb-addr">' + esc(c.address) + "</span>";
-      if (c.phone) { var t = telHref(c.phone); h += '<span class="vb-phone">' + (t ? '<a href="' + esc(t) + '">' + esc(c.phone) + "</a>" : esc(c.phone)) + "</span>"; }
+      if (c.phone) { var t = telHref(c.phone); h += '<span class="vb-phone"><span class="vb-phone-text">' + esc(c.phone) + "</span>" + (t ? '<a class="call-btn" href="' + esc(t) + '">Call</a>' : "") + "</span>"; }
       if (note) h += '<span class="av-note">' + esc(note) + "</span>";
       return h + "</li>";
     }
