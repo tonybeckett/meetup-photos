@@ -946,706 +946,713 @@ svg.leaflet-image-layer.leaflet-interactive path {
 //# sourceMappingURL=leaflet.js.map
 </script>
 <script type="application/json" id="embedded-areas">{
- "areas": [
-  {
-   "id": "bradenton-cortez-ellenton",
-   "name": "Bradenton, Cortez & Ellenton",
-   "color": "#c45c26"
-  },
-  {
-   "id": "lakewood-ranch",
-   "name": "Lakewood Ranch",
-   "color": "#3d7a4a"
-  },
-  {
-   "id": "utc",
-   "name": "UTC",
-   "color": "#6b5a9e"
-  },
-  {
-   "id": "st-armands-lido",
-   "name": "St. Armands & Lido Key",
-   "color": "#b8860b"
-  },
-  {
-   "id": "downtown-sarasota",
-   "name": "Downtown Sarasota",
-   "color": "#8a3d6b"
-  },
-  {
-   "id": "sarasota-other",
-   "name": "Sarasota (other)",
-   "color": "#c43c3c"
-  },
-  {
-   "id": "siesta-key",
-   "name": "Siesta Key",
-   "color": "#1a8a8a"
-  },
-  {
-   "id": "osprey-casey-key",
-   "name": "Osprey & Casey Key",
-   "color": "#7a4a1a"
-  },
-  {
-   "id": "nokomis-englewood",
-   "name": "Nokomis & Englewood",
-   "color": "#d4780a"
-  },
-  {
-   "id": "venice-wellen-park",
-   "name": "Venice & Wellen Park",
-   "color": "#2f5d9f"
+  "areas": [
+    {
+      "id": "bradenton-cortez-ellenton",
+      "name": "Bradenton, Cortez & Ellenton",
+      "color": "#c45c26"
+    },
+    {
+      "id": "lakewood-ranch",
+      "name": "Lakewood Ranch",
+      "color": "#3d7a4a"
+    },
+    {
+      "id": "utc",
+      "name": "UTC",
+      "color": "#6b5a9e"
+    },
+    {
+      "id": "st-armands-lido",
+      "name": "St. Armands & Lido Key",
+      "color": "#b8860b"
+    },
+    {
+      "id": "downtown-sarasota",
+      "name": "Downtown Sarasota",
+      "color": "#8a3d6b"
+    },
+    {
+      "id": "sarasota-other",
+      "name": "Sarasota (other)",
+      "color": "#c43c3c"
+    },
+    {
+      "id": "siesta-key",
+      "name": "Siesta Key",
+      "color": "#1a8a8a"
+    },
+    {
+      "id": "osprey-casey-key",
+      "name": "Osprey & Casey Key",
+      "color": "#7a4a1a"
+    },
+    {
+      "id": "nokomis-englewood",
+      "name": "Nokomis & Englewood",
+      "color": "#d4780a"
+    },
+    {
+      "id": "venice-wellen-park",
+      "name": "Venice & Wellen Park",
+      "color": "#2f5d9f"
+    }
+  ],
+  "unmapped_groups": [
+    {
+      "id": "downtown-general",
+      "name": "Downtown Sarasota (general location)",
+      "area": "downtown-sarasota",
+      "note": "General area only, no street address, so it is listed but not pinned."
+    },
+    {
+      "id": "private",
+      "name": "Private homes & clubhouses",
+      "note": "Private venues are listed by name only, with no address or map pin."
+    }
+  ],
+  "venues": {
+    "88 Live Piano Bar": {
+      "area": "bradenton-cortez-ellenton",
+      "address": "6640 Cortez Rd W, Suite A, Bradenton, FL 34210",
+      "lat": 27.4627553,
+      "lon": -82.6256586,
+      "mapped": true,
+      "coord_source": "Nominatim/Census house 6640 Cortez Rd W (agree within 2 m); ArcGIS point 220 m off at a gas station"
+    },
+    "Apollonia Grill": {
+      "area": "sarasota-other",
+      "address": "4956 S. Tamiami Trail, Sarasota, FL 34231",
+      "lat": 27.2832228,
+      "lon": -82.5308215,
+      "mapped": true,
+      "coord_source": "Restaurant Finder geocode cache (restaurant geocode_cache: nominatim+census)"
+    },
+    "Art Ovation Hotel - Perspective Rooftop Bar": {
+      "area": "downtown-sarasota",
+      "address": "1255 North Palm Avenue, Sarasota, FL 34236",
+      "lat": 27.3367389,
+      "lon": -82.5446284,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Bayfront Park": {
+      "area": "downtown-sarasota",
+      "address": "5 Bayfront Drive, Sarasota, FL 34236",
+      "lat": 27.335241,
+      "lon": -82.5463524,
+      "mapped": true,
+      "coord_source": "Nominatim/Census house 5 Bayfront Drive (agree within 7 m)"
+    },
+    "Bevardi's Salute": {
+      "area": "downtown-sarasota",
+      "address": "23 N Lemon Ave, Sarasota, FL 34236",
+      "lat": 27.3370196,
+      "lon": -82.5407469,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Big Top Brewing Company": {
+      "area": "lakewood-ranch",
+      "address": "3045 Fruitville Commons Blvd, Sarasota, FL 34240",
+      "lat": 27.3405869,
+      "lon": -82.4449775,
+      "mapped": true,
+      "coord_source": "ArcGIS point address 3045 Fruitville Commons Blvd / POI Big Top Brewing Company (OSM still has the old Fruitville Rd site)"
+    },
+    "Blase Martini Bar": {
+      "area": "siesta-key",
+      "address": "5263 Ocean Blvd, Siesta Key, FL 34242",
+      "lat": 27.2746866,
+      "lon": -82.564173,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Bowlero Gulf Gate": {
+      "area": "sarasota-other",
+      "address": "7221 S Tamiami Trail, Sarasota, FL 34231",
+      "lat": 27.2500554,
+      "lon": -82.5134151,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Brick's Smoked Meats": {
+      "area": "downtown-sarasota",
+      "address": "1528 State St, Sarasota, FL 34236",
+      "lat": 27.3355813,
+      "lon": -82.5399863,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Buffet City": {
+      "area": "sarasota-other",
+      "address": "4458 Bee Ridge Rd, Sarasota, FL 34233",
+      "lat": 27.2986553,
+      "lon": -82.4796284,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "C'est La Vie": {
+      "area": "lakewood-ranch",
+      "address": "9118 Town Center Pkwy, Suite 102, Lakewood Ranch, FL 34202",
+      "lat": 27.3910612,
+      "lon": -82.4411501,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Caddy's Bradenton": {
+      "area": "bradenton-cortez-ellenton",
+      "address": "801 Riverside Dr E, Bradenton, FL 34208",
+      "lat": 27.500062,
+      "lon": -82.5572561,
+      "mapped": true,
+      "coord_source": "ArcGIS point address / POI 'Caddy's Bradenton, 801 Riverside Drive'"
+    },
+    "Cadillac Jack's Honky Tonk Saloon": {
+      "area": "sarasota-other",
+      "address": "5247 South Tamiami Trail, Sarasota, FL 34231",
+      "lat": 27.2772257,
+      "lon": -82.5305661,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Cafe Gabbiano": {
+      "area": "siesta-key",
+      "address": "5104 Ocean Boulevard, Siesta Key, FL 34242",
+      "lat": 27.2771695,
+      "lon": -82.564383,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Caf\u00e9 on St. Armands": {
+      "area": "st-armands-lido",
+      "address": "431 St. Armands Circle, Sarasota, FL 34236",
+      "lat": 27.3190902,
+      "lon": -82.5769051,
+      "mapped": true,
+      "coord_source": "Restaurant Finder geocode cache (restaurant geocode_cache: nominatim+census)"
+    },
+    "Camelot East Clubhouse": {
+      "area": null,
+      "group": "private",
+      "lat": null,
+      "lon": null,
+      "mapped": false
+    },
+    "Camelot Lakes Clubhouse": {
+      "area": null,
+      "group": "private",
+      "lat": null,
+      "lon": null,
+      "mapped": false
+    },
+    "Captain Curt's Crab & Oyster Bar": {
+      "area": "siesta-key",
+      "address": "1200 Old Stickney Point Road, Siesta Key, FL 34242",
+      "lat": 27.251324,
+      "lon": -82.534889,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Casey Key Resort - Mainland": {
+      "area": "osprey-casey-key",
+      "address": "1660 S Tamiami Trail, Osprey, FL 34229",
+      "lat": 27.1723578,
+      "lon": -82.4791661,
+      "mapped": true,
+      "coord_source": "US Census address-range 1660 S Tamiami Trl, Osprey (ArcGIS point 163 m away agrees; Nominatim only street-level)"
+    },
+    "Cask & Ale": {
+      "area": "downtown-sarasota",
+      "address": "1548 Main St, Sarasota, FL 34236",
+      "lat": 27.3363757,
+      "lon": -82.5396441,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Chevy's 51": {
+      "area": "venice-wellen-park",
+      "address": "549 US-41 Bypass N, Venice, FL 34285",
+      "lat": 27.1063886,
+      "lon": -82.4389177,
+      "mapped": true,
+      "coord_source": "ArcGIS point address 549 US Hwy 41 Byp N; OSM node Chaz 51 Steakhouse 549 US 41 By-Pass ~100 m away (Census interpolation 1.8 km off)"
+    },
+    "Connors Steak & Seafood": {
+      "area": "sarasota-other",
+      "address": "3501 S. Tamiami Trail, Ste. 1165, Sarasota, FL 34239",
+      "lat": 27.3016687,
+      "lon": -82.5273462,
+      "mapped": true,
+      "coord_source": "Restaurant Finder geocode cache (restaurant geocode_cache: nominatim)"
+    },
+    "Der Dutchman": {
+      "area": "sarasota-other",
+      "address": "3713 Bahia Vista Street, Sarasota, FL 34232",
+      "lat": 27.3233728,
+      "lon": -82.4948093,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Downtown Sarasota": {
+      "area": "downtown-sarasota",
+      "group": "downtown-general",
+      "lat": null,
+      "lon": null,
+      "mapped": false
+    },
+    "Duff's Famous Wings": {
+      "area": "sarasota-other",
+      "address": "3900 Clark Rd, Sarasota, FL 34233",
+      "lat": 27.2683874,
+      "lon": -82.4896589,
+      "mapped": true,
+      "coord_source": "ArcGIS point address 3900 Clark Rd (Nominatim first hit was a vet clinic at same number)"
+    },
+    "Ed's Tavern": {
+      "area": "lakewood-ranch",
+      "address": "10719 Rodeo Dr, Lakewood Ranch, FL 34202",
+      "lat": 27.3955588,
+      "lon": -82.4343664,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Embassy Suites by Hilton Sarasota": {
+      "area": "downtown-sarasota",
+      "address": "202 N Tamiami Trail, Sarasota, FL 34236",
+      "lat": 27.3382354,
+      "lon": -82.5465809,
+      "mapped": true,
+      "coord_source": "ArcGIS point address; OSM hotel way at same spot (Nominatim text search hit the street)"
+    },
+    "Encore Live": {
+      "area": "sarasota-other",
+      "address": "8341 N Lockwood Ridge Rd, Sarasota, FL 34243",
+      "lat": 27.3910123,
+      "lon": -82.5032132,
+      "mapped": true,
+      "coord_source": "ArcGIS point address 8341 Lockwood Ridge Rd (Census 241 m away; Nominatim street-level)"
+    },
+    "Evie's on the Bay": {
+      "area": "osprey-casey-key",
+      "address": "135 Bayview Drive, Osprey, FL 34229",
+      "lat": 27.1952274,
+      "lon": -82.4918647,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Florida Studio Theatre": {
+      "area": "downtown-sarasota",
+      "address": "1241 N. Palm Avenue, Sarasota, FL 34236",
+      "lat": 27.3365942,
+      "lon": -82.5454155,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Fuzzy's Taco Shop": {
+      "area": "utc",
+      "address": "2515 University Pkwy, Suite 101, Sarasota, FL 34243",
+      "lat": 27.3889309,
+      "lon": -82.519582,
+      "mapped": true,
+      "coord_source": "Nominatim house 2515 University Pkwy (2nd hit; 1st hit reverse-geocodes to 2343 University Pkwy); Census 80 m, ArcGIS 100 m"
+    },
+    "Heritage Oaks Golf & Country Club": {
+      "area": null,
+      "group": "private",
+      "lat": null,
+      "lon": null,
+      "mapped": false
+    },
+    "Jane & Oriane's house": {
+      "area": null,
+      "group": "private",
+      "lat": null,
+      "lon": null,
+      "mapped": false
+    },
+    "Jungle Hideaway": {
+      "area": "sarasota-other",
+      "address": "2525 S Tamiami Trail, Sarasota, FL 34239",
+      "lat": 27.3111281,
+      "lon": -82.5294403,
+      "mapped": true,
+      "coord_source": "ArcGIS point address 2525 S Tamiami Trl (Census 80 m; Nominatim street-level)"
+    },
+    "Kendo Asian Cuisine Sushi and Hibachi": {
+      "area": "venice-wellen-park",
+      "address": "1657 S US-41 Bypass, Venice, FL 34293",
+      "lat": 27.0751471,
+      "lon": -82.4235936,
+      "mapped": true,
+      "coord_source": "ArcGIS point address 1657 US Highway 41 Byp S, Venice"
+    },
+    "LeBarge Tropical Cruises": {
+      "area": "downtown-sarasota",
+      "address": "2 Marina Plaza, Sarasota, FL 34236",
+      "lat": 27.333041,
+      "lon": -82.545697,
+      "mapped": true,
+      "coord_source": "Restaurant Finder geocode cache (restaurant geocode_cache: nominatim+census)"
+    },
+    "Lido Beach": {
+      "area": "st-armands-lido",
+      "address": "400 Ben Franklin Drive, Sarasota, FL 34236",
+      "lat": 27.314473,
+      "lon": -82.579632,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Mama G's Coffee & Bakery": {
+      "area": "utc",
+      "address": "8431 N Tamiami Trail #2015, Sarasota, FL 34243",
+      "lat": 27.3905813,
+      "lon": -82.5593909,
+      "mapped": true,
+      "coord_source": "ArcGIS point address / POI Mama G's Coffee (Census 55 m; Nominatim matched wrong city)"
+    },
+    "Marcel": {
+      "area": "downtown-sarasota",
+      "address": "1568 Main St, Sarasota, FL 34236",
+      "lat": 27.3363764,
+      "lon": -82.5392849,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Marina Jack's": {
+      "area": "downtown-sarasota",
+      "address": "2 Marina Plaza, Sarasota, FL 34236",
+      "lat": 27.333041,
+      "lon": -82.545697,
+      "mapped": true,
+      "coord_source": "Restaurant Finder geocode cache (restaurant geocode_cache: nominatim+census)"
+    },
+    "Mattison's City Grille": {
+      "area": "downtown-sarasota",
+      "address": "1 N. Lemon Avenue, Sarasota, FL 34236",
+      "lat": 27.336571,
+      "lon": -82.540745,
+      "mapped": true,
+      "coord_source": "Restaurant Finder geocode cache (restaurant geocode_cache: nominatim+census)"
+    },
+    "Miguel's Restaurant": {
+      "area": "siesta-key",
+      "address": "6631 Midnight Pass Road, Siesta Key, FL 34242",
+      "lat": 27.2495737,
+      "lon": -82.5334145,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Mirabella's Coastal Italian": {
+      "area": "nokomis-englewood",
+      "address": "2300 N Tamiami Trl, Nokomis, FL 34275",
+      "lat": 27.1565076,
+      "lon": -82.4692815,
+      "mapped": true,
+      "coord_source": "ArcGIS point address 2300 Tamiami Trl N, Nokomis"
+    },
+    "Motorworks Brewing": {
+      "area": "bradenton-cortez-ellenton",
+      "address": "1014 9th Street West, Bradenton, FL 34205",
+      "lat": 27.4905078,
+      "lon": -82.5716253,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Mr. Tequila Authentic Mexican Restaurant": {
+      "area": "sarasota-other",
+      "address": "3969 Cattlemen Rd, Suite 140, Sarasota, FL 34233",
+      "lat": 27.2974756,
+      "lon": -82.4514866,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Nokomis Beach": {
+      "area": "nokomis-englewood",
+      "address": "100 Casey Key Rd, Nokomis, FL 34275",
+      "lat": 27.12506,
+      "lon": -82.470414,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "O'Leary's Tiki Bar & Grill": {
+      "area": "downtown-sarasota",
+      "address": "5 Bayfront Drive, Sarasota, FL 34236",
+      "lat": 27.335241,
+      "lon": -82.5463524,
+      "mapped": true,
+      "coord_source": "Nominatim/Census house 5 Bayfront Drive (agree within 7 m)"
+    },
+    "Pangea Alchemy Lab": {
+      "area": "downtown-sarasota",
+      "address": "1564 Main St, Sarasota, FL 34236",
+      "lat": 27.3363763,
+      "lon": -82.5393567,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Patricks 1481": {
+      "area": "downtown-sarasota",
+      "address": "1481 Main St, Sarasota, FL 34236",
+      "lat": 27.3365335,
+      "lon": -82.541106,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Peculiar pub": {
+      "area": "lakewood-ranch",
+      "address": "8130 Lakewood Main St, Ste 104, Lakewood Ranch, FL 34202",
+      "lat": 27.3945936,
+      "lon": -82.4356419,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Pop's Sunset Grill": {
+      "area": "nokomis-englewood",
+      "address": "112 Circuit Road, Nokomis, FL 34275",
+      "lat": 27.1230731,
+      "lon": -82.4683908,
+      "mapped": true,
+      "coord_source": "Restaurant Finder geocode cache (restaurant geocode_cache: nominatim+census)"
+    },
+    "Raffurty's Bar & Grill": {
+      "area": "downtown-sarasota",
+      "address": "1888 Main St, Sarasota, FL 34236",
+      "lat": 27.33638,
+      "lon": -82.5332624,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Salty Jim's Island Bar & Grill": {
+      "area": "sarasota-other",
+      "address": "3655 Webber St, Sarasota, FL 34232",
+      "lat": 27.3083644,
+      "lon": -82.4966052,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Sarasota Opera House": {
+      "area": "downtown-sarasota",
+      "address": "61 N Pineapple Ave, Sarasota, FL 34236",
+      "lat": 27.3368625,
+      "lon": -82.5433572,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Sarasota Polo Club": {
+      "area": "lakewood-ranch",
+      "address": "8201 Polo Club Lane, Lakewood Ranch, FL 34240",
+      "lat": 27.37834,
+      "lon": -82.403472,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Sarasota Toy Museum": {
+      "area": "sarasota-other",
+      "address": "3580 17th St, Sarasota, FL 34235",
+      "lat": 27.352296,
+      "lon": -82.4980796,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Sharky's on the Pier": {
+      "area": "venice-wellen-park",
+      "address": "1600 Harbor Drive South, Venice, FL 34285",
+      "lat": 27.0730115,
+      "lon": -82.450505,
+      "mapped": true,
+      "coord_source": "ArcGIS POI Sharkey's Restaurant and Pier, 1600 Harbor Dr S"
+    },
+    "Shattered Glass Art Studio SRQ": {
+      "area": "sarasota-other",
+      "address": "2740 Stickney Point Rd, Sarasota, FL 34231",
+      "lat": 27.2677666,
+      "lon": -82.5154352,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Siesta Key Beach": {
+      "area": "siesta-key",
+      "address": "948 Beach Road, Sarasota, FL 34242",
+      "lat": 27.2672111,
+      "lon": -82.5528572,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Stottlemyer's Smokehouse": {
+      "area": "lakewood-ranch",
+      "address": "19 East Road, Sarasota, FL 34240",
+      "lat": 27.3374606,
+      "lon": -82.4265376,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Strathmore Villas Clubhouse": {
+      "area": null,
+      "group": "private",
+      "lat": null,
+      "lon": null,
+      "mapped": false
+    },
+    "T.J. Carney's Pub & Grille": {
+      "area": "venice-wellen-park",
+      "address": "231 West Venice Avenue, Venice, FL 34285",
+      "lat": 27.0997971,
+      "lon": -82.4462019,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Temple Sinai": {
+      "area": "sarasota-other",
+      "address": "4631 S. Lockwood Ridge Rd., Sarasota, FL 34231",
+      "lat": 27.287149,
+      "lon": -82.5057554,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "The Gator Club": {
+      "area": "downtown-sarasota",
+      "address": "1490 Main Street, Sarasota, FL 34236",
+      "lat": 27.336226,
+      "lon": -82.5408044,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "The Green at UTC": {
+      "area": "utc",
+      "address": "125 N Cattlemen Rd, Sarasota, FL 34243",
+      "lat": 27.3860731,
+      "lon": -82.4560926,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "The O Bar": {
+      "area": "osprey-casey-key",
+      "address": "748 South Tamiami Trail, Osprey, FL 34229",
+      "lat": 27.1852816,
+      "lon": -82.485274,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "The Westin Sarasota": {
+      "area": "downtown-sarasota",
+      "address": "100 Marina View Dr, Sarasota, FL 34236",
+      "lat": 27.3366864,
+      "lon": -82.547284,
+      "mapped": true,
+      "coord_source": "ArcGIS point address 100 Marina View Dr; OSM building way 'The Westin Sarasota'"
+    },
+    "Toasted Mango Cafe": {
+      "area": "siesta-key",
+      "address": "6621 Midnight Pass Rd, Sarasota, FL 34242",
+      "lat": 27.2500025,
+      "lon": -82.5328512,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Total Wine & More": {
+      "area": "sarasota-other",
+      "address": "8280 S Tamiami Trail, Sarasota, FL 34238",
+      "lat": 27.230653,
+      "lon": -82.4966982,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Tuscany Nokomis": {
+      "area": "nokomis-englewood",
+      "address": "2300 N Tamiami Trail, Nokomis, FL 34275",
+      "lat": 27.1565076,
+      "lon": -82.4692815,
+      "mapped": true,
+      "coord_source": "ArcGIS point address 2300 Tamiami Trl N, Nokomis / POI Tuscany Nokomis"
+    },
+    "Unity of Sarasota": {
+      "area": "sarasota-other",
+      "address": "3023 Proctor Rd., Sarasota, FL 34231",
+      "lat": 27.2841582,
+      "lon": -82.5091302,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "VFW Sunshine Post 3233": {
+      "area": "sarasota-other",
+      "address": "124 S Tuttle Ave, Sarasota, FL 34237",
+      "lat": 27.33499,
+      "lon": -82.5145513,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Venice Police Department": {
+      "area": "venice-wellen-park",
+      "address": "1575 E Venice Ave, Venice, FL 34292",
+      "lat": 27.0995711,
+      "lon": -82.4107929,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Wendy's house": {
+      "area": null,
+      "group": "private",
+      "lat": null,
+      "lon": null,
+      "mapped": false
+    },
+    "Woody's River Roo Pub & Grill": {
+      "area": "bradenton-cortez-ellenton",
+      "address": "5717 18th St. East, Ellenton, FL 34222",
+      "lat": 27.5289333,
+      "lon": -82.5056426,
+      "mapped": true,
+      "coord_source": "Nominatim house/POI level; US Census cross-check"
+    },
+    "Blue Dolphin Cafe": {
+      "area": "st-armands-lido",
+      "address": "470 John Ringling Blvd, Sarasota, FL 34236",
+      "lat": 27.3188282,
+      "lon": -82.5759804,
+      "mapped": true,
+      "coord_source": "Nominatim POI node \"Blue Dolphin Cafe\" 470 John Ringling Blvd (ArcGIS point address 14 m, US Census 35 m)"
+    },
+    "Deep Lagoon Seafood & Oyster House": {
+      "area": "osprey-casey-key",
+      "address": "482 Blackburn Point Road, Osprey, FL 34229",
+      "lat": 27.180846,
+      "lon": -82.4918541,
+      "mapped": true,
+      "coord_source": "Nominatim POI way \"Deep Lagoon Seafood and Oyster House\" 482 Blackburn Point Rd (OSM building way 1462619726 center 3 m away; ArcGIS point address 101 m, US Census 131 m)"
+    },
+    "GROVE": {
+      "area": "lakewood-ranch",
+      "address": "10670 Boardwalk Loop, Lakewood Ranch, FL 34202",
+      "lat": 27.3934312,
+      "lon": -82.4362151,
+      "mapped": true,
+      "coord_source": "Nominatim POI node \"GROVE - Restaurant - Patio - Ballroom\" 10670 Boardwalk Loop (ArcGIS point address 7 m, US Census 33 m)"
+    },
+    "Hyde Park Prime Steakhouse": {
+      "area": "downtown-sarasota",
+      "address": "35 South Lemon Avenue, Sarasota, FL 34236",
+      "lat": 27.3361387,
+      "lon": -82.5405495,
+      "mapped": true,
+      "coord_source": "Restaurant Finder geocode cache (restaurant geocode_cache: nominatim+census)"
+    },
+    "City Island Park": {
+      "area": "st-armands-lido",
+      "address": "1799 Ken Thompson Pkwy, Sarasota, FL 34236",
+      "lat": 27.3350428,
+      "lon": -82.5741634,
+      "mapped": true,
+      "coord_source": "OSM/Nominatim leisure=park centroid \"Ken Thompson Park\" (way 522222161) on City Island; ArcGIS POI Ken Thompson Park 27.3351,-82.57435 (15 m); address 1799 Ken Thompson Pkwy per Google Maps/MapQuest 'City Island Park'"
+    },
+    "Private House": {
+      "area": null,
+      "group": "private",
+      "lat": null,
+      "lon": null,
+      "mapped": false
+    }
   }
- ],
- "unmapped_groups": [
-  {
-   "id": "downtown-general",
-   "name": "Downtown Sarasota (general location)",
-   "area": "downtown-sarasota",
-   "note": "General area only, no street address, so it is listed but not pinned."
-  },
-  {
-   "id": "private",
-   "name": "Private homes & clubhouses",
-   "note": "Private venues are listed by name only, with no address or map pin."
-  }
- ],
- "venues": {
-  "88 Live Piano Bar": {
-   "area": "bradenton-cortez-ellenton",
-   "address": "6640 Cortez Rd W, Suite A, Bradenton, FL 34210",
-   "lat": 27.4627553,
-   "lon": -82.6256586,
-   "mapped": true,
-   "coord_source": "Nominatim/Census house 6640 Cortez Rd W (agree within 2 m); ArcGIS point 220 m off at a gas station"
-  },
-  "Apollonia Grill": {
-   "area": "sarasota-other",
-   "address": "4956 S. Tamiami Trail, Sarasota, FL 34231",
-   "lat": 27.2832228,
-   "lon": -82.5308215,
-   "mapped": true,
-   "coord_source": "Restaurant Finder geocode cache (restaurant geocode_cache: nominatim+census)"
-  },
-  "Art Ovation Hotel - Perspective Rooftop Bar": {
-   "area": "downtown-sarasota",
-   "address": "1255 North Palm Avenue, Sarasota, FL 34236",
-   "lat": 27.3367389,
-   "lon": -82.5446284,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Bayfront Park": {
-   "area": "downtown-sarasota",
-   "address": "5 Bayfront Drive, Sarasota, FL 34236",
-   "lat": 27.335241,
-   "lon": -82.5463524,
-   "mapped": true,
-   "coord_source": "Nominatim/Census house 5 Bayfront Drive (agree within 7 m)"
-  },
-  "Bevardi's Salute": {
-   "area": "downtown-sarasota",
-   "address": "23 N Lemon Ave, Sarasota, FL 34236",
-   "lat": 27.3370196,
-   "lon": -82.5407469,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Big Top Brewing Company": {
-   "area": "lakewood-ranch",
-   "address": "3045 Fruitville Commons Blvd, Sarasota, FL 34240",
-   "lat": 27.3405869,
-   "lon": -82.4449775,
-   "mapped": true,
-   "coord_source": "ArcGIS point address 3045 Fruitville Commons Blvd / POI Big Top Brewing Company (OSM still has the old Fruitville Rd site)"
-  },
-  "Blase Martini Bar": {
-   "area": "siesta-key",
-   "address": "5263 Ocean Blvd, Siesta Key, FL 34242",
-   "lat": 27.2746866,
-   "lon": -82.564173,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Bowlero Gulf Gate": {
-   "area": "sarasota-other",
-   "address": "7221 S Tamiami Trail, Sarasota, FL 34231",
-   "lat": 27.2500554,
-   "lon": -82.5134151,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Brick's Smoked Meats": {
-   "area": "downtown-sarasota",
-   "address": "1528 State St, Sarasota, FL 34236",
-   "lat": 27.3355813,
-   "lon": -82.5399863,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Buffet City": {
-   "area": "sarasota-other",
-   "address": "4458 Bee Ridge Rd, Sarasota, FL 34233",
-   "lat": 27.2986553,
-   "lon": -82.4796284,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "C'est La Vie": {
-   "area": "lakewood-ranch",
-   "address": "9118 Town Center Pkwy, Suite 102, Lakewood Ranch, FL 34202",
-   "lat": 27.3910612,
-   "lon": -82.4411501,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Caddy's Bradenton": {
-   "area": "bradenton-cortez-ellenton",
-   "address": "801 Riverside Dr E, Bradenton, FL 34208",
-   "lat": 27.500062,
-   "lon": -82.5572561,
-   "mapped": true,
-   "coord_source": "ArcGIS point address / POI 'Caddy's Bradenton, 801 Riverside Drive'"
-  },
-  "Cadillac Jack's Honky Tonk Saloon": {
-   "area": "sarasota-other",
-   "address": "5247 South Tamiami Trail, Sarasota, FL 34231",
-   "lat": 27.2772257,
-   "lon": -82.5305661,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Cafe Gabbiano": {
-   "area": "siesta-key",
-   "address": "5104 Ocean Boulevard, Siesta Key, FL 34242",
-   "lat": 27.2771695,
-   "lon": -82.564383,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Café on St. Armands": {
-   "area": "st-armands-lido",
-   "address": "431 St. Armands Circle, Sarasota, FL 34236",
-   "lat": 27.3190902,
-   "lon": -82.5769051,
-   "mapped": true,
-   "coord_source": "Restaurant Finder geocode cache (restaurant geocode_cache: nominatim+census)"
-  },
-  "Camelot East Clubhouse": {
-   "area": null,
-   "group": "private",
-   "lat": null,
-   "lon": null,
-   "mapped": false
-  },
-  "Camelot Lakes Clubhouse": {
-   "area": null,
-   "group": "private",
-   "lat": null,
-   "lon": null,
-   "mapped": false
-  },
-  "Captain Curt's Crab & Oyster Bar": {
-   "area": "siesta-key",
-   "address": "1200 Old Stickney Point Road, Siesta Key, FL 34242",
-   "lat": 27.251324,
-   "lon": -82.534889,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Casey Key Resort - Mainland": {
-   "area": "osprey-casey-key",
-   "address": "1660 S Tamiami Trail, Osprey, FL 34229",
-   "lat": 27.1723578,
-   "lon": -82.4791661,
-   "mapped": true,
-   "coord_source": "US Census address-range 1660 S Tamiami Trl, Osprey (ArcGIS point 163 m away agrees; Nominatim only street-level)"
-  },
-  "Cask & Ale": {
-   "area": "downtown-sarasota",
-   "address": "1548 Main St, Sarasota, FL 34236",
-   "lat": 27.3363757,
-   "lon": -82.5396441,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Chevy's 51": {
-   "area": "venice-wellen-park",
-   "address": "549 US-41 Bypass N, Venice, FL 34285",
-   "lat": 27.1063886,
-   "lon": -82.4389177,
-   "mapped": true,
-   "coord_source": "ArcGIS point address 549 US Hwy 41 Byp N; OSM node Chaz 51 Steakhouse 549 US 41 By-Pass ~100 m away (Census interpolation 1.8 km off)"
-  },
-  "Connors Steak & Seafood": {
-   "area": "sarasota-other",
-   "address": "3501 S. Tamiami Trail, Ste. 1165, Sarasota, FL 34239",
-   "lat": 27.3016687,
-   "lon": -82.5273462,
-   "mapped": true,
-   "coord_source": "Restaurant Finder geocode cache (restaurant geocode_cache: nominatim)"
-  },
-  "Der Dutchman": {
-   "area": "sarasota-other",
-   "address": "3713 Bahia Vista Street, Sarasota, FL 34232",
-   "lat": 27.3233728,
-   "lon": -82.4948093,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Downtown Sarasota": {
-   "area": "downtown-sarasota",
-   "group": "downtown-general",
-   "lat": null,
-   "lon": null,
-   "mapped": false
-  },
-  "Duff's Famous Wings": {
-   "area": "sarasota-other",
-   "address": "3900 Clark Rd, Sarasota, FL 34233",
-   "lat": 27.2683874,
-   "lon": -82.4896589,
-   "mapped": true,
-   "coord_source": "ArcGIS point address 3900 Clark Rd (Nominatim first hit was a vet clinic at same number)"
-  },
-  "Ed's Tavern": {
-   "area": "lakewood-ranch",
-   "address": "10719 Rodeo Dr, Lakewood Ranch, FL 34202",
-   "lat": 27.3955588,
-   "lon": -82.4343664,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Embassy Suites by Hilton Sarasota": {
-   "area": "downtown-sarasota",
-   "address": "202 N Tamiami Trail, Sarasota, FL 34236",
-   "lat": 27.3382354,
-   "lon": -82.5465809,
-   "mapped": true,
-   "coord_source": "ArcGIS point address; OSM hotel way at same spot (Nominatim text search hit the street)"
-  },
-  "Encore Live": {
-   "area": "sarasota-other",
-   "address": "8341 N Lockwood Ridge Rd, Sarasota, FL 34243",
-   "lat": 27.3910123,
-   "lon": -82.5032132,
-   "mapped": true,
-   "coord_source": "ArcGIS point address 8341 Lockwood Ridge Rd (Census 241 m away; Nominatim street-level)"
-  },
-  "Evie's on the Bay": {
-   "area": "osprey-casey-key",
-   "address": "135 Bayview Drive, Osprey, FL 34229",
-   "lat": 27.1952274,
-   "lon": -82.4918647,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Florida Studio Theatre": {
-   "area": "downtown-sarasota",
-   "address": "1241 N. Palm Avenue, Sarasota, FL 34236",
-   "lat": 27.3365942,
-   "lon": -82.5454155,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Fuzzy's Taco Shop": {
-   "area": "utc",
-   "address": "2515 University Pkwy, Suite 101, Sarasota, FL 34243",
-   "lat": 27.3889309,
-   "lon": -82.519582,
-   "mapped": true,
-   "coord_source": "Nominatim house 2515 University Pkwy (2nd hit; 1st hit reverse-geocodes to 2343 University Pkwy); Census 80 m, ArcGIS 100 m"
-  },
-  "Heritage Oaks Golf & Country Club": {
-   "area": null,
-   "group": "private",
-   "lat": null,
-   "lon": null,
-   "mapped": false
-  },
-  "Jane & Oriane's house": {
-   "area": null,
-   "group": "private",
-   "lat": null,
-   "lon": null,
-   "mapped": false
-  },
-  "Jungle Hideaway": {
-   "area": "sarasota-other",
-   "address": "2525 S Tamiami Trail, Sarasota, FL 34239",
-   "lat": 27.3111281,
-   "lon": -82.5294403,
-   "mapped": true,
-   "coord_source": "ArcGIS point address 2525 S Tamiami Trl (Census 80 m; Nominatim street-level)"
-  },
-  "Kendo Asian Cuisine Sushi and Hibachi": {
-   "area": "venice-wellen-park",
-   "address": "1657 S US-41 Bypass, Venice, FL 34293",
-   "lat": 27.0751471,
-   "lon": -82.4235936,
-   "mapped": true,
-   "coord_source": "ArcGIS point address 1657 US Highway 41 Byp S, Venice"
-  },
-  "LeBarge Tropical Cruises": {
-   "area": "downtown-sarasota",
-   "address": "2 Marina Plaza, Sarasota, FL 34236",
-   "lat": 27.333041,
-   "lon": -82.545697,
-   "mapped": true,
-   "coord_source": "Restaurant Finder geocode cache (restaurant geocode_cache: nominatim+census)"
-  },
-  "Lido Beach": {
-   "area": "st-armands-lido",
-   "address": "400 Ben Franklin Drive, Sarasota, FL 34236",
-   "lat": 27.314473,
-   "lon": -82.579632,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Mama G's Coffee & Bakery": {
-   "area": "utc",
-   "address": "8431 N Tamiami Trail #2015, Sarasota, FL 34243",
-   "lat": 27.3905813,
-   "lon": -82.5593909,
-   "mapped": true,
-   "coord_source": "ArcGIS point address / POI Mama G's Coffee (Census 55 m; Nominatim matched wrong city)"
-  },
-  "Marcel": {
-   "area": "downtown-sarasota",
-   "address": "1568 Main St, Sarasota, FL 34236",
-   "lat": 27.3363764,
-   "lon": -82.5392849,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Marina Jack's": {
-   "area": "downtown-sarasota",
-   "address": "2 Marina Plaza, Sarasota, FL 34236",
-   "lat": 27.333041,
-   "lon": -82.545697,
-   "mapped": true,
-   "coord_source": "Restaurant Finder geocode cache (restaurant geocode_cache: nominatim+census)"
-  },
-  "Mattison's City Grille": {
-   "area": "downtown-sarasota",
-   "address": "1 N. Lemon Avenue, Sarasota, FL 34236",
-   "lat": 27.336571,
-   "lon": -82.540745,
-   "mapped": true,
-   "coord_source": "Restaurant Finder geocode cache (restaurant geocode_cache: nominatim+census)"
-  },
-  "Miguel's Restaurant": {
-   "area": "siesta-key",
-   "address": "6631 Midnight Pass Road, Siesta Key, FL 34242",
-   "lat": 27.2495737,
-   "lon": -82.5334145,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Mirabella's Coastal Italian": {
-   "area": "nokomis-englewood",
-   "address": "2300 N Tamiami Trl, Nokomis, FL 34275",
-   "lat": 27.1565076,
-   "lon": -82.4692815,
-   "mapped": true,
-   "coord_source": "ArcGIS point address 2300 Tamiami Trl N, Nokomis"
-  },
-  "Motorworks Brewing": {
-   "area": "bradenton-cortez-ellenton",
-   "address": "1014 9th Street West, Bradenton, FL 34205",
-   "lat": 27.4905078,
-   "lon": -82.5716253,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Mr. Tequila Authentic Mexican Restaurant": {
-   "area": "sarasota-other",
-   "address": "3969 Cattlemen Rd, Suite 140, Sarasota, FL 34233",
-   "lat": 27.2974756,
-   "lon": -82.4514866,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Nokomis Beach": {
-   "area": "nokomis-englewood",
-   "address": "100 Casey Key Rd, Nokomis, FL 34275",
-   "lat": 27.12506,
-   "lon": -82.470414,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "O'Leary's Tiki Bar & Grill": {
-   "area": "downtown-sarasota",
-   "address": "5 Bayfront Drive, Sarasota, FL 34236",
-   "lat": 27.335241,
-   "lon": -82.5463524,
-   "mapped": true,
-   "coord_source": "Nominatim/Census house 5 Bayfront Drive (agree within 7 m)"
-  },
-  "Pangea Alchemy Lab": {
-   "area": "downtown-sarasota",
-   "address": "1564 Main St, Sarasota, FL 34236",
-   "lat": 27.3363763,
-   "lon": -82.5393567,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Patricks 1481": {
-   "area": "downtown-sarasota",
-   "address": "1481 Main St, Sarasota, FL 34236",
-   "lat": 27.3365335,
-   "lon": -82.541106,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Peculiar pub": {
-   "area": "lakewood-ranch",
-   "address": "8130 Lakewood Main St, Ste 104, Lakewood Ranch, FL 34202",
-   "lat": 27.3945936,
-   "lon": -82.4356419,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Pop's Sunset Grill": {
-   "area": "nokomis-englewood",
-   "address": "112 Circuit Road, Nokomis, FL 34275",
-   "lat": 27.1230731,
-   "lon": -82.4683908,
-   "mapped": true,
-   "coord_source": "Restaurant Finder geocode cache (restaurant geocode_cache: nominatim+census)"
-  },
-  "Raffurty's Bar & Grill": {
-   "area": "downtown-sarasota",
-   "address": "1888 Main St, Sarasota, FL 34236",
-   "lat": 27.33638,
-   "lon": -82.5332624,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Salty Jim's Island Bar & Grill": {
-   "area": "sarasota-other",
-   "address": "3655 Webber St, Sarasota, FL 34232",
-   "lat": 27.3083644,
-   "lon": -82.4966052,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Sarasota Opera House": {
-   "area": "downtown-sarasota",
-   "address": "61 N Pineapple Ave, Sarasota, FL 34236",
-   "lat": 27.3368625,
-   "lon": -82.5433572,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Sarasota Polo Club": {
-   "area": "lakewood-ranch",
-   "address": "8201 Polo Club Lane, Lakewood Ranch, FL 34240",
-   "lat": 27.37834,
-   "lon": -82.403472,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Sarasota Toy Museum": {
-   "area": "sarasota-other",
-   "address": "3580 17th St, Sarasota, FL 34235",
-   "lat": 27.352296,
-   "lon": -82.4980796,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Sharky's on the Pier": {
-   "area": "venice-wellen-park",
-   "address": "1600 Harbor Drive South, Venice, FL 34285",
-   "lat": 27.0730115,
-   "lon": -82.450505,
-   "mapped": true,
-   "coord_source": "ArcGIS POI Sharkey's Restaurant and Pier, 1600 Harbor Dr S"
-  },
-  "Shattered Glass Art Studio SRQ": {
-   "area": "sarasota-other",
-   "address": "2740 Stickney Point Rd, Sarasota, FL 34231",
-   "lat": 27.2677666,
-   "lon": -82.5154352,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Siesta Key Beach": {
-   "area": "siesta-key",
-   "address": "948 Beach Road, Sarasota, FL 34242",
-   "lat": 27.2672111,
-   "lon": -82.5528572,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Stottlemyer's Smokehouse": {
-   "area": "lakewood-ranch",
-   "address": "19 East Road, Sarasota, FL 34240",
-   "lat": 27.3374606,
-   "lon": -82.4265376,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Strathmore Villas Clubhouse": {
-   "area": null,
-   "group": "private",
-   "lat": null,
-   "lon": null,
-   "mapped": false
-  },
-  "T.J. Carney's Pub & Grille": {
-   "area": "venice-wellen-park",
-   "address": "231 West Venice Avenue, Venice, FL 34285",
-   "lat": 27.0997971,
-   "lon": -82.4462019,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Temple Sinai": {
-   "area": "sarasota-other",
-   "address": "4631 S. Lockwood Ridge Rd., Sarasota, FL 34231",
-   "lat": 27.287149,
-   "lon": -82.5057554,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "The Gator Club": {
-   "area": "downtown-sarasota",
-   "address": "1490 Main Street, Sarasota, FL 34236",
-   "lat": 27.336226,
-   "lon": -82.5408044,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "The Green at UTC": {
-   "area": "utc",
-   "address": "125 N Cattlemen Rd, Sarasota, FL 34243",
-   "lat": 27.3860731,
-   "lon": -82.4560926,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "The O Bar": {
-   "area": "osprey-casey-key",
-   "address": "748 South Tamiami Trail, Osprey, FL 34229",
-   "lat": 27.1852816,
-   "lon": -82.485274,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "The Westin Sarasota": {
-   "area": "downtown-sarasota",
-   "address": "100 Marina View Dr, Sarasota, FL 34236",
-   "lat": 27.3366864,
-   "lon": -82.547284,
-   "mapped": true,
-   "coord_source": "ArcGIS point address 100 Marina View Dr; OSM building way 'The Westin Sarasota'"
-  },
-  "Toasted Mango Cafe": {
-   "area": "siesta-key",
-   "address": "6621 Midnight Pass Rd, Sarasota, FL 34242",
-   "lat": 27.2500025,
-   "lon": -82.5328512,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Total Wine & More": {
-   "area": "sarasota-other",
-   "address": "8280 S Tamiami Trail, Sarasota, FL 34238",
-   "lat": 27.230653,
-   "lon": -82.4966982,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Tuscany Nokomis": {
-   "area": "nokomis-englewood",
-   "address": "2300 N Tamiami Trail, Nokomis, FL 34275",
-   "lat": 27.1565076,
-   "lon": -82.4692815,
-   "mapped": true,
-   "coord_source": "ArcGIS point address 2300 Tamiami Trl N, Nokomis / POI Tuscany Nokomis"
-  },
-  "Unity of Sarasota": {
-   "area": "sarasota-other",
-   "address": "3023 Proctor Rd., Sarasota, FL 34231",
-   "lat": 27.2841582,
-   "lon": -82.5091302,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "VFW Sunshine Post 3233": {
-   "area": "sarasota-other",
-   "address": "124 S Tuttle Ave, Sarasota, FL 34237",
-   "lat": 27.33499,
-   "lon": -82.5145513,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Venice Police Department": {
-   "area": "venice-wellen-park",
-   "address": "1575 E Venice Ave, Venice, FL 34292",
-   "lat": 27.0995711,
-   "lon": -82.4107929,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Wendy's house": {
-   "area": null,
-   "group": "private",
-   "lat": null,
-   "lon": null,
-   "mapped": false
-  },
-  "Woody's River Roo Pub & Grill": {
-   "area": "bradenton-cortez-ellenton",
-   "address": "5717 18th St. East, Ellenton, FL 34222",
-   "lat": 27.5289333,
-   "lon": -82.5056426,
-   "mapped": true,
-   "coord_source": "Nominatim house/POI level; US Census cross-check"
-  },
-  "Blue Dolphin Cafe": {
-   "area": "st-armands-lido",
-   "address": "470 John Ringling Blvd, Sarasota, FL 34236",
-   "lat": 27.3188282,
-   "lon": -82.5759804,
-   "mapped": true,
-   "coord_source": "Nominatim POI node \"Blue Dolphin Cafe\" 470 John Ringling Blvd (ArcGIS point address 14 m, US Census 35 m)"
-  },
-  "Deep Lagoon Seafood & Oyster House": {
-   "area": "osprey-casey-key",
-   "address": "482 Blackburn Point Road, Osprey, FL 34229",
-   "lat": 27.180846,
-   "lon": -82.4918541,
-   "mapped": true,
-   "coord_source": "Nominatim POI way \"Deep Lagoon Seafood and Oyster House\" 482 Blackburn Point Rd (OSM building way 1462619726 center 3 m away; ArcGIS point address 101 m, US Census 131 m)"
-  },
-  "GROVE": {
-   "area": "lakewood-ranch",
-   "address": "10670 Boardwalk Loop, Lakewood Ranch, FL 34202",
-   "lat": 27.3934312,
-   "lon": -82.4362151,
-   "mapped": true,
-   "coord_source": "Nominatim POI node \"GROVE - Restaurant - Patio - Ballroom\" 10670 Boardwalk Loop (ArcGIS point address 7 m, US Census 33 m)"
-  },
-  "Hyde Park Prime Steakhouse": {
-   "area": "downtown-sarasota",
-   "address": "35 South Lemon Avenue, Sarasota, FL 34236",
-   "lat": 27.3361387,
-   "lon": -82.5405495,
-   "mapped": true,
-   "coord_source": "Restaurant Finder geocode cache (restaurant geocode_cache: nominatim+census)"
-  },
-  "City Island Park": {
-   "area": "st-armands-lido",
-   "address": "1799 Ken Thompson Pkwy, Sarasota, FL 34236",
-   "lat": 27.3350428,
-   "lon": -82.5741634,
-   "mapped": true,
-   "coord_source": "OSM/Nominatim leisure=park centroid \"Ken Thompson Park\" (way 522222161) on City Island; ArcGIS POI Ken Thompson Park 27.3351,-82.57435 (15 m); address 1799 Ken Thompson Pkwy per Google Maps/MapQuest 'City Island Park'"
-  }
- }
 }</script>
 <script type="application/json" id="embedded-photos">[
   {
@@ -17964,7 +17971,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   },
   {
     "id": "1MIciwpNxgzLBGpdmzBAgEdKOl3OswH2J",
-    "date": "2024-06-13",
+    "date": "2024-06-12",
     "venue_id": 111,
     "pathname": "Meetup/Party/Sue & Tony Birthday/FB_IMG_1718271543494~2.jpg"
   },
@@ -17982,13 +17989,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
   },
   {
     "id": "1ijQmcB1QL96U1dP8Y_RqV9k-pp-CIxgV",
-    "date": "2024-06-13",
+    "date": "2024-06-12",
     "venue_id": 111,
     "pathname": "Meetup/Party/Sue & Tony Birthday/IMG_20240613_182452~3.jpg"
   },
   {
     "id": "18BEyVf7axQa_uQsXaAMP_WDGf8reDfU8",
-    "date": "2024-06-13",
+    "date": "2024-06-12",
     "venue_id": 111,
     "pathname": "Meetup/Party/Sue & Tony Birthday/Screenshot_20240613-163950.png"
   },
@@ -24444,7 +24451,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   },
   {
     "id": 111,
-    "venue": "Mattison's City Grille",
+    "venue": "Private House",
     "activity": "Birthdays"
   }
 ]</script>
@@ -24523,7 +24530,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "phone": "(941) 349-1423",
     "website": "https://cafegabbiano.com/"
   },
-  "Café on St. Armands": {
+  "Caf\u00e9 on St. Armands": {
     "address": "431 St. Armands Circle, Sarasota, FL 34236",
     "phone": "(941) 388-4415",
     "website": "https://cafeonstarmands.com/"
@@ -24842,6 +24849,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
   "City Island Park": {
     "address": "1799 Ken Thompson Pkwy, Sarasota, FL 34236",
     "phone": null
+  },
+  "Private House": {
+    "address": null,
+    "phone": null,
+    "website": null
   }
 }</script>
 <script>
