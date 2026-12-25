@@ -884,7 +884,94 @@ svg.leaflet-image-layer.leaflet-interactive path {
     .tabs button { font-size:.95rem; padding:.5rem .35rem; }
   }
   @media print { #venue-map, .map-legend, .leaflet-pane, .leaflet-control-container { display:none !important; } }
+
+  /* ---- Favorites / Me ---- */
+  .mark-tabs { margin:.2rem 0 .7rem; }
+  .mark-tabs button { display:inline-flex; align-items:baseline; gap:.15rem; }
+  .mark-tabs .mk-ico { margin-right:.3rem; }
+  .mark-tabs #mark-favorites .mk-ico { color:#c8102e; }
+  .mark-tabs #mark-me .mk-ico { color:#c8901a; }
+  .mark-tabs button[aria-selected="true"] .mk-ico { color:#fff; }
+  .mark-tabs button .n { display:inline-block; min-width:1.4em; padding:0 .4em; border-radius:999px; background:rgba(20,41,61,.1); opacity:1; text-align:center; font-variant-numeric:tabular-nums; }
+  .mark-tabs button[aria-selected="true"] .n { background:rgba(255,255,255,.22); }
+  @media (max-width:600px) { .mark-tabs { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+  .photos li { position:relative; }
+  .mark-btns { position:absolute; left:0; top:44px; width:66px; display:flex; justify-content:space-between; padding:0 2px; box-sizing:border-box; pointer-events:none; z-index:2; }
+  .mark-btn { pointer-events:auto; font:inherit; font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols",sans-serif; width:20px; height:20px; padding:0; margin:0; border-radius:999px; border:1px solid rgba(255,255,255,.55); background:rgba(12,20,30,.62); color:#fff; font-size:13px; line-height:1; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 1px 2px rgba(0,0,0,.35); transition:opacity .12s, background .12s, transform .12s; -webkit-tap-highlight-color:transparent; }
+  .mark-btn:hover { background:rgba(12,20,30,.85); transform:scale(1.08); }
+  .mark-btn:focus-visible { outline:2px solid #e0a526; outline-offset:1px; opacity:1; }
+  .mark-btn.mark-fav.on { color:#ff3b5c; background:rgba(12,20,30,.78); border-color:rgba(255,120,140,.8); }
+  .mark-btn.mark-me.on { color:#ffc83d; background:rgba(12,20,30,.78); border-color:rgba(255,210,110,.8); }
+  .mark-btn:not(.on) { opacity:.82; }
+  @media (hover:hover) and (pointer:fine) {
+    .mark-btn:not(.on) { opacity:0; }
+    .photos li:hover .mark-btn:not(.on), .photos li:focus-within .mark-btn:not(.on) { opacity:.9; }
+  }
+  .lb-marks { flex:0 0 auto; display:flex; gap:.9rem; margin-right:.6rem; }
+  .lb-mark { font:inherit; font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols",sans-serif; width:2.4rem; height:2.4rem; padding:0; border-radius:50%; color:#fff; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22); cursor:pointer; font-size:1.35rem; line-height:1; display:flex; align-items:center; justify-content:center; }
+  .lb-mark:hover { background:rgba(255,255,255,.24); }
+  .lb-mark:focus-visible { outline:3px solid #e0a526; outline-offset:2px; }
+  .lb-mark.lb-fav.on { color:#ff3b5c; background:rgba(255,255,255,.18); border-color:rgba(255,120,140,.8); }
+  .lb-mark.lb-me.on { color:#ffc83d; background:rgba(255,255,255,.18); border-color:rgba(255,210,110,.8); }
+  .mark-note { margin:-.3rem 0 .7rem; color:var(--muted); font-size:.9rem; }
+
+  /* ---- Icon size setting ---- */
+  :root { --thumb-size:64px; }
+  .photos { grid-template-columns:repeat(auto-fill, calc(var(--thumb-size) + 8px)); }
+  .photos a.photo { width:calc(var(--thumb-size) + 2px); }
+  .photos a.photo img { width:var(--thumb-size); height:var(--thumb-size); }
+  .photos .cap { width:calc(var(--thumb-size) + 2px); }
+  .mark-btns { top:calc(var(--thumb-size) - 20px); width:calc(var(--thumb-size) + 2px); }
+  @media (max-width:600px) { .photos { grid-template-columns:repeat(auto-fill, minmax(calc(var(--thumb-size) + 2px), 1fr)); } }
+  .icon-settings { display:flex; align-items:center; flex-wrap:wrap; gap:.4rem .7rem; margin:1.6rem 0 0; padding:.55rem .8rem; background:#fff; border:1px solid var(--line); border-radius:8px; color:var(--muted); font-size:.88rem; }
+  .icon-settings .is-title { font-weight:650; color:var(--accent); margin-right:.2rem; }
+  .icon-settings label { display:inline-flex; align-items:center; gap:.45rem; }
+  .icon-settings select { font:inherit; font-size:.92rem; padding:.25rem .5rem; border:1px solid #b9c3cc; border-radius:6px; background:#fff; color:var(--ink); }
+  .icon-settings select:focus-visible { outline:3px solid #e0a526; outline-offset:2px; }
+  .icon-settings .is-note { font-size:.8rem; }
+
+  /* ---- Settings tab ---- */
+  #tab-settings { margin-left:auto; padding:.42rem .58rem; display:inline-flex; align-items:center; justify-content:center; }
+  #tab-settings svg { width:17px; height:17px; display:block; }
+  body.settings-view .tools, body.settings-view .mark-tabs, body.settings-view #list, body.settings-view #tabnote { display:none !important; }
+  .settings-panel { margin:.4rem 0 0; }
+  .settings-panel[hidden] { display:none; }
+  .settings-card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:.8rem 1rem 1rem; margin:0 0 .9rem; }
+  .settings-card h2 { margin:0 0 .5rem; font-size:1.12rem; color:var(--accent); }
+  .settings-card p { margin:.2rem 0 .6rem; color:var(--muted); font-size:.92rem; }
+  .settings-card .icon-settings { margin:0; padding:0; border:0; background:transparent; }
+  .settings-row { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.3rem 0 .6rem; }
+  .settings-panel button.set-btn { font:inherit; font-size:.95rem; padding:.38rem .85rem; border:1px solid var(--accent); background:#fff; color:var(--accent); border-radius:6px; cursor:pointer; }
+  .settings-panel button.set-btn:hover { background:#e6eef5; }
+  .settings-panel button.set-btn.primary { background:var(--accent); color:#fff; }
+  .settings-panel button.set-btn.primary:hover { background:var(--teal); border-color:var(--teal); }
+  .settings-panel button.set-btn:focus-visible { outline:3px solid #e0a526; outline-offset:2px; }
+  .settings-panel button.set-btn .n { font-weight:400; opacity:.85; margin-left:.25rem; }
+  .settings-panel textarea { display:block; width:100%; box-sizing:border-box; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:.85rem; line-height:1.4; padding:.5rem .6rem; border:1px solid #b9c3cc; border-radius:6px; background:#fbfaf7; color:var(--ink); resize:vertical; word-break:break-all; }
+  .settings-panel textarea[readonly] { background:#f3f0e8; }
+  .settings-panel label.ta-label { display:block; font-size:.88rem; color:var(--muted); margin:.2rem 0 .25rem; }
+  .set-msg { margin:.5rem 0 0; font-size:.92rem; }
+  .set-msg:empty { display:none; }
+  .set-msg.error { color:#9b1c1c; }
+  .set-msg.ok { color:#1d5f3a; }
+  .import-confirm { margin:.7rem 0 0; padding:.65rem .8rem; border:1px solid #e0a526; background:#fff8e6; border-radius:8px; }
+  .import-confirm[hidden] { display:none; }
+  .import-confirm p { margin:0 0 .5rem; color:var(--ink); }
+  #export-out-wrap[hidden] { display:none; }
 </style>
+<script>
+/* Icon size: apply saved size before the gallery renders (localStorage "iconSize", then cookie, default 64). */
+(function () {
+  var ok = { "64": 1, "72": 1, "96": 1 }, v = "";
+  try { v = String(localStorage.getItem("iconSize") || "").trim(); } catch (e) { v = ""; }
+  if (!ok[v]) {
+    try { var m = /(?:^|;\s*)iconSize=([^;]*)/.exec(document.cookie || ""); v = m ? decodeURIComponent(m[1]).trim() : ""; } catch (e) { v = ""; }
+  }
+  if (!ok[v]) v = "64";
+  window.__iconSize = v;
+  document.documentElement.style.setProperty("--thumb-size", v + "px");
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -900,6 +987,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <button type="button" role="tab" id="tab-area" aria-controls="list" aria-selected="false" tabindex="-1">By Area<span class="n" id="tabn-area"></span></button>
     <button type="button" role="tab" id="tab-activities" aria-controls="list" aria-selected="false" tabindex="-1">By Activities<span class="n" id="n-activities"></span></button>
     <button type="button" role="tab" id="tab-date" aria-controls="list" aria-selected="false" tabindex="-1">By Date<span class="n" id="tabn-date"></span></button>
+    <button type="button" role="tab" id="tab-settings" aria-controls="settings-panel" aria-selected="false" tabindex="-1" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
   </div>
   <p class="tabnote" id="tabnote"></p>
   <div class="tools" role="search">
@@ -914,11 +1002,58 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <div class="alpha-bar" id="alpha-bar" role="group" aria-label="Jump to venues by starting letter" hidden><span class="alpha-label" aria-hidden="true">Jump to:</span><button type="button" class="alpha-btn" data-letter="A" aria-label="Jump to venues starting with A">A</button><button type="button" class="alpha-btn" data-letter="B" aria-label="Jump to venues starting with B">B</button><button type="button" class="alpha-btn" data-letter="C" aria-label="Jump to venues starting with C">C</button><button type="button" class="alpha-btn" data-letter="D" aria-label="Jump to venues starting with D">D</button><button type="button" class="alpha-btn" data-letter="E" aria-label="Jump to venues starting with E">E</button><button type="button" class="alpha-btn" data-letter="F" aria-label="Jump to venues starting with F">F</button><button type="button" class="alpha-btn" data-letter="G" aria-label="Jump to venues starting with G">G</button><button type="button" class="alpha-btn" data-letter="H" aria-label="Jump to venues starting with H">H</button><button type="button" class="alpha-btn" data-letter="I" aria-label="Jump to venues starting with I">I</button><button type="button" class="alpha-btn" data-letter="J" aria-label="Jump to venues starting with J">J</button><button type="button" class="alpha-btn" data-letter="K" aria-label="Jump to venues starting with K">K</button><button type="button" class="alpha-btn" data-letter="L" aria-label="Jump to venues starting with L">L</button><button type="button" class="alpha-btn" data-letter="M" aria-label="Jump to venues starting with M">M</button><button type="button" class="alpha-btn" data-letter="N" aria-label="Jump to venues starting with N">N</button><button type="button" class="alpha-btn" data-letter="O" aria-label="Jump to venues starting with O">O</button><button type="button" class="alpha-btn" data-letter="P" aria-label="Jump to venues starting with P">P</button><button type="button" class="alpha-btn" data-letter="Q" aria-label="Jump to venues starting with Q">Q</button><button type="button" class="alpha-btn" data-letter="R" aria-label="Jump to venues starting with R">R</button><button type="button" class="alpha-btn" data-letter="S" aria-label="Jump to venues starting with S">S</button><button type="button" class="alpha-btn" data-letter="T" aria-label="Jump to venues starting with T">T</button><button type="button" class="alpha-btn" data-letter="U" aria-label="Jump to venues starting with U">U</button><button type="button" class="alpha-btn" data-letter="V" aria-label="Jump to venues starting with V">V</button><button type="button" class="alpha-btn" data-letter="W" aria-label="Jump to venues starting with W">W</button><button type="button" class="alpha-btn" data-letter="X" aria-label="Jump to venues starting with X">X</button><button type="button" class="alpha-btn" data-letter="Y" aria-label="Jump to venues starting with Y">Y</button><button type="button" class="alpha-btn" data-letter="Z" aria-label="Jump to venues starting with Z">Z</button></div>
     <p class="result" id="result" aria-live="polite"></p>
   </div>
+  <div class="tabs mark-tabs" role="tablist" aria-label="Show all photos, favorites or photos marked Me">
+    <button type="button" role="tab" id="mark-all" data-mark-filter="all" aria-controls="list" aria-selected="true">All<span class="n" id="markn-all"></span></button>
+    <button type="button" role="tab" id="mark-favorites" data-mark-filter="favorites" aria-controls="list" aria-selected="false" tabindex="-1"><span class="mk-ico" aria-hidden="true">&#9829;</span>Favorites<span class="n" id="markn-favorites"></span></button>
+    <button type="button" role="tab" id="mark-me" data-mark-filter="me" aria-controls="list" aria-selected="false" tabindex="-1"><span class="mk-ico" aria-hidden="true">&#9733;</span>Me<span class="n" id="markn-me"></span></button>
+  </div>
   <main id="list" role="tabpanel" aria-labelledby="tab-venue"><p class="empty">Loading photos&hellip;</p></main>
+  <section class="settings-panel" id="settings-panel" role="tabpanel" aria-labelledby="tab-settings" hidden>
+    <div class="settings-card">
+      <h2>Icon size</h2>
+      <div class="icon-settings" id="icon-settings">
+        <label for="icon-size">Icon size <select id="icon-size"><option value="64">64 px</option><option value="72">72 px</option><option value="96">96 px</option></select></label>
+        <span class="is-note">Saved on this device.</span>
+      </div>
+    </div>
+    <div class="settings-card">
+      <h2>Export Favorites and Me</h2>
+      <p>Export saves a copy of your Favorites or Me list as text you can copy and keep, or paste into Import on another device or browser. The photo IDs are scrambled so the text stays compact.</p>
+      <div class="settings-row">
+        <button type="button" class="set-btn" id="export-favorites">Export Favorites<span class="n" id="exportn-favorites"></span></button>
+        <button type="button" class="set-btn" id="export-me">Export Me<span class="n" id="exportn-me"></span></button>
+      </div>
+      <div id="export-out-wrap" hidden>
+        <label class="ta-label" for="export-out" id="export-out-label">Exported text</label>
+        <textarea id="export-out" readonly rows="5" spellcheck="false"></textarea>
+        <div class="settings-row"><button type="button" class="set-btn" id="export-copy">Copy</button></div>
+      </div>
+      <p class="set-msg" id="export-msg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="settings-card">
+      <h2>Import Favorites and Me</h2>
+      <p>Paste exported text below and click Import. You will be asked before your current list is overwritten.</p>
+      <label class="ta-label" for="import-in">Exported text</label>
+      <textarea id="import-in" rows="5" spellcheck="false" placeholder="Paste exported Favorites or Me text here"></textarea>
+      <div class="settings-row"><button type="button" class="set-btn primary" id="import-btn">Import</button></div>
+      <div class="import-confirm" id="import-confirm" hidden role="alertdialog" aria-labelledby="import-confirm-text">
+        <p id="import-confirm-text"></p>
+        <div class="settings-row">
+          <button type="button" class="set-btn primary" id="import-overwrite">Overwrite</button>
+          <button type="button" class="set-btn" id="import-cancel">Cancel</button>
+        </div>
+      </div>
+      <p class="set-msg" id="import-msg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
   <footer class="gen"><span id="foot"></span><p class="copyright">&copy; Copyright by Tony Beckett. All rights reserved. Not for commercial use.</p></footer>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
   <div class="lb-top">
     <div class="lb-context"><span class="lb-venue" id="lb-venue"></span><span class="lb-date" id="lb-date"></span><span id="lb-acts"></span></div>
+    <div class="lb-marks" role="group" aria-label="Mark this photo">
+      <button type="button" class="lb-mark lb-fav" id="lb-fav" aria-pressed="false" aria-label="Add to Favorites" title="Add to Favorites">&#9825;</button>
+      <button type="button" class="lb-mark lb-me" id="lb-me" aria-pressed="false" aria-label="Mark as Me" title="Mark as Me">&#9734;</button>
+    </div>
     <button type="button" class="lb-close" id="lb-close" aria-label="Close photo viewer" title="Close (Esc)">&times;</button>
   </div>
   <div class="lb-stage" id="lb-stage">
@@ -25006,9 +25141,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     lbGroups.push({ venue: venue, date: ev.date, activities: ev.activities.slice(), photos: ev.photos.map(function (p) { return { id: p.id, name: p.name }; }) });
     return '<ul class="photos" data-lb="' + gi + '">' + ev.photos.map(function (p, i) {
       var id = encodeURIComponent(p.id), name = esc(p.name);
-      return '<li><a class="photo" data-lb-i="' + i + '" href="' + DRIVE + id + '/view" target="_blank" rel="noopener noreferrer" title="' + name + '">' +
-        '<img src="' + THUMB + id + '&amp;sz=s64" alt="' + name + '" loading="lazy" width="64" height="64" decoding="async">' +
-        '<span class="cap"><span class="num">' + (i + 1) + '.</span>' + hl(p.name, q) + "</span></a></li>";
+      return '<li data-photo-id="' + esc(p.id) + '"><a class="photo" data-lb-i="' + i + '" href="' + DRIVE + id + '/view" target="_blank" rel="noopener noreferrer" title="' + name + '">' +
+        '<img src="' + THUMB + id + '&amp;sz=s' + iconSize + '" alt="' + name + '" loading="lazy" width="' + iconSize + '" height="' + iconSize + '" decoding="async">' +
+        '<span class="cap"><span class="num">' + (i + 1) + '.</span>' + hl(p.name, q) + '</span></a>' +
+        '<span class="mark-btns">' + markBtnHtml("favorites", p.id) + markBtnHtml("me", p.id) + "</span></li>";
     }).join("") + "</ul>";
   }
   function photoCount(ev) {
@@ -25143,12 +25279,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
   }
 
   function renderVenues(q, act, dir) {
-    var autoOpen = !!q || !!act, shown = 0, shownEvents = 0, shownPhotos = 0;
+    var autoOpen = !!q || !!act || markAutoOpen(), shown = 0, shownEvents = 0, shownPhotos = 0;
     var html = { venue: [], other: [] }, nVenue = 0, nOther = 0;
     state.groups.forEach(function (g) {
       if (act && g.activities.indexOf(act) < 0) return;
       var gMatch = !q || g.search.indexOf(q) >= 0;
-      var evs = filterEvents(g.eventList, q, act, gMatch, null);
+      var evs = markFilterEvents(filterEvents(g.eventList, q, act, gMatch, null));
       if (!evs.length) return;
       evs = sortByDate(evs, dir, false);
       var gPhotos = 0, dated = 0;
@@ -25157,7 +25293,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         if (ev.date) dated++;
         var tags = (g.activities.length > 1 || g.noVenue) ? ev.activities.map(function (a) { return '<span class="tag">' + esc(a) + "</span>"; }).join("") : "";
         var ek = g.key + "|" + ev.date;
-        return '<details class="event" data-kind="ev" data-key="' + esc(ek) + '"' + ((autoOpen && q && !gMatch) || isOpen("ev", ek) ? " open" : "") + '><summary><span class="caret">&#9654;</span>' + dateLabel(ev, q) + tags + folderLabel(ev) +
+        return '<details class="event" data-kind="ev" data-key="' + esc(ek) + '"' + ((markAutoOpen() || (autoOpen && q && !gMatch)) || isOpen("ev", ek) ? " open" : "") + '><summary><span class="caret">&#9654;</span>' + dateLabel(ev, q) + tags + folderLabel(ev) +
           '<span class="counts">' + photoCount(ev) + '</span></summary>' + photoList(ev, q, g.name) + "</details>";
       }).join("");
       shown++; shownEvents += evs.length; shownPhotos += gPhotos;
@@ -25167,21 +25303,21 @@ svg.leaflet-image-layer.leaflet-interactive path {
       var counts = plural(dated, "event date", "event dates") + (evs.length > dated ? " + undated" : "") + " &middot; " + plural(gPhotos, "photo", "photos");
       var vid = venueDomId(g);
       var site = websiteBtn(g);
-      var card = '<details class="card venue" id="' + esc(vid) + '" data-kind="card" data-key="' + esc(g.key) + '"' + ((autoOpen && shownEvents <= 60) || isOpen("card", g.key) ? " open" : "") + '><summary><span class="caret">&#9654;</span><span class="vhead"><span class="vtitle"><span class="vname">' + hl(g.name, q) + "</span>" + site + gtags + "</span>" + contactLines(g) + "</span>" +
+      var card = '<details class="card venue" id="' + esc(vid) + '" data-kind="card" data-key="' + esc(g.key) + '"' + ((markAutoOpen() || (autoOpen && shownEvents <= 60)) || isOpen("card", g.key) ? " open" : "") + '><summary><span class="caret">&#9654;</span><span class="vhead"><span class="vtitle"><span class="vname">' + hl(g.name, q) + "</span>" + site + gtags + "</span>" + contactLines(g) + "</span>" +
         '<span class="card-side"><span class="counts">' + counts + venueExpandBtn(g, evs.length) + '</span><button type="button" class="top-btn" data-scroll-top aria-label="Jump to top" title="Jump to top">Top</button></span></summary><div class="events">' + evHtml + "</div></details>";
       html[g.noVenue ? "other" : "venue"].push(card);
     });
     var out = "";
     if (html.venue.length) out += '<div class="section-head"><h2>Venues</h2><span class="n">' + plural(nVenue, "venue", "venues") + '</span></div>' + html.venue.join("");
     if (html.other.length) out += '<div class="section-head other"><h2>Events with no venue listed</h2><span class="n">' + nOther + '</span></div>' + html.other.join("");
-    if (!out) out = '<p class="empty">No venues, dates or photos match your search.</p>';
+    if (!out) out = markEmptyHtml() || '<p class="empty">No venues, dates or photos match your search.</p>';
     var filtered = !!q || !!act;
     var res = filtered ? "Showing " + shown + " of " + state.groups.length + " venues, " + shownEvents + " event dates, " + shownPhotos.toLocaleString() + " photos." : "";
     return { html: out, result: res };
   }
 
   function renderMonths(q, act, dir) {
-    var autoOpen = !!q || !!act, shownMonths = 0, shownEvents = 0, shownPhotos = 0;
+    var autoOpen = !!q || !!act || markAutoOpen(), shownMonths = 0, shownEvents = 0, shownPhotos = 0;
     var months = state.months.slice().sort(function (a, b) {
       if (!a.key) return 1;
       if (!b.key) return -1;
@@ -25190,7 +25326,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     var cards = [];
     months.forEach(function (mo) {
       var mMatch = !!q && norm(mo.label + " " + mo.key).indexOf(q) >= 0;
-      var evs = filterEvents(mo.eventList, q, act, mMatch, function (ev) { return norm(ev.venue).indexOf(q) >= 0; });
+      var evs = markFilterEvents(filterEvents(mo.eventList, q, act, mMatch, function (ev) { return norm(ev.venue).indexOf(q) >= 0; }));
       if (!evs.length) return;
       evs = sortByDate(evs, dir, true);
       var mPhotos = 0;
@@ -25198,29 +25334,29 @@ svg.leaflet-image-layer.leaflet-interactive path {
         mPhotos += ev.photos.length;
         var tags = ev.activities.map(function (a) { return '<span class="tag">' + hl(a, q) + "</span>"; }).join("");
         var ek = mo.key + "|" + ev.venueKey + "|" + ev.date;
-        return '<details class="event" data-kind="ev" data-key="' + esc(ek) + '"' + ((autoOpen && q && !mMatch) || isOpen("ev", ek) ? " open" : "") + '><summary><span class="caret">&#9654;</span>' + dateLabel(ev, q) +
+        return '<details class="event" data-kind="ev" data-key="' + esc(ek) + '"' + ((markAutoOpen() || (autoOpen && q && !mMatch)) || isOpen("ev", ek) ? " open" : "") + '><summary><span class="caret">&#9654;</span>' + dateLabel(ev, q) +
           dateVenueLabel(ev, q) + tags + folderLabel(ev) +
           '<span class="counts">' + photoCount(ev) + '</span></summary>' + photoList(ev, q, ev.venue) + "</details>";
       }).join("");
       shownMonths++; shownEvents += evs.length; shownPhotos += mPhotos;
       var counts = plural(evs.length, "event", "events") + " &middot; " + plural(mPhotos, "photo", "photos");
-      cards.push('<details class="card month' + (mo.key ? "" : " undated") + '" data-kind="card" data-key="' + esc(mo.key || "undated") + '"' + ((autoOpen && shownEvents <= 60) || isOpen("card", mo.key || "undated") ? " open" : "") + '><summary><span class="caret">&#9654;</span><span class="vname">' + hl(mo.label, q) + "</span>" +
+      cards.push('<details class="card month' + (mo.key ? "" : " undated") + '" data-kind="card" data-key="' + esc(mo.key || "undated") + '"' + ((markAutoOpen() || (autoOpen && shownEvents <= 60)) || isOpen("card", mo.key || "undated") ? " open" : "") + '><summary><span class="caret">&#9654;</span><span class="vname">' + hl(mo.label, q) + "</span>" +
         (mo.key ? "" : '<span class="tag none">no date recorded</span>') +
         '<span class="card-side"><span class="counts">' + counts + cardExpandBtn(mo.label) + '</span><button type="button" class="top-btn" data-scroll-top aria-label="Jump to top" title="Jump to top">Top</button></span></summary><div class="events">' + evHtml + "</div></details>");
     });
     var out = cards.length ? '<div class="section-head"><h2>By month</h2><span class="n">' + plural(shownMonths, "group", "groups") + " &middot; " + plural(shownEvents, "event", "events") + '</span></div>' + cards.join("")
-      : '<p class="empty">No months, venues, dates or photos match your search.</p>';
+      : (markEmptyHtml() || '<p class="empty">No months, venues, dates or photos match your search.</p>');
     var filtered = !!q || !!act;
     var res = filtered ? "Showing " + shownMonths + " of " + state.months.filter(function (m) { return !!m.key; }).length + " months, " + shownEvents + " events, " + shownPhotos.toLocaleString() + " photos." : "";
     return { html: out, result: res };
   }
 
   function renderActivities(q, act, dir) {
-    var autoOpen = !!q || !!act, shownActs = 0, shownEvents = 0, shownPhotos = 0;
+    var autoOpen = !!q || !!act || markAutoOpen(), shownActs = 0, shownEvents = 0, shownPhotos = 0;
     var cards = [];
     state.activities.forEach(function (ag) {
       var aMatch = !!q && ag.search.indexOf(q) >= 0;
-      var evs = filterEvents(ag.eventList, q, act, aMatch, function (ev) { return norm(ev.venue).indexOf(q) >= 0; });
+      var evs = markFilterEvents(filterEvents(ag.eventList, q, act, aMatch, function (ev) { return norm(ev.venue).indexOf(q) >= 0; }));
       if (!evs.length) return;
       evs = sortByDate(evs, dir, true);
       var aPhotos = 0, venues = [];
@@ -25229,17 +25365,17 @@ svg.leaflet-image-layer.leaflet-interactive path {
         if (venues.indexOf(ev.venueKey) < 0) venues.push(ev.venueKey);
         var tags = ev.activities.length > 1 ? ev.activities.filter(function (a) { return norm(a) !== ag.key; }).map(function (a) { return '<span class="tag">' + hl(a, q) + "</span>"; }).join("") : "";
         var ek = ag.key + "|" + ev.venueKey + "|" + ev.date;
-        return '<details class="event" data-kind="ev" data-key="' + esc(ek) + '"' + ((autoOpen && q && !aMatch) || isOpen("ev", ek) ? " open" : "") + '><summary><span class="caret">&#9654;</span>' + dateLabel(ev, q) +
+        return '<details class="event" data-kind="ev" data-key="' + esc(ek) + '"' + ((markAutoOpen() || (autoOpen && q && !aMatch)) || isOpen("ev", ek) ? " open" : "") + '><summary><span class="caret">&#9654;</span>' + dateLabel(ev, q) +
           dateVenueLabel(ev, q) + tags + folderLabel(ev) +
           '<span class="counts">' + photoCount(ev) + '</span></summary>' + photoList(ev, q, ev.venue) + "</details>";
       }).join("");
       shownActs++; shownEvents += evs.length; shownPhotos += aPhotos;
       var counts = plural(evs.length, "event", "events") + " &middot; " + plural(venues.length, "venue", "venues") + " &middot; " + plural(aPhotos, "photo", "photos");
-      cards.push('<details class="card activity' + (ag.none ? " none" : "") + '" data-kind="card" data-key="' + esc(ag.key) + '"' + ((autoOpen && shownEvents <= 60) || isOpen("card", ag.key) ? " open" : "") + '><summary><span class="caret">&#9654;</span><span class="vname">' + hl(ag.name, q) + "</span>" +
+      cards.push('<details class="card activity' + (ag.none ? " none" : "") + '" data-kind="card" data-key="' + esc(ag.key) + '"' + ((markAutoOpen() || (autoOpen && shownEvents <= 60)) || isOpen("card", ag.key) ? " open" : "") + '><summary><span class="caret">&#9654;</span><span class="vname">' + hl(ag.name, q) + "</span>" +
         '<span class="card-side"><span class="counts">' + counts + cardExpandBtn(ag.name) + '</span><button type="button" class="top-btn" data-scroll-top aria-label="Jump to top" title="Jump to top">Top</button></span></summary><div class="events">' + evHtml + "</div></details>");
     });
     var out = cards.length ? '<div class="section-head"><h2>By activity</h2><span class="n">' + plural(shownActs, "activity", "activities") + " &middot; " + plural(shownEvents, "event", "events") + '</span></div>' + cards.join("")
-      : '<p class="empty">No activities, venues, dates or photos match your search.</p>';
+      : (markEmptyHtml() || '<p class="empty">No activities, venues, dates or photos match your search.</p>');
     var filtered = !!q || !!act;
     var res = filtered ? "Showing " + shownActs + " of " + state.activities.length + " activities, " + shownEvents + " events, " + shownPhotos.toLocaleString() + " photos." : "";
     return { html: out, result: res };
@@ -25435,11 +25571,24 @@ svg.leaflet-image-layer.leaflet-interactive path {
     if (n) n.textContent = TAB_NOTES[state.tab] || "";
   }
   function render() {
+    var settingsOn = state.tab === "settings";
+    document.body.classList.toggle("settings-view", settingsOn);
+    var sp = document.getElementById("settings-panel");
+    if (sp) sp.hidden = !settingsOn;
+    if (settingsOn) {
+      destroyAreaMap();
+      if (typeof refreshSettingsPanel === "function") refreshSettingsPanel();
+      updateTabNote();
+      return;
+    }
     var q = norm(state.q), act = state.act, dir = state.sort === "asc" ? 1 : -1;
     lbGroups = [];
     destroyAreaMap();
-    var r = state.tab === "date" ? renderMonths(q, act, dir) : state.tab === "area" ? renderArea(q, act) : state.tab === "activities" ? renderActivities(q, act, dir) : renderVenues(q, act, dir);
+    var areaFiltered = state.tab === "area" && state.mark !== "all";
+    var r = state.tab === "date" ? renderMonths(q, act, dir) : (state.tab === "area" && !areaFiltered) ? renderArea(q, act) : state.tab === "activities" ? renderActivities(q, act, dir) : renderVenues(q, act, dir);
+    if (areaFiltered) r.html = '<p class="mark-note">Showing ' + (state.mark === "favorites" ? "favorite" : "Me") + ' photos by venue. Choose <b>All</b> to return to the area map.</p>' + r.html;
     listEl.innerHTML = r.html;
+    updateMarkButtons();
     listEl.setAttribute("aria-labelledby", "tab-" + state.tab);
     if (state.tab === "area") initAreaMap();
     document.getElementById("result").textContent = r.result;
@@ -25456,7 +25605,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   function setTab(tab, focus) {
     if (tab !== state.tab) {
-      if (state.tab !== "area") rememberOpen();
+      if (state.tab !== "area" && state.tab !== "settings") rememberOpen();
       state.tab = tab;
       state.open[tab] = state.open[tab] || {};
     }
@@ -25466,7 +25615,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       b.tabIndex = t === tab ? 0 : -1;
       if (focus && t === tab) b.focus();
     });
-    try { if (history.replaceState) history.replaceState(null, "", "#" + tab); } catch (e) {}
+    try { if (history.replaceState && !(tab === "venue" && /^#venue-/.test(location.hash))) history.replaceState(null, "", "#" + tab); } catch (e) {}
     render();
   }
 
@@ -25511,6 +25660,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
     state.photos = photos; state.venues = venues; state.source = source;
     setContacts(cmap, venues);
     build(photos, venues);
+    galleryIds = new Set();
+    photos.forEach(function (p) { if (p && p.id != null) galleryIds.add(String(p.id)); });
+    marks.favorites = readMarkList("favorites");
+    marks.me = readMarkList("me");
+    updateMarkBadges();
     fillStats();
     render();
     document.getElementById("foot").innerHTML = photos.length.toLocaleString() + " photos from meetup_photos.json and " + venues.length + " venue/activity rows from meetup_photos_venue_activity.json (" + esc(source) + "). Photo links open Google Drive in a new tab.";
@@ -25571,9 +25725,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     lb.index = ((i % n) + n) % n;
     var p = g.photos[lb.index];
     var token = ++lb.token;
-    document.getElementById("lb-venue").textContent = g.venue;
-    document.getElementById("lb-date").textContent = g.date ? fmtDate(g.date) + " \u00b7 " + dowOf(g.date) : "Undated";
-    document.getElementById("lb-acts").innerHTML = g.activities.map(function (a) { return '<span class="lb-act">' + esc(a) + "</span>"; }).join(" ");
+    var cx = p.venue != null ? p : g;
+    document.getElementById("lb-venue").textContent = cx.venue;
+    document.getElementById("lb-date").textContent = cx.date ? fmtDate(cx.date) + " \u00b7 " + dowOf(cx.date) : "Undated";
+    document.getElementById("lb-acts").innerHTML = (cx.activities || []).map(function (a) { return '<span class="lb-act">' + esc(a) + "</span>"; }).join(" ");
     document.getElementById("lb-count").textContent = (lb.index + 1) + " of " + n;
     document.getElementById("lb-file").textContent = p.name;
     document.getElementById("lb-drive").href = DRIVE + encodeURIComponent(p.id) + "/view";
@@ -25600,10 +25755,21 @@ svg.leaflet-image-layer.leaflet-interactive path {
     };
     lb.img.src = lbUrl(p.id);
     if (lb.img.complete && lb.img.naturalWidth > 0) lb.img.onload();
+    lb.currentId = p.id;
+    updateLbMarks();
   }
   function lbOpen(gi, pi, opener) {
     var g = lbGroups[gi];
     if (!g) return;
+    if (state.mark !== "all") {
+      var want = g.photos[pi] ? g.photos[pi].id : null;
+      var seq = collectFilteredSequence();
+      var at = -1;
+      for (var s = 0; s < seq.length; s++) if (seq[s].el === opener || (at < 0 && seq[s].id === want)) { if (seq[s].el === opener) { at = s; break; } at = s; }
+      if (at < 0) return;
+      g = { photos: seq, filtered: true, venue: "", date: "", activities: [] };
+      pi = at;
+    }
     lb.group = g; lb.opener = opener || null;
     lb.scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
     document.body.classList.add("lb-open");
@@ -25674,7 +25840,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     }
   }, { passive: true });
   stage.addEventListener("touchcancel", function () { lb.touch = null; }, { passive: true });
-  var TAB_ORDER = ["venue", "area", "activities", "date"];
+  var TAB_ORDER = ["venue", "area", "activities", "date", "settings"];
   TAB_ORDER.forEach(function (t) {
     document.getElementById("tab-" + t).addEventListener("click", function () { setTab(t); });
   });
@@ -25699,7 +25865,345 @@ svg.leaflet-image-layer.leaflet-interactive path {
   if (location.hash === "#date") state.tab = "date";
   if (location.hash === "#area") state.tab = "area";
   if (location.hash === "#activities") state.tab = "activities";
+  if (location.hash === "#settings") state.tab = "settings";
   if (state.tab !== "venue") setTab(state.tab);
+
+
+  // ---------- Favorites / Me marks (localStorage keys "favorites" and "me") ----------
+  var MARK_GLYPH = { favorites: { on: "\u2665", off: "\u2661" }, me: { on: "\u2605", off: "\u2606" } };
+  function readMarkList(key) {
+    var set = new Set();
+    try {
+      var raw = localStorage.getItem(key);
+      if (raw) String(raw).split(",").forEach(function (s) { s = s.trim(); if (s) set.add(s); });
+    } catch (e) {}
+    return set;
+  }
+  function writeMarkList(key, set) {
+    try { localStorage.setItem(key, Array.from(set).join(",")); } catch (e) {}
+  }
+  var marks = { favorites: readMarkList("favorites"), me: readMarkList("me") };
+  state.mark = "all";
+  var galleryIds = new Set();
+  function markSet() { return state.mark === "favorites" ? marks.favorites : state.mark === "me" ? marks.me : null; }
+  function countInGallery(set) { var n = 0; set.forEach(function (id) { if (galleryIds.has(id)) n++; }); return n; }
+  function markFilterEvents(evs) {
+    var set = markSet();
+    if (!set) return evs;
+    return evs.map(function (ev) {
+      var ph = ev.photos.filter(function (p) { return set.has(p.id); });
+      if (!ph.length) return null;
+      if (ph.length === ev.photos.length) return ev;
+      var c = {}; for (var k in ev) c[k] = ev[k];
+      c.photos = ph; c.partial = true; c.all = ev.all || ev.photos.length;
+      return c;
+    }).filter(Boolean);
+  }
+  function markBtnHtml(kind, id) {
+    var on = marks[kind].has(id);
+    var label = kind === "favorites" ? (on ? "Remove from Favorites" : "Add to Favorites") : (on ? "Remove from Me" : "Mark as Me");
+    return '<button type="button" class="mark-btn ' + (kind === "favorites" ? "mark-fav" : "mark-me") + (on ? " on" : "") + '" data-mark="' + kind + '" data-id="' + esc(id) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + label + '" title="' + label + '">' + MARK_GLYPH[kind][on ? "on" : "off"] + "</button>";
+  }
+  function updateMarkButtons() {
+    var btns = document.querySelectorAll(".mark-btn[data-mark]");
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i], kind = b.getAttribute("data-mark"), id = b.getAttribute("data-id"), on = marks[kind].has(id);
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      var label = kind === "favorites" ? (on ? "Remove from Favorites" : "Add to Favorites") : (on ? "Remove from Me" : "Mark as Me");
+      b.setAttribute("aria-label", label); b.setAttribute("title", label);
+      b.textContent = MARK_GLYPH[kind][on ? "on" : "off"];
+    }
+    updateLbMarks();
+  }
+  function updateMarkBadges() {
+    var a = document.getElementById("markn-all"), f = document.getElementById("markn-favorites"), m = document.getElementById("markn-me");
+    if (a) a.textContent = galleryIds.size.toLocaleString();
+    if (f) f.textContent = countInGallery(marks.favorites).toLocaleString();
+    if (m) m.textContent = countInGallery(marks.me).toLocaleString();
+  }
+  function lbCurrentPhoto() {
+    if (!lbIsOpen() || !lb.group) return null;
+    return lb.group.photos[lb.index] || null;
+  }
+  function updateLbMarks() {
+    var p = lbCurrentPhoto();
+    ["favorites", "me"].forEach(function (kind) {
+      var b = document.getElementById(kind === "favorites" ? "lb-fav" : "lb-me");
+      if (!b) return;
+      var on = !!p && marks[kind].has(p.id);
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      var label = kind === "favorites" ? (on ? "Remove from Favorites" : "Add to Favorites") : (on ? "Remove from Me" : "Mark as Me");
+      b.setAttribute("aria-label", label); b.setAttribute("title", label);
+      b.textContent = MARK_GLYPH[kind][on ? "on" : "off"];
+    });
+  }
+  // All filtered photos rendered in the active view, in display order (deduplicated), with each photo's event context.
+  function collectFilteredSequence() {
+    var seq = [], seen = {};
+    var uls = listEl.querySelectorAll("ul.photos[data-lb]");
+    for (var u = 0; u < uls.length; u++) {
+      var g = lbGroups[+uls[u].getAttribute("data-lb")];
+      if (!g) continue;
+      var as = uls[u].querySelectorAll("a.photo[data-lb-i]");
+      for (var i = 0; i < as.length; i++) {
+        var p = g.photos[+as[i].getAttribute("data-lb-i")];
+        if (!p || seen[p.id]) continue;
+        seen[p.id] = true;
+        seq.push({ id: p.id, name: p.name, venue: g.venue, date: g.date, activities: g.activities, el: as[i] });
+      }
+    }
+    return seq;
+  }
+  function toggleMark(kind, id) {
+    if (!id || (kind !== "favorites" && kind !== "me")) return;
+    var set = marks[kind];
+    var removing = set.has(id);
+    if (removing) set.delete(id); else set.add(id);
+    writeMarkList(kind, set);
+    updateMarkBadges();
+    var affectsView = removing && state.mark === kind;
+    var lbWasOpen = lbIsOpen();
+    var cur = lbCurrentPhoto();
+    var curId = cur ? cur.id : null;
+    if (affectsView) {
+      var oldSeq = lbWasOpen && lb.group.filtered ? lb.group.photos.slice() : null;
+      var oldIdx = oldSeq ? lb.index : -1;
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      render();
+      if (!lbWasOpen) window.scrollTo(0, y);
+      if (lbWasOpen) {
+        if (oldSeq) {
+          // filtered viewer: drop the unmarked photo and move on to the next remaining one
+          var seq = collectFilteredSequence();
+          if (!seq.length) { lbClose(); }
+          else {
+            var ni = -1;
+            for (var s = 0; s < seq.length; s++) if (seq[s].id === curId) { ni = s; break; }
+            if (ni < 0) {
+              for (var t = oldIdx + 1; t < oldSeq.length && ni < 0; t++) for (var s2 = 0; s2 < seq.length; s2++) if (seq[s2].id === oldSeq[t].id) { ni = s2; break; }
+              if (ni < 0) ni = seq.length - 1;
+            }
+            lb.group = { photos: seq, filtered: true, venue: "", date: "", activities: [] };
+            lb.opener = seq[ni].el;
+            lbShow(ni);
+          }
+        } else if (lb.group) {
+          // All-tab viewer scoped to one event: keep position, just refresh opener reference
+          lbShow(lb.index);
+        }
+      }
+    }
+    updateMarkButtons();
+  }
+  listEl.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".mark-btn[data-mark]") : null;
+    if (!b || !listEl.contains(b)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    toggleMark(b.getAttribute("data-mark"), b.getAttribute("data-id"));
+  }, true);
+  ["lb-fav", "lb-me"].forEach(function (bid) {
+    document.getElementById(bid).addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var p = lbCurrentPhoto();
+      if (p) toggleMark(bid === "lb-fav" ? "favorites" : "me", p.id);
+    });
+  });
+  var MARK_ORDER = ["all", "favorites", "me"];
+  function setMarkFilter(m, focus) {
+    if (MARK_ORDER.indexOf(m) < 0) return;
+    state.mark = m;
+    MARK_ORDER.forEach(function (k) {
+      var b = document.getElementById("mark-" + k);
+      b.setAttribute("aria-selected", k === m ? "true" : "false");
+      b.tabIndex = k === m ? 0 : -1;
+      if (focus && k === m) b.focus();
+    });
+    if (lbIsOpen()) lbClose();
+    render();
+  }
+  MARK_ORDER.forEach(function (k) {
+    document.getElementById("mark-" + k).addEventListener("click", function () { setMarkFilter(k); });
+  });
+  document.querySelector(".mark-tabs").addEventListener("keydown", function (e) {
+    var i = MARK_ORDER.indexOf(state.mark);
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      setMarkFilter(MARK_ORDER[(i + (e.key === "ArrowRight" ? 1 : MARK_ORDER.length - 1)) % MARK_ORDER.length], true);
+    } else if (e.key === "Home") { e.preventDefault(); setMarkFilter("all", true); }
+    else if (e.key === "End") { e.preventDefault(); setMarkFilter("me", true); }
+  });
+  function markEmptyHtml() {
+    var set = markSet();
+    if (!set) return "";
+    var any = countInGallery(set) > 0;
+    if (state.mark === "favorites") return any ? '<p class="empty">No favorite photos match your search or activity filter.</p>'
+      : '<p class="empty">No favorite photos yet &mdash; click the &#9825; on any photo to save it here.</p>';
+    return any ? '<p class="empty">No photos marked Me match your search or activity filter.</p>'
+      : '<p class="empty">No photos marked Me yet &mdash; click the &#9734; on any photo to save it here.</p>';
+  }
+  // keep marks in sync if another tab/window changes localStorage
+  window.addEventListener("storage", function (e) {
+    if (e.key !== "favorites" && e.key !== "me" && e.key !== null) return;
+    marks.favorites = readMarkList("favorites");
+    marks.me = readMarkList("me");
+    updateMarkBadges();
+    if (state.mark !== "all") render(); else updateMarkButtons();
+  });
+
+  function markAutoOpen() {
+    var set = markSet();
+    return !!set && countInGallery(set) <= 150;
+  }
+
+
+  // ---------- Icon size setting (bottom of page) ----------
+  var iconSize = window.__iconSize || "64";
+  function saveIconSize(v) {
+    try { localStorage.setItem("iconSize", v); } catch (e) {}
+    try { document.cookie = "iconSize=" + v + "; max-age=31536000; path=/; SameSite=Lax"; } catch (e) {}
+  }
+  function applyIconSize(v, save) {
+    if (v !== "64" && v !== "72" && v !== "96") v = "64";
+    iconSize = v;
+    window.__iconSize = v;
+    document.documentElement.style.setProperty("--thumb-size", v + "px");
+    var sel = document.getElementById("icon-size");
+    if (sel && sel.value !== v) sel.value = v;
+    var imgs = document.querySelectorAll("ul.photos img");
+    for (var i = 0; i < imgs.length; i++) {
+      var im = imgs[i], s = im.getAttribute("src") || "";
+      var ns = s.replace(/([?&]sz=)s\d+/, "$1s" + v);
+      if (ns !== s) im.setAttribute("src", ns);
+      im.setAttribute("width", v); im.setAttribute("height", v);
+    }
+    if (save) saveIconSize(v);
+  }
+  applyIconSize(iconSize, false);
+  document.getElementById("icon-size").addEventListener("change", function (e) { applyIconSize(e.target.value, true); });
+
+
+  // ---------- Settings tab: export / import Favorites and Me ----------
+  // Simple deterministic reversible substitution cipher over A-Za-z0-9_-, (rotation by 11).
+  var CIPHER_ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-,";
+  var CIPHER_SHIFT = 11;
+  function cipherMap(decode) {
+    var m = {}, n = CIPHER_ABC.length;
+    for (var i = 0; i < n; i++) {
+      var j = (i + (decode ? n - CIPHER_SHIFT : CIPHER_SHIFT)) % n;
+      m[CIPHER_ABC.charAt(i)] = CIPHER_ABC.charAt(j);
+    }
+    return m;
+  }
+  var CIPHER_ENC = cipherMap(false), CIPHER_DEC = cipherMap(true);
+  function cipherApply(s, map) {
+    var out = "";
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i);
+      if (!Object.prototype.hasOwnProperty.call(map, c)) return null;
+      out += map[c];
+    }
+    return out;
+  }
+  function setMsg(id, text, kind) {
+    var el = document.getElementById(id);
+    el.textContent = text || "";
+    el.className = "set-msg" + (kind ? " " + kind : "");
+  }
+  function refreshSettingsPanel() {
+    var f = document.getElementById("exportn-favorites"), m = document.getElementById("exportn-me");
+    if (typeof marks === "undefined" || !marks) return;
+    if (f) f.textContent = "(" + countInGallery(marks.favorites) + ")";
+    if (m) m.textContent = "(" + countInGallery(marks.me) + ")";
+  }
+  function exportMarks(kind) {
+    var ids = Array.from(marks[kind]).filter(function (id) { return galleryIds.has(id); });
+    var label = kind === "favorites" ? "Favorites" : "Me";
+    var wrap = document.getElementById("export-out-wrap");
+    document.getElementById("export-copy").textContent = "Copy";
+    if (!ids.length) {
+      wrap.hidden = true;
+      document.getElementById("export-out").value = "";
+      setMsg("export-msg", kind === "favorites" ? "No favorite photos to export yet. Click the \u2661 on any photo first." : "No photos marked Me to export yet. Click the \u2606 on any photo first.", "");
+      return;
+    }
+    var payload = cipherApply(ids.join(","), CIPHER_ENC);
+    document.getElementById("export-out").value = (kind === "favorites" ? "FAVORITES" : "ME") + "\n" + payload;
+    document.getElementById("export-out-label").textContent = "Exported " + label + " (" + plural(ids.length, "photo", "photos") + ")";
+    wrap.hidden = false;
+    setMsg("export-msg", "", "");
+  }
+  document.getElementById("export-favorites").addEventListener("click", function () { exportMarks("favorites"); });
+  document.getElementById("export-me").addEventListener("click", function () { exportMarks("me"); });
+  document.getElementById("export-copy").addEventListener("click", function () {
+    var ta = document.getElementById("export-out"), btn = document.getElementById("export-copy");
+    function done(ok) {
+      btn.textContent = ok ? "Copied!" : "Select and copy";
+      if (!ok) { ta.focus(); ta.select(); }
+      setTimeout(function () { btn.textContent = "Copy"; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ta.value).then(function () { done(true); }, function () { fallback(); });
+    } else fallback();
+    function fallback() {
+      var ok = false;
+      try { ta.focus(); ta.select(); ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      done(ok);
+    }
+  });
+
+  var pendingImport = null;
+  function hideImportConfirm() {
+    pendingImport = null;
+    document.getElementById("import-confirm").hidden = true;
+  }
+  function parseImport(text) {
+    var lines = String(text || "").split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    if (!lines.length) return { error: "Nothing to import. Paste exported Favorites or Me text first." };
+    var head = lines[0].toUpperCase();
+    if (head !== "FAVORITES" && head !== "ME") return { error: "Could not import: the first line must be FAVORITES or ME." };
+    var kind = head === "FAVORITES" ? "favorites" : "me";
+    var payload = lines.slice(1).join("");
+    if (!payload) return { error: "Could not import: no photo list found after the " + head + " heading." };
+    var decoded = cipherApply(payload, CIPHER_DEC);
+    if (decoded == null) return { error: "Could not import: the text contains characters that are not part of an exported list." };
+    var seen = {}, ids = [];
+    decoded.split(",").forEach(function (s) { s = s.trim(); if (s && !seen[s] && galleryIds.has(s)) { seen[s] = true; ids.push(s); } });
+    if (!ids.length) return { error: "Could not import: no photos from this list were found in the gallery." };
+    return { kind: kind, ids: ids };
+  }
+  document.getElementById("import-btn").addEventListener("click", function () {
+    hideImportConfirm();
+    var res = parseImport(document.getElementById("import-in").value);
+    if (res.error) { setMsg("import-msg", res.error, "error"); return; }
+    setMsg("import-msg", "", "");
+    pendingImport = res;
+    var name = res.kind === "favorites" ? "Favorites" : "Me";
+    var cur = countInGallery(marks[res.kind]);
+    document.getElementById("import-confirm-text").textContent = res.kind === "favorites"
+      ? "Valid Favorites import (" + plural(res.ids.length, "photo", "photos") + "). Do you want to overwrite your current Favorites (currently " + plural(cur, "photo", "photos") + ")?"
+      : "Valid Me import (" + plural(res.ids.length, "photo", "photos") + "). Do you want to overwrite your current Me list (currently " + plural(cur, "photo", "photos") + ")?";
+    document.getElementById("import-overwrite").textContent = "Overwrite " + name;
+    document.getElementById("import-confirm").hidden = false;
+  });
+  document.getElementById("import-cancel").addEventListener("click", function () {
+    hideImportConfirm();
+    setMsg("import-msg", "Import cancelled. Your lists were not changed.", "");
+  });
+  document.getElementById("import-overwrite").addEventListener("click", function () {
+    if (!pendingImport) return;
+    var kind = pendingImport.kind, ids = pendingImport.ids;
+    marks[kind] = new Set(ids);
+    writeMarkList(kind, marks[kind]);
+    hideImportConfirm();
+    updateMarkBadges();
+    updateMarkButtons();
+    refreshSettingsPanel();
+    setMsg("import-msg", kind === "favorites" ? "Imported " + plural(ids.length, "Favorite", "Favorites") + "." : "Imported " + plural(ids.length, "Me photo", "Me photos") + ".", "ok");
+  });
+  document.getElementById("import-in").addEventListener("input", function () { hideImportConfirm(); setMsg("import-msg", "", ""); });
 
   var emb = embedded();
   if (location.protocol === "http:" || location.protocol === "https:") {
