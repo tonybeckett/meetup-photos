@@ -25862,11 +25862,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
     document.getElementById("q").value = ""; document.getElementById("act").value = ""; document.getElementById("sort").value = "desc";
     render();
   });
-  if (location.hash === "#date") state.tab = "date";
-  if (location.hash === "#area") state.tab = "area";
-  if (location.hash === "#activities") state.tab = "activities";
-  if (location.hash === "#settings") state.tab = "settings";
-  if (state.tab !== "venue") setTab(state.tab);
 
 
   // ---------- Favorites / Me marks (localStorage keys "favorites" and "me") ----------
@@ -26204,6 +26199,19 @@ svg.leaflet-image-layer.leaflet-interactive path {
     setMsg("import-msg", kind === "favorites" ? "Imported " + plural(ids.length, "Favorite", "Favorites") + "." : "Imported " + plural(ids.length, "Me photo", "Me photos") + ".", "ok");
   });
   document.getElementById("import-in").addEventListener("input", function () { hideImportConfirm(); setMsg("import-msg", "", ""); });
+
+  if (location.hash === "#date") state.tab = "date";
+  if (location.hash === "#area") state.tab = "area";
+  if (location.hash === "#activities") state.tab = "activities";
+  if (location.hash === "#settings") state.tab = "settings";
+  if (state.tab !== "venue") {
+    TAB_ORDER.forEach(function (t) {
+      var b = document.getElementById("tab-" + t);
+      if (!b) return;
+      b.setAttribute("aria-selected", t === state.tab ? "true" : "false");
+      b.tabIndex = t === state.tab ? 0 : -1;
+    });
+  }
 
   var emb = embedded();
   if (location.protocol === "http:" || location.protocol === "https:") {
