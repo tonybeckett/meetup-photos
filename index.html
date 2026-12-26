@@ -98,6 +98,18 @@
   details.card.venue[id] { scroll-margin-top:7.5rem; }
   details.card.venue.venue-flash > summary { animation: venue-flash 2.2s ease-out; }
   @keyframes venue-flash { 0% { background:#fff0b3; box-shadow:inset 0 0 0 2px #e0a526; } 60% { background:#fff7d6; box-shadow:inset 0 0 0 2px rgba(224,165,38,.5); } 100% { background:transparent; box-shadow:none; } }
+  /* Deep-link landing highlight for event dates and activity cards */
+  details.event.link-flash > summary, details.card.activity.link-flash > summary { animation: venue-flash 2.2s ease-out; border-radius:6px; }
+  details.event[data-date], details.card.activity { scroll-margin-top:7.5rem; }
+  @media (max-width:600px) { details.event[data-date], details.card.activity { scroll-margin-top:.75rem; } }
+  /* "Link" pill: copy a direct URL to this card / event date */
+  button.link-btn { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; min-width:2.85rem; padding:.14rem .55rem; font:inherit; font-size:.74rem; font-weight:650; letter-spacing:.02em; line-height:1.2; white-space:nowrap; border:1px solid #1d5f73; border-radius:999px; background:#fff; color:#1d5f73; cursor:pointer; vertical-align:middle; transition:background .12s, color .12s, border-color .12s; }
+  button.link-btn:hover, button.link-btn:focus-visible { background:#14293d; border-color:#14293d; color:#fff; }
+  button.link-btn:focus-visible { outline:3px solid #e0a526; outline-offset:2px; }
+  button.link-btn.copied, button.link-btn.copied:hover { background:#1f7a3a; border-color:#1f7a3a; color:#fff; }
+  details.event > summary button.link-btn { margin-left:.4rem; }
+  .card-side .side-btns { display:inline-flex; align-items:center; gap:.35rem; }
+  @media (max-width:600px) { .card-side .side-btns { flex-direction:column; align-items:flex-end; gap:.3rem; } }
   /* By Activities: activity cards match the venue and month cards */
   details.card.activity > summary .vname { font-weight:700; }
   details.card.activity.none > summary .vname { font-style:italic; }
@@ -918,6 +930,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .lb-mark.lb-me.on { color:#ffc83d; background:rgba(255,255,255,.18); border-color:rgba(255,210,110,.8); }
   a.lb-save { text-decoration:none; }
   a.lb-save svg { width:1.15rem; height:1.15rem; display:block; }
+  a.lb-save.is-saving { opacity:.55; cursor:progress; }
   .mark-note { margin:-.3rem 0 .7rem; color:var(--muted); font-size:.9rem; }
 
   /* ---- Icon size setting ---- */
@@ -5371,6 +5384,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "date": "2025-12-25",
     "venue_id": 71,
     "pathname": "Meetup/Christmas/2025/PXL_20251225_230851792~2.jpg"
+  },
+  {
+    "id": "1p0P5NF7NBJ8asCmBVXccbcsIBOdV0MQJ",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/grok_1798290604761~2.jpg"
   },
   {
     "id": "19nOJxFdPpj7FAdCCss9v7et0USM4VkYY",
@@ -25714,7 +25733,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   var THUMB = "https://drive.google.com/thumbnail?id=";
   function photoList(ev, q, venue) {
     var gi = lbGroups.length;
-    lbGroups.push({ venue: venue, date: ev.date, activities: ev.activities.slice(), photos: ev.photos.map(function (p) { return { id: p.id, name: p.name }; }) });
+    lbGroups.push({ venue: venue, date: ev.date, activities: ev.activities.slice(), photos: ev.photos.map(function (p, pi) { return { id: p.id, name: p.name, num: pi + 1 }; }) });
     return '<ul class="photos" data-lb="' + gi + '">' + ev.photos.map(function (p, i) {
       var id = encodeURIComponent(p.id), name = esc(p.name);
       return '<li data-photo-id="' + esc(p.id) + '"><a class="photo" data-lb-i="' + i + '" href="' + DRIVE + id + '/view" target="_blank" rel="noopener noreferrer" title="' + name + '">' +
@@ -25869,8 +25888,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
         if (ev.date) dated++;
         var tags = (g.activities.length > 1 || g.noVenue) ? ev.activities.map(function (a) { return '<span class="tag">' + esc(a) + "</span>"; }).join("") : "";
         var ek = g.key + "|" + ev.date;
-        return '<details class="event" data-kind="ev" data-key="' + esc(ek) + '"' + ((markAutoOpen() || (autoOpen && q && !gMatch)) || isOpen("ev", ek) ? " open" : "") + '><summary><span class="caret">&#9654;</span>' + dateLabel(ev, q) + tags + folderLabel(ev) +
-          '<span class="counts">' + photoCount(ev) + '</span>' + saveBtnHtml(g.name + ", " + (ev.date ? fmtDate(ev.date) : "Undated")) + '</summary>' + photoList(ev, q, g.name) + "</details>";
+        return '<details class="event" data-kind="ev" data-date="' + esc(ev.date || "") + '" data-key="' + esc(ek) + '"' + ((markAutoOpen() || (autoOpen && q && !gMatch)) || isOpen("ev", ek) ? " open" : "") + '><summary><span class="caret">&#9654;</span>' + dateLabel(ev, q) + tags + folderLabel(ev) +
+          '<span class="counts">' + photoCount(ev) + '</span>' + (ev.date ? linkBtnHtml(directLinkUrl({ venue: venueLinkSlug(g), date: ev.date })) : linkBtnHtml(directLinkUrl({ venue: venueLinkSlug(g) }))) + saveBtnHtml(g.name + ", " + (ev.date ? fmtDate(ev.date) : "Undated")) + '</summary>' + photoList(ev, q, g.name) + "</details>";
       }).join("");
       shown++; shownEvents += evs.length; shownPhotos += gPhotos;
       if (g.noVenue) nOther++; else nVenue++;
@@ -25880,7 +25899,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       var vid = venueDomId(g);
       var site = websiteBtn(g);
       var card = '<details class="card venue" id="' + esc(vid) + '" data-kind="card" data-key="' + esc(g.key) + '"' + ((markAutoOpen() || (autoOpen && shownEvents <= 60)) || isOpen("card", g.key) ? " open" : "") + '><summary><span class="caret">&#9654;</span><span class="vhead"><span class="vtitle"><span class="vname">' + hl(g.name, q) + "</span>" + site + gtags + "</span>" + contactLines(g) + "</span>" +
-        '<span class="card-side"><span class="counts">' + counts + venueExpandBtn(g, evs.length) + '</span><button type="button" class="top-btn" data-scroll-top aria-label="Jump to top" title="Jump to top">Top</button></span></summary><div class="events">' + evHtml + "</div></details>";
+        '<span class="card-side"><span class="counts">' + counts + venueExpandBtn(g, evs.length) + '</span><span class="side-btns">' + linkBtnHtml(directLinkUrl({ venue: vid.replace(/^venue-/, "") })) + '<button type="button" class="top-btn" data-scroll-top aria-label="Jump to top" title="Jump to top">Top</button></span></span></summary><div class="events">' + evHtml + "</div></details>";
       html[g.noVenue ? "other" : "venue"].push(card);
     });
     var out = "";
@@ -25910,9 +25929,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
         mPhotos += ev.photos.length;
         var tags = ev.activities.map(function (a) { return '<span class="tag">' + hl(a, q) + "</span>"; }).join("");
         var ek = mo.key + "|" + ev.venueKey + "|" + ev.date;
-        return '<details class="event" data-kind="ev" data-key="' + esc(ek) + '"' + ((markAutoOpen() || (autoOpen && q && !mMatch)) || isOpen("ev", ek) ? " open" : "") + '><summary><span class="caret">&#9654;</span>' + dateLabel(ev, q) +
+        return '<details class="event" data-kind="ev" data-date="' + esc(ev.date || "") + '" data-key="' + esc(ek) + '"' + ((markAutoOpen() || (autoOpen && q && !mMatch)) || isOpen("ev", ek) ? " open" : "") + '><summary><span class="caret">&#9654;</span>' + dateLabel(ev, q) +
           dateVenueLabel(ev, q) + tags + folderLabel(ev) +
-          '<span class="counts">' + photoCount(ev) + '</span>' + saveBtnHtml(ev.venue + ", " + (ev.date ? fmtDate(ev.date) : "Undated")) + '</summary>' + photoList(ev, q, ev.venue) + "</details>";
+          '<span class="counts">' + photoCount(ev) + '</span>' + (ev.date ? linkBtnHtml(directLinkUrl({ date: ev.date })) : "") + saveBtnHtml(ev.venue + ", " + (ev.date ? fmtDate(ev.date) : "Undated")) + '</summary>' + photoList(ev, q, ev.venue) + "</details>";
       }).join("");
       shownMonths++; shownEvents += evs.length; shownPhotos += mPhotos;
       var counts = plural(evs.length, "event", "events") + " &middot; " + plural(mPhotos, "photo", "photos");
@@ -25941,14 +25960,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
         if (venues.indexOf(ev.venueKey) < 0) venues.push(ev.venueKey);
         var tags = ev.activities.length > 1 ? ev.activities.filter(function (a) { return norm(a) !== ag.key; }).map(function (a) { return '<span class="tag">' + hl(a, q) + "</span>"; }).join("") : "";
         var ek = ag.key + "|" + ev.venueKey + "|" + ev.date;
-        return '<details class="event" data-kind="ev" data-key="' + esc(ek) + '"' + ((markAutoOpen() || (autoOpen && q && !aMatch)) || isOpen("ev", ek) ? " open" : "") + '><summary><span class="caret">&#9654;</span>' + dateLabel(ev, q) +
+        return '<details class="event" data-kind="ev" data-date="' + esc(ev.date || "") + '" data-key="' + esc(ek) + '"' + ((markAutoOpen() || (autoOpen && q && !aMatch)) || isOpen("ev", ek) ? " open" : "") + '><summary><span class="caret">&#9654;</span>' + dateLabel(ev, q) +
           dateVenueLabel(ev, q) + tags + folderLabel(ev) +
-          '<span class="counts">' + photoCount(ev) + '</span>' + saveBtnHtml(ev.venue + ", " + (ev.date ? fmtDate(ev.date) : "Undated")) + '</summary>' + photoList(ev, q, ev.venue) + "</details>";
+          '<span class="counts">' + photoCount(ev) + '</span>' + (ev.date ? linkBtnHtml(directLinkUrl({ activity: activityLinkSlug(ag), date: ev.date })) : linkBtnHtml(directLinkUrl({ activity: activityLinkSlug(ag) }))) + saveBtnHtml(ev.venue + ", " + (ev.date ? fmtDate(ev.date) : "Undated")) + '</summary>' + photoList(ev, q, ev.venue) + "</details>";
       }).join("");
       shownActs++; shownEvents += evs.length; shownPhotos += aPhotos;
       var counts = plural(evs.length, "event", "events") + " &middot; " + plural(venues.length, "venue", "venues") + " &middot; " + plural(aPhotos, "photo", "photos");
       cards.push('<details class="card activity' + (ag.none ? " none" : "") + '" data-kind="card" data-key="' + esc(ag.key) + '"' + ((markAutoOpen() || (autoOpen && shownEvents <= 60)) || isOpen("card", ag.key) ? " open" : "") + '><summary><span class="caret">&#9654;</span><span class="vname">' + hl(ag.name, q) + "</span>" +
-        '<span class="card-side"><span class="counts">' + counts + cardExpandBtn(ag.name) + '</span><button type="button" class="top-btn" data-scroll-top aria-label="Jump to top" title="Jump to top">Top</button></span></summary><div class="events">' + evHtml + "</div></details>");
+        '<span class="card-side"><span class="counts">' + counts + cardExpandBtn(ag.name) + '</span><span class="side-btns">' + linkBtnHtml(directLinkUrl({ activity: activityLinkSlug(ag) })) + '<button type="button" class="top-btn" data-scroll-top aria-label="Jump to top" title="Jump to top">Top</button></span></span></summary><div class="events">' + evHtml + "</div></details>");
     });
     var out = cards.length ? '<div class="section-head"><h2>By activity</h2><span class="n">' + plural(shownActs, "activity", "activities") + " &middot; " + plural(shownEvents, "event", "events") + '</span></div>' + cards.join("")
       : (markEmptyHtml() || '<p class="empty">No activities, venues, dates or photos match your search.</p>');
@@ -26191,7 +26210,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       b.tabIndex = t === tab ? 0 : -1;
       if (focus && t === tab) b.focus();
     });
-    try { if (history.replaceState && !(tab === "venue" && /^#venue-/.test(location.hash))) history.replaceState(null, "", "#" + tab); } catch (e) {}
+    try { if (history.replaceState && !(tab === "venue" && /^#venue-/.test(location.hash))) history.replaceState(null, "", location.pathname + location.search + "#" + tab); } catch (e) {}
     render();
   }
 
@@ -26245,7 +26264,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     render();
     document.getElementById("foot").innerHTML = photos.length.toLocaleString() + " photos from meetup_photos.json and " + venues.length + " venue/activity rows from meetup_photos_venue_activity.json (" + esc(source) + "). Photo links open Google Drive in a new tab.";
     var t = state.totals;
-    if (!window.__hashVenueDone) { window.__hashVenueDone = true; openHashVenue(); }
+    if (!window.__hashVenueDone) { window.__hashVenueDone = true; if (!applyQueryDeepLink()) openHashVenue(); }
     window.__meetupPhotos = { photos: photos.length, venueRows: venues.length, venues: t.venues, months: t.months, events: t.events, monthEvents: t.monthEvents, tab: state.tab, source: source };
   }
 
@@ -26378,16 +26397,28 @@ svg.leaflet-image-layer.leaflet-interactive path {
     lbOpen(+ul.getAttribute("data-lb"), +a.getAttribute("data-lb-i"), a);
   });
   document.getElementById("lb-close").addEventListener("click", lbClose);
+  var lbSaveBusy = false;
   document.getElementById("lb-save").addEventListener("click", function (e) {
-    var a = e.currentTarget, url = a.getAttribute("href");
-    if (!url || url === "#") return;
+    var a = e.currentTarget;
     e.preventDefault();
-    var fr = document.createElement("iframe");
-    fr.style.display = "none";
-    fr.setAttribute("aria-hidden", "true");
-    fr.src = url;
-    document.body.appendChild(fr);
-    setTimeout(function () { if (fr.parentNode) fr.parentNode.removeChild(fr); }, 60000);
+    if (lbSaveBusy || !lb.group) return;
+    var g = lb.group, p = g.photos[lb.index];
+    if (!p || !p.id) return;
+    var cx = p.venue != null ? p : g;
+    var item = { id: p.id, name: p.name, venue: cx.venue, date: cx.date, activity: cx.activities || g.activities || [], num: p.num || (lb.index + 1) };
+    lbSaveBusy = true;
+    a.classList.add("is-saving");
+    a.setAttribute("aria-busy", "true");
+    a.setAttribute("title", "Saving\u2026");
+    a.setAttribute("aria-label", "Saving photo\u2026");
+    function restore() {
+      lbSaveBusy = false;
+      a.classList.remove("is-saving");
+      a.removeAttribute("aria-busy");
+      a.setAttribute("title", "Save photo");
+      a.setAttribute("aria-label", "Save photo");
+    }
+    saveDownloadPhoto(item, null).then(restore, restore);
   });
   document.getElementById("lb-prev").addEventListener("click", function () { lbStep(-1); });
   document.getElementById("lb-next").addEventListener("click", function () { lbStep(1); });
@@ -26535,7 +26566,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         var p = g.photos[+as[i].getAttribute("data-lb-i")];
         if (!p || seen[p.id]) continue;
         seen[p.id] = true;
-        seq.push({ id: p.id, name: p.name, venue: g.venue, date: g.date, activities: g.activities, el: as[i] });
+        seq.push({ id: p.id, name: p.name, venue: g.venue, date: g.date, activities: g.activities, activity: g.activities, num: p.num || (+as[i].getAttribute("data-lb-i") + 1), el: as[i] });
       }
     }
     return seq;
@@ -26863,12 +26894,56 @@ svg.leaflet-image-layer.leaflet-interactive path {
   }
 
 
-  // ---------- Save buttons: download photos from Drive ----------
+  // ---------- Save buttons: download full-resolution photos, named Over50_<Activity>_<YYYY-MM-DD>_<Number>.<ext> ----------
   var SAVE_DL = "https://drive.google.com/uc?export=download&id=";
+  var SAVE_FULL = "https://lh3.googleusercontent.com/d/";
   function saveBtnHtml(label, venueKey) {
     var l = "Save photos" + (label ? " from " + label : "");
     return '<button type="button" class="save-btn"' + (venueKey ? ' data-save-venue="' + esc(venueKey) + '"' : "") + ' aria-label="' + esc(l) + '" title="' + esc(l) + '">Save</button>';
   }
+  function cleanSavePart(s) {
+    var v = String(s == null ? "" : s).trim();
+    try { if (v.normalize) v = v.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) {}
+    return v.replace(/[\\\/:*?"<>|\s\u0000-\u001f]+/g, "_").replace(/_+/g, "_").replace(/^_+|_+$/g, "");
+  }
+  // Second part of the name: the event's activity, else its venue, else "Event".
+  function cleanSaveActivity(activity, venue) {
+    var acts = (Array.isArray(activity) ? activity : [activity]).map(function (a) { return String(a == null ? "" : a).trim(); })
+      .filter(function (a) { return a && !/^no activity\b/i.test(a); });
+    var a = cleanSavePart(acts.join(" "));
+    if (a && !/^no_activity$/i.test(a)) return a;
+    var v = String(venue == null ? "" : venue).trim();
+    if (v && !/^no venue\b/i.test(v)) {
+      var cv = cleanSavePart(v);
+      if (cv && !/^no_venue$/i.test(cv)) return cv;
+    }
+    return "Event";
+  }
+  function cleanSaveDate(date) {
+    var d = String(date == null ? "" : date).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : "undated";
+  }
+  function saveExtFor(mimeType, name) {
+    var mt = String(mimeType || "").toLowerCase().split(";")[0].trim();
+    if (mt === "image/png") return ".png";
+    if (mt === "image/webp") return ".webp";
+    if (mt === "image/gif") return ".gif";
+    if (mt === "image/heic" || mt === "image/heif") return ".heic";
+    if (mt === "image/jpeg" || mt === "image/jpg") return ".jpg";
+    // Unknown / generic type (e.g. application/octet-stream): fall back to the original file's extension.
+    var m = /\.([a-z0-9]{2,5})$/i.exec(String(name || ""));
+    var e = m ? m[1].toLowerCase() : "";
+    if (e === "png" || e === "webp" || e === "gif" || e === "heic") return "." + e;
+    return ".jpg";
+  }
+  function buildSaveFilename(activity, date, index1Based, mimeType, name, venue) {
+    var n = parseInt(index1Based, 10);
+    if (!(n >= 1)) n = 1;
+    var v = cleanSavePart(venue);
+    if (!v || /^no_venue$/i.test(v)) v = cleanSaveActivity(activity, "");
+    return "Over50_" + v + "_" + cleanSaveDate(date) + "_" + n + saveExtFor(mimeType, name);
+  }
+  // Collect the photos shown inside one event <details>, in display order, with that event's venue and date.
   function saveCollectFromDom(scope) {
     var out = [], seen = {};
     var lis = scope.querySelectorAll("ul.photos li[data-photo-id]");
@@ -26877,7 +26952,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
       if (!id || seen[id]) continue;
       seen[id] = true;
       var a = lis[i].querySelector("a.photo");
-      out.push({ id: id, name: a ? (a.getAttribute("title") || id) : id });
+      var ul = lis[i].closest ? lis[i].closest("ul.photos[data-lb]") : null;
+      var g = ul ? lbGroups[+ul.getAttribute("data-lb")] : null;
+      var li = a ? +a.getAttribute("data-lb-i") : NaN;
+      var p = g && !isNaN(li) ? g.photos[li] : null;
+      out.push({ id: id, name: a ? (a.getAttribute("title") || id) : id,
+        venue: g ? g.venue : "", date: g ? g.date : (scope.getAttribute("data-date") || ""),
+        activity: g ? (g.activities || []) : [],
+        num: p && p.num ? p.num : (!isNaN(li) ? li + 1 : out.length + 1) });
     }
     return out;
   }
@@ -26889,12 +26971,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
       var gMatch = !q || g.search.indexOf(q) >= 0;
       var evs = markFilterEvents(filterEvents(g.eventList, q, act, gMatch, null));
       evs.forEach(function (ev) {
-        ev.photos.forEach(function (p) { if (!seen[p.id]) { seen[p.id] = true; out.push({ id: p.id, name: p.name }); } });
+        ev.photos.forEach(function (p, pi) { if (!seen[p.id]) { seen[p.id] = true; out.push({ id: p.id, name: p.name, venue: g.name, date: ev.date, activity: ev.activities || [], num: pi + 1 }); } });
       });
     });
     return out;
   }
-  var saveJob = { queue: [], timer: 0, done: 0, total: 0, active: false, pending: null, hideTimer: 0, label: "" };
+  var saveJob = { queue: [], timer: 0, done: 0, total: 0, active: false, pending: null, hideTimer: 0, label: "", gen: 0, controller: null };
   function saveBarEls() {
     return { bar: document.getElementById("save-bar"), text: document.getElementById("save-bar-text"), start: document.getElementById("save-start"),
       cancel: document.getElementById("save-cancel"), stop: document.getElementById("save-stop"), close: document.getElementById("save-close") };
@@ -26910,6 +26992,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     e.bar.hidden = false;
   }
   function saveBarHide() { clearTimeout(saveJob.hideTimer); document.getElementById("save-bar").hidden = true; }
+  // Hidden-iframe download (fallback only; keeps Drive's original filename).
   function saveTrigger(p) {
     var f = document.createElement("iframe");
     f.style.display = "none";
@@ -26919,8 +27002,47 @@ svg.leaflet-image-layer.leaflet-interactive path {
     document.body.appendChild(f);
     setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 60000);
   }
+  function saveBlobAs(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.rel = "noopener";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      if (a.parentNode) a.parentNode.removeChild(a);
+      try { URL.revokeObjectURL(url); } catch (e) {}
+    }, 60000);
+  }
+  // Fetch the full-resolution original (lh3 "=s0", CORS-enabled) and save it under the clean name.
+  // Resolves "blob", "fallback", or "aborted". Never rejects.
+  function saveDownloadPhoto(p, signal) {
+    if (signal && signal.aborted) return Promise.resolve("aborted");
+    if (typeof fetch !== "function" || typeof URL === "undefined" || !URL.createObjectURL) { saveTrigger(p); return Promise.resolve("fallback"); }
+    var opts = { mode: "cors", credentials: "omit", referrerPolicy: "no-referrer" };
+    if (signal) opts.signal = signal;
+    return fetch(SAVE_FULL + encodeURIComponent(p.id) + "=s0", opts).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.blob();
+    }).then(function (blob) {
+      if (signal && signal.aborted) return "aborted";
+      var t = String(blob.type || "").toLowerCase();
+      if (!blob.size) throw new Error("empty");
+      if (t && t.indexOf("image/") !== 0 && t !== "application/octet-stream" && t !== "binary/octet-stream") throw new Error("not an image: " + t);
+      saveBlobAs(blob, buildSaveFilename(p.activity, p.date, p.num, t, p.name, p.venue));
+      return "blob";
+    }).catch(function (err) {
+      if ((signal && signal.aborted) || (err && err.name === "AbortError")) return "aborted";
+      saveTrigger(p);
+      return "fallback";
+    });
+  }
   function saveStopJob(msg) {
     clearTimeout(saveJob.timer);
+    saveJob.gen++;
+    if (saveJob.controller) { try { saveJob.controller.abort(); } catch (e) {} saveJob.controller = null; }
     saveJob.queue = [];
     saveJob.active = false;
     if (msg) { saveBarShow(msg, { close: true }); saveJob.hideTimer = setTimeout(saveBarHide, 6000); }
@@ -26929,24 +27051,33 @@ svg.leaflet-image-layer.leaflet-interactive path {
     if (!saveJob.active) return;
     if (!saveJob.queue.length) {
       saveJob.active = false;
-      saveBarShow("Done \u2014 queued " + plural(saveJob.done, "photo", "photos") + ".", { close: true });
+      saveJob.controller = null;
+      saveBarShow("Done \u2014 saved " + plural(saveJob.done, "photo", "photos") + ".", { close: true });
       saveJob.hideTimer = setTimeout(saveBarHide, 6000);
       return;
     }
     var p = saveJob.queue.shift();
+    var gen = saveJob.gen;
+    var signal = saveJob.controller ? saveJob.controller.signal : null;
     saveJob.done++;
     saveBarShow("Saving " + saveJob.done + " of " + saveJob.total + " photos\u2026 (If prompted, allow multiple downloads)", { stop: true });
-    saveTrigger(p);
-    saveJob.timer = setTimeout(saveNext, 600);
+    saveDownloadPhoto(p, signal).then(function (how) {
+      if (!saveJob.active || gen !== saveJob.gen || how === "aborted") return;
+      // Short pause between downloads so the browser doesn't throttle or drop simultaneous downloads.
+      saveJob.timer = setTimeout(saveNext, 350);
+    });
   }
   function saveStart(list) {
     saveStopJob();
     if (list.length === 1) {
-      saveTrigger(list[0]);
       saveBarShow("Saving 1 photo\u2026", { close: true });
-      saveJob.hideTimer = setTimeout(saveBarHide, 4000);
+      saveDownloadPhoto(list[0], null).then(function () {
+        saveBarShow("Done \u2014 saved 1 photo.", { close: true });
+        saveJob.hideTimer = setTimeout(saveBarHide, 4000);
+      });
       return;
     }
+    saveJob.controller = (typeof AbortController === "function") ? new AbortController() : null;
     saveJob.queue = list.slice();
     saveJob.total = list.length;
     saveJob.done = 0;
@@ -27007,7 +27138,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   document.getElementById("save-cancel").addEventListener("click", function () { saveJob.pending = null; saveBarHide(); });
   document.getElementById("save-stop").addEventListener("click", function () {
     var n = saveJob.done;
-    saveStopJob("Stopped \u2014 queued " + plural(n, "photo", "photos") + ".");
+    saveStopJob("Stopped \u2014 saved " + plural(n, "photo", "photos") + ".");
   });
   document.getElementById("save-close").addEventListener("click", saveBarHide);
 
@@ -27183,11 +27314,249 @@ svg.leaflet-image-layer.leaflet-interactive path {
     e.stopPropagation();
     goToVenue(a.getAttribute("data-venue-target"));
   });
+
+  // ---------- Direct links: ?venue=<slug>[&date=YYYY-MM-DD], ?date=<date>, ?activity=<slug>[&date=...], and #venue-<slug>& nothing / with ?date= ----------
+  function linkSlug(s) {
+    return String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+  function pad2(n) { n = String(n); return n.length < 2 ? "0" + n : n; }
+  function validYmd(y, m, d) {
+    y = +y; m = +m; d = +d;
+    if (m < 1 || m > 12 || d < 1 || d > 31) return "";
+    return y + "-" + pad2(m) + "-" + pad2(d);
+  }
+  // Accepts YYYY-MM-DD, YYYY/MM/DD, MM/DD/YYYY, M/D/YYYY, MM-DD-YYYY (also M-D-YYYY).
+  function normalizeLinkDate(s) {
+    s = String(s == null ? "" : s).trim();
+    var m;
+    if ((m = /^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/.exec(s))) return validYmd(m[1], m[2], m[3]);
+    if ((m = /^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/.exec(s))) return validYmd(m[3], m[1], m[2]);
+    return "";
+  }
+  function linkBaseUrl() {
+    if (/^https?:$/.test(location.protocol) && location.origin && location.origin !== "null") return location.origin + location.pathname;
+    return location.href.split(/[?#]/)[0];
+  }
+  function directLinkUrl(params) {
+    var parts = [];
+    for (var k in params) if (params[k]) parts.push(encodeURIComponent(k) + "=" + encodeURIComponent(params[k]));
+    return linkBaseUrl() + (parts.length ? "?" + parts.join("&") : "");
+  }
+  var LINK_LABEL = "Copy direct link to this spot";
+  function linkBtnHtml(url) {
+    if (!url) return "";
+    return '<button type="button" class="link-btn" data-copy-link="' + esc(url) + '" aria-label="' + LINK_LABEL + '" title="' + LINK_LABEL + '">Link</button>';
+  }
+  function venueLinkSlug(g) { return venueDomId(g).replace(/^venue-/, ""); }
+  function activityLinkSlug(ag) { return linkSlug(ag.name) || linkSlug(ag.key) || String(ag.key || ""); }
+
+  function readLinkParams() {
+    var out = { venue: "", activity: "", date: "", dateRaw: "" };
+    try {
+      var sp = new URLSearchParams(location.search || "");
+      out.venue = (sp.get("venue") || "").trim();
+      out.activity = (sp.get("activity") || "").trim();
+      out.dateRaw = (sp.get("date") || "").trim();
+      out.date = normalizeLinkDate(out.dateRaw);
+    } catch (e) {}
+    return out;
+  }
+  function currentHash() {
+    var h = "";
+    try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { h = location.hash.slice(1); }
+    return h;
+  }
+  function clearFiltersForLink() {
+    var markFiltered = state.mark && state.mark !== "all";
+    if (state.q || state.act || markFiltered) {
+      clearFilters();
+      if (markFiltered) { state.mark = "all"; try { updateMarkButtons(); } catch (e) {} }
+      render();
+    }
+  }
+  function switchTabForLink(tab) {
+    if (state.tab !== tab) setTab(tab);
+  }
+  function flashLinkTarget(el) {
+    el.classList.remove("link-flash");
+    void el.offsetWidth;
+    el.classList.add("link-flash");
+    setTimeout(function () { el.classList.remove("link-flash"); }, 2400);
+  }
+  function scrollLinkTarget(el) {
+    scrollCardBelowTools(el);
+  }
+  function openDetailsRecorded(d, tab) {
+    d.open = true;
+    var store = state.open[tab] = state.open[tab] || {};
+    store[d.getAttribute("data-kind") + ":" + d.getAttribute("data-key")] = true;
+  }
+  function cardEvents(card) {
+    var box = card.querySelector(":scope > .events");
+    return box ? Array.prototype.slice.call(box.querySelectorAll(":scope > details.event")) : [];
+  }
+  function findVenueCardFlex(want) {
+    want = String(want || "").trim();
+    if (!want) return null;
+    var cards = Array.prototype.slice.call(listEl.querySelectorAll("details.card.venue[id]"));
+    var i, c;
+    var withPrefix = /^venue-/.test(want) ? want : "venue-" + want;
+    for (i = 0; i < cards.length; i++) if (cards[i].id === want || cards[i].id === withPrefix) return cards[i];
+    var low = norm(want);
+    for (i = 0; i < cards.length; i++) {
+      var nm = cards[i].querySelector(":scope > summary .vname");
+      if (nm && norm(nm.textContent) === low) return cards[i];
+    }
+    var slug = linkSlug(want.replace(/^venue-/, ""));
+    if (!slug) return null;
+    for (i = 0; i < cards.length; i++) {
+      c = cards[i];
+      var n2 = c.querySelector(":scope > summary .vname");
+      if (c.id === "venue-" + slug || (n2 && linkSlug(n2.textContent) === slug)) return c;
+    }
+    return null;
+  }
+  function findActivityCardFlex(want) {
+    want = String(want || "").trim();
+    if (!want) return null;
+    var cards = Array.prototype.slice.call(listEl.querySelectorAll("details.card.activity"));
+    var i, c, key, nm;
+    var low = norm(want);
+    for (i = 0; i < cards.length; i++) {
+      c = cards[i]; key = c.getAttribute("data-key") || "";
+      nm = c.querySelector(":scope > summary .vname");
+      if (key === low || (nm && norm(nm.textContent) === low)) return c;
+    }
+    var slug = linkSlug(want);
+    if (!slug) return null;
+    for (i = 0; i < cards.length; i++) {
+      c = cards[i]; key = c.getAttribute("data-key") || "";
+      nm = c.querySelector(":scope > summary .vname");
+      if (linkSlug(key) === slug || (nm && linkSlug(nm.textContent) === slug)) return c;
+    }
+    return null;
+  }
+  function openVenueLink(venueWant, dateWant) {
+    switchTabForLink("venue");
+    var card = findVenueCardFlex(venueWant);
+    if (!card) { clearFiltersForLink(); card = findVenueCardFlex(venueWant); }
+    if (!card) return false;
+    openDetailsRecorded(card, "venue");
+    var target = null;
+    if (dateWant) {
+      var evs = cardEvents(card);
+      for (var i = 0; i < evs.length; i++) if (evs[i].getAttribute("data-date") === dateWant) { target = evs[i]; break; }
+      if (target) openDetailsRecorded(target, "venue");
+    }
+    var el = target || card;
+    scrollLinkTarget(el);
+    if (target) flashLinkTarget(target); else flashCard(card);
+    var sum = el.querySelector(":scope > summary");
+    if (sum) { sum.setAttribute("tabindex", "-1"); try { sum.focus({ preventScroll: true }); } catch (e) {} }
+    return true;
+  }
+  function openDateLink(dateWant) {
+    if (!dateWant) return false;
+    switchTabForLink("date");
+    var sel = 'details.event[data-date="' + dateWant + '"]';
+    var evs = Array.prototype.slice.call(listEl.querySelectorAll(sel));
+    if (!evs.length) {
+      clearFiltersForLink();
+      if (state.tab !== "date") { switchTabForLink("date"); }
+      evs = Array.prototype.slice.call(listEl.querySelectorAll(sel));
+    }
+    if (!evs.length) return false;
+    evs.forEach(function (ev) {
+      var card = ev.closest("details.card");
+      if (card) openDetailsRecorded(card, "date");
+      openDetailsRecorded(ev, "date");
+    });
+    scrollLinkTarget(evs[0]);
+    evs.forEach(flashLinkTarget);
+    return true;
+  }
+  function openActivityLink(actWant, dateWant) {
+    switchTabForLink("activities");
+    var card = findActivityCardFlex(actWant);
+    if (!card) { clearFiltersForLink(); if (state.tab !== "activities") switchTabForLink("activities"); card = findActivityCardFlex(actWant); }
+    if (!card) return false;
+    openDetailsRecorded(card, "activities");
+    var targets = [];
+    if (dateWant) {
+      targets = cardEvents(card).filter(function (ev) { return ev.getAttribute("data-date") === dateWant; });
+      targets.forEach(function (ev) { openDetailsRecorded(ev, "activities"); });
+    }
+    var el = targets.length ? targets[0] : card;
+    scrollLinkTarget(el);
+    if (targets.length) targets.forEach(flashLinkTarget); else flashLinkTarget(card);
+    return true;
+  }
+  // Returns true when a query-parameter (or #venue- + ?date=) link was handled.
+  function applyQueryDeepLink() {
+    var p = readLinkParams();
+    var h = currentHash();
+    var hashVenue = /^venue-/.test(h) ? h : "";
+    if (p.venue) return openVenueLink(p.venue, p.date);
+    if (hashVenue && p.dateRaw) {
+      if (state.tab !== "venue") setTab("venue");
+      return openVenueLink(hashVenue, p.date);
+    }
+    if (p.activity) return openActivityLink(p.activity, p.date);
+    if (p.dateRaw && !hashVenue) return openDateLink(p.date);
+    return false;
+  }
+
+  // Copy buttons
+  function copyTextFallback(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "0"; ta.style.width = "1px"; ta.style.height = "1px";
+    ta.style.opacity = "0"; ta.style.pointerEvents = "none";
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      var sel = document.getSelection ? document.getSelection() : null;
+      var saved = sel && sel.rangeCount ? sel.getRangeAt(0) : null;
+      ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+      if (sel) { sel.removeAllRanges(); if (saved) sel.addRange(saved); }
+    } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext !== false) {
+      try {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(copyTextFallback(text)); });
+        return;
+      } catch (e) {}
+    }
+    done(copyTextFallback(text));
+  }
+  function showCopied(btn, ok) {
+    btn.textContent = ok ? "Copied" : "Copy failed";
+    btn.classList.toggle("copied", !!ok);
+    clearTimeout(btn.__copyTimer);
+    btn.__copyTimer = setTimeout(function () { btn.textContent = "Link"; btn.classList.remove("copied"); }, 1500);
+  }
+  listEl.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("button.link-btn") : null;
+    if (!b || !listEl.contains(b)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var url = b.getAttribute("data-copy-link") || "";
+    copyText(url, function (ok) { showCopied(b, ok); });
+  }, true);
+  listEl.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    if (e.target && e.target.closest && e.target.closest("button.link-btn")) e.stopPropagation();
+  });
   // Direct links such as meetup_photos.html#venue-encore-live
   function openHashVenue() {
     var h = "";
     try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { h = location.hash.slice(1); }
-    if (/^venue-/.test(h)) setTimeout(function () { goToVenue(h); }, 0);
+    if (/^venue-/.test(h)) setTimeout(function () { var p = readLinkParams(); if (p.dateRaw && !p.venue) openVenueLink(h, p.date); else goToVenue(h); }, 0);
   }
   window.addEventListener("hashchange", openHashVenue);
   // By Area: area chips scroll to that area's list (and zoom the map to it).
