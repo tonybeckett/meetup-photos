@@ -913,6 +913,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .lb-mark:focus-visible { outline:3px solid #e0a526; outline-offset:2px; }
   .lb-mark.lb-fav.on { color:#ff3b5c; background:rgba(255,255,255,.18); border-color:rgba(255,120,140,.8); }
   .lb-mark.lb-me.on { color:#ffc83d; background:rgba(255,255,255,.18); border-color:rgba(255,210,110,.8); }
+  a.lb-save { text-decoration:none; }
+  a.lb-save svg { width:1.15rem; height:1.15rem; display:block; }
   .mark-note { margin:-.3rem 0 .7rem; color:var(--muted); font-size:.9rem; }
 
   /* ---- Icon size setting ---- */
@@ -958,6 +960,44 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .import-confirm[hidden] { display:none; }
   .import-confirm p { margin:0 0 .5rem; color:var(--ink); }
   #export-out-wrap[hidden] { display:none; }
+
+  /* ---- Save buttons ---- */
+  button.save-btn { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; min-width:2.85rem; margin-left:.45rem; padding:.14rem .55rem; font:inherit; font-size:.74rem; font-weight:650; letter-spacing:.02em; line-height:1.2; white-space:nowrap; border:1px solid #1d5f73; border-radius:999px; background:#fff; color:#1d5f73; cursor:pointer; vertical-align:middle; transition:background .12s, color .12s, border-color .12s; }
+  button.save-btn:hover, button.save-btn:focus-visible { background:#14293d; border-color:#14293d; color:#fff; }
+  button.save-btn:focus-visible { outline:3px solid #e0a526; outline-offset:2px; }
+  details.event > summary button.save-btn { margin-left:.4rem; }
+  ul.area-venues .av-counts button.save-btn { margin-left:.4rem; }
+  .save-bar { position:fixed; left:50%; bottom:calc(.8rem + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); z-index:120; display:flex; align-items:center; gap:.5rem .7rem; flex-wrap:wrap; max-width:min(94vw, 40rem); padding:.5rem .7rem .5rem .9rem; background:rgba(20,41,61,.96); color:#f3f0e8; border-radius:10px; box-shadow:0 4px 18px rgba(0,0,0,.28); font-size:.92rem; }
+  .save-bar[hidden] { display:none; }
+  .save-bar .save-bar-text { flex:1 1 auto; }
+  .save-bar button { font:inherit; font-size:.86rem; font-weight:650; padding:.22rem .75rem; border-radius:999px; border:1px solid rgba(255,255,255,.45); background:#f6f3ec; color:#14293d; cursor:pointer; }
+  .save-bar button:hover { background:#fff; }
+  .save-bar button:focus-visible { outline:3px solid #e0a526; outline-offset:2px; }
+  .save-bar .save-bar-close { background:transparent; color:#fff; border-color:transparent; font-size:1.2rem; padding:.05rem .45rem; line-height:1; }
+
+  /* ---- Save-all confirmation popup ---- */
+  .save-modal { position:fixed; inset:0; z-index:120; display:flex; align-items:center; justify-content:center; padding:1rem; background:rgba(12,20,30,.55); }
+  .save-modal[hidden] { display:none; }
+  .save-modal-box { width:100%; max-width:340px; background:#fff; color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:1.1rem 1.2rem; box-shadow:0 12px 32px rgba(0,0,0,.28); text-align:center; }
+  .save-modal-box p { margin:0 0 1rem; font-size:1.05rem; font-weight:600; color:var(--accent); }
+  .save-modal-btns { display:flex; gap:.75rem; justify-content:center; }
+  .save-modal-btns button { font:inherit; font-size:.95rem; font-weight:600; min-width:5.5rem; padding:.48rem 1.1rem; border-radius:999px; cursor:pointer; border:1px solid #9fb3c4; }
+  #save-yes { background:var(--accent); color:#fff; border-color:var(--accent); }
+  #save-yes:hover { background:#1d3b57; }
+  #save-no { background:#f3f6f9; color:var(--accent); }
+  #save-no:hover { background:#e6eef5; }
+
+  /* ---- User name greeting & Settings card ---- */
+  .user-greeting { text-align:center; margin:.25rem 0 .2rem; font-size:1.12rem; font-weight:650; color:var(--accent); }
+  .user-greeting[hidden] { display:none; }
+  .name-settings { display:flex; flex-wrap:wrap; align-items:flex-end; gap:.55rem .75rem; }
+  .name-settings label { display:flex; flex-direction:column; gap:.2rem; font-size:.86rem; color:var(--muted); flex:1 1 140px; min-width:120px; }
+  .name-settings input[type="text"] { font:inherit; font-size:.95rem; padding:.35rem .55rem; border:1px solid #b9c3cc; border-radius:6px; background:#fff; color:var(--ink); }
+  .name-settings input[type="text"]:focus-visible { outline:3px solid #e0a526; outline-offset:2px; }
+  .name-settings button { font:inherit; font-size:.9rem; font-weight:600; padding:.38rem .85rem; border-radius:999px; border:1px solid #9fb3c4; background:#e6eef5; color:var(--accent); cursor:pointer; }
+  .name-settings button:hover { background:#d8e5f0; }
+  #name-save { background:var(--accent); color:#fff; border-color:var(--accent); }
+  #name-save:hover { background:#1d3b57; }
 </style>
 <script>
 /* Icon size: apply saved size before the gallery renders (localStorage "iconSize", then cookie, default 64). */
@@ -978,6 +1018,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <p class="back"><a href="index.html">&larr; Sarasota Events</a></p>
   <header>
     <h1>Sarasota Over 50 Meetup Social Group Event Photos</h1>
+    <p class="user-greeting" id="user-greeting" hidden></p>
     <p class="disclaimer">These photos are for the group's benefit.<br>No commercial use is allowed.</p>
     <p class="lede">Meetup photos from Google Drive. Use <b>By Venue</b> to browse venues and their event dates, or <b>By Area</b> to see venues grouped by area on a map, or <b>By Activities</b> to browse events grouped by activity, or <b>By Date</b> to browse by month. Open an event to see its photo thumbnails. Click a thumbnail to view it large and swipe through that event's photos, or use &ldquo;Open in Drive&rdquo; for the full-size photo.</p>
   </header>
@@ -1009,6 +1050,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
   </div>
   <main id="list" role="tabpanel" aria-labelledby="tab-venue"><p class="empty">Loading photos&hellip;</p></main>
   <section class="settings-panel" id="settings-panel" role="tabpanel" aria-labelledby="tab-settings" hidden>
+    <div class="settings-card">
+      <h2>Your name</h2>
+      <div class="name-settings">
+        <label for="user-first">First name<input type="text" id="user-first" autocomplete="given-name" placeholder="First"></label>
+        <label for="user-last">Last name<input type="text" id="user-last" autocomplete="family-name" placeholder="Last"></label>
+        <button type="button" id="name-save">Save</button>
+        <button type="button" id="name-clear">Clear</button>
+      </div>
+      <p class="set-msg" id="name-msg" role="status" aria-live="polite"></p>
+    </div>
     <div class="settings-card">
       <h2>Icon size</h2>
       <div class="icon-settings" id="icon-settings">
@@ -1047,10 +1098,19 @@ svg.leaflet-image-layer.leaflet-interactive path {
     </div>
   </section>
   <footer class="gen"><span id="foot"></span><p class="copyright">&copy; Copyright by Tony Beckett. All rights reserved. Not for commercial use.</p></footer>
+<div class="save-bar" id="save-bar" hidden role="status" aria-live="polite">
+  <span class="save-bar-text" id="save-bar-text"></span>
+  <button type="button" id="save-start" hidden>Start</button>
+  <button type="button" id="save-cancel" hidden>Cancel</button>
+  <button type="button" id="save-stop" hidden>Stop</button>
+  <button type="button" class="save-bar-close" id="save-close" aria-label="Close save status" hidden>&times;</button>
+</div>
+<div class="save-modal" id="save-modal" hidden role="dialog" aria-modal="true" aria-labelledby="save-modal-text"><div class="save-modal-box"><p id="save-modal-text">Do you want to save all photos?</p><div class="save-modal-btns"><button type="button" id="save-yes">Yes</button><button type="button" id="save-no">No</button></div></div></div>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
   <div class="lb-top">
     <div class="lb-context"><span class="lb-venue" id="lb-venue"></span><span class="lb-date" id="lb-date"></span><span id="lb-acts"></span></div>
     <div class="lb-marks" role="group" aria-label="Mark this photo">
+      <a class="lb-mark lb-save" id="lb-save" href="#" aria-label="Save photo" title="Save photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
       <button type="button" class="lb-mark lb-fav" id="lb-fav" aria-pressed="false" aria-label="Add to Favorites" title="Add to Favorites">&#9825;</button>
       <button type="button" class="lb-mark lb-me" id="lb-me" aria-pressed="false" aria-label="Mark as Me" title="Mark as Me">&#9734;</button>
     </div>
@@ -5305,6 +5365,360 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "date": "2025-12-25",
     "venue_id": 71,
     "pathname": "Meetup/Christmas/2025/PXL_20251225_230851792~2.jpg"
+  },
+  {
+    "id": "1hu5jTIChnIJn0t-wksKr9lwWkSQvO7Ic",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_4958~2.JPG"
+  },
+  {
+    "id": "1PeXUScUn4cjAnSweyQrO8Y3n43DHVHnb",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_4961~2.JPG"
+  },
+  {
+    "id": "1kIj9q2EQloWNo6cLMkCXJyI-2xIJABK1",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_4963~2.JPG"
+  },
+  {
+    "id": "1ojWcVJcbLy4q4nGALXcUT5fPOs4sgUO0",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_4964~2.JPG"
+  },
+  {
+    "id": "1uaB4-35Q0LYfoCOVBbVlMihXyJGn4kxT",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_4966~2.JPG"
+  },
+  {
+    "id": "1NRhqb57zS9qRutviOKhcMNbISQL-nFcK",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_4968~2.JPG"
+  },
+  {
+    "id": "19xELN8TzlsNYzkjdvx57mtMjKv2LWYWN",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_4970~2.JPG"
+  },
+  {
+    "id": "1cIbAFDYKDWWAdEmtHNeTwpcm3lSBJje6",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_4973~2.JPG"
+  },
+  {
+    "id": "1uALlAxb5ltobpZb6R-EdDMH7JsHITTJT",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_4974~2.JPG"
+  },
+  {
+    "id": "1iOWTrILatN8sZWb-3pWsbjYQbhpV2Qhf",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_4977~2.JPG"
+  },
+  {
+    "id": "1RU6T1jOiLHINxhcHYOIG4nIPOxU7Npns",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_4980~2.JPG"
+  },
+  {
+    "id": "1CTDBlLOqL7BfGJcbuFIU5cXNG_ouwORY",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_4983~2.JPG"
+  },
+  {
+    "id": "1Gi5lU36c6qpqChiVPaxrsPWnWA3ELfkS",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_4986~2.JPG"
+  },
+  {
+    "id": "1XgH2r8LM3UpBD_arSfevBqmSvStwsI8Q",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_4990~2.JPG"
+  },
+  {
+    "id": "1b9k2w-CjBrPmeJ4X474qLfrIg1MAVZFh",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_4991~3.JPG"
+  },
+  {
+    "id": "12_EfBsP2XAfl8TAL1LdkWdpW_l5lebQF",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_4993~2.JPG"
+  },
+  {
+    "id": "1tbg_R-739z2zS_3hBPaI37zPqsvRBdsl",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_4994~2.JPG"
+  },
+  {
+    "id": "15exSb6m87X5JkmFuvOUXVOxRTGFpRtfF",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_4996~2.JPG"
+  },
+  {
+    "id": "1d5wYq4t2Di3_iuYrJcZh9-dltSBEMcBL",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5001~2.JPG"
+  },
+  {
+    "id": "1fi92YVQa3koow8LTUTFhhbtwFtViAVF0",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5003~2.JPG"
+  },
+  {
+    "id": "1o5-6-1f7szQFIHx4MMiKhLbh3d7FrBIr",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5006~2.JPG"
+  },
+  {
+    "id": "1kQkAsxYjL_hGCqmhXUvIvAbW1K4opm1Q",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5007~2.JPG"
+  },
+  {
+    "id": "1ccuptgkWCF90UBt3wkSOJwVdz_Eku-z9",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5010~2.JPG"
+  },
+  {
+    "id": "1X_lZNZ8BTHL81wimDn72BTCLIMATCgec",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5011~2.JPG"
+  },
+  {
+    "id": "1Zlmc_d7L5VkB-tHBbLiWZhNLr4aB-E9R",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5013~2.JPG"
+  },
+  {
+    "id": "1pO-V3vCbeEgyuv2uFN1ezrCPOKH11X8H",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5015~3.JPG"
+  },
+  {
+    "id": "1gvJysWd-YkGqiSfaqupoYRXXxnhHozvX",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5017~3.JPG"
+  },
+  {
+    "id": "10Z816otB6IcttkXOxCsK5avGXxKpHflE",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5023~2.JPG"
+  },
+  {
+    "id": "1p7bxJzuG-5CT2hlimoQ7q2hIf8GO-jb1",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5027~3.JPG"
+  },
+  {
+    "id": "1l4csgKnwapskzC19cR7Pt8qVfFCM7CKh",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5041~3.JPG"
+  },
+  {
+    "id": "1yfdNqHaQculOnBCN8rrPTOpoROj02VPH",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5044~2.JPG"
+  },
+  {
+    "id": "1Qg817zj_RUzwI60Q-ioCU3VBwL6T5HAD",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5047~2.JPG"
+  },
+  {
+    "id": "1mYdH9BwL0WyZJZIHex3AvosSBtl6XwS6",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5050~2.JPG"
+  },
+  {
+    "id": "10y3oGAp3QVQxavMdZxurWg4ChEJ7vgVs",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5051~2.JPG"
+  },
+  {
+    "id": "1HGqfxl-Pch3O40r0VRasF9vod4_eNUUL",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5053~2.JPG"
+  },
+  {
+    "id": "13A64elQcY_bjt7M8wHXkz12gnOP11Z3g",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5059~2.JPG"
+  },
+  {
+    "id": "1qub-s6IGMY0p3Dyzyal1vSt5fdKDkng1",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5065~3.JPG"
+  },
+  {
+    "id": "1N5lQHhKHxOD6zKAxzxc5CKyNjuG9Dr0m",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5068~2.JPG"
+  },
+  {
+    "id": "1QJWm30KlAgZDDHbqy1WmMTZGHtyL2u8_",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5075~3.JPG"
+  },
+  {
+    "id": "13-wbbSeCDcJsK02MsS3gAdMLFZ78diYe",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5078~2.JPG"
+  },
+  {
+    "id": "1zomF773-_05xqPORD_QLAGXFxELBt1DI",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5079~3.JPG"
+  },
+  {
+    "id": "1PuO54aFnXnrEOm6m2Dg9AbAtzh4glc4O",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5083~2.JPG"
+  },
+  {
+    "id": "1tDY2t4yoLyCFcOqMkqUj-ZNPGFEJsc1b",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5089~2.JPG"
+  },
+  {
+    "id": "1JDPkXijm5G05VHns-tnc5tLrgV5bgr53",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5092~2.JPG"
+  },
+  {
+    "id": "1U1o9W7TADyi9v1ENgDPBD_k7tW2lQRw_",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5096~3.JPG"
+  },
+  {
+    "id": "1yJSvgVa6jGHAAYjUL3j3CUvow8C8f6nq",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5097~2.JPG"
+  },
+  {
+    "id": "1SKtI_GY5hetSW6vX7Kic8Q5PJAadm_tK",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5102~2.JPG"
+  },
+  {
+    "id": "1JEzPIlOkp8-47Xmy13VzrYI3QvYQMtst",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5106~2.JPG"
+  },
+  {
+    "id": "1hqtvYxCTYITbPzJ5REJudIzwSfOJsdcP",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5110~2.JPG"
+  },
+  {
+    "id": "1Tp2wD4soMigYVhrtJ_jQGM8gf4MqvJ6C",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5112~2.JPG"
+  },
+  {
+    "id": "1wkOG6gSpVc2jxSrV5Qs1BMEb9gHOGWrZ",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5114~2.JPG"
+  },
+  {
+    "id": "1jbu6QGCoDsD9JbZWNPiBnF-he-UiTUUt",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5116~3.JPG"
+  },
+  {
+    "id": "1d-xzt3cTrG2etUFSN38Xk5ruz3wELS2l",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5121.JPG"
+  },
+  {
+    "id": "1P_83oUoR865TcwXq7av_xK05VgQ0broI",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5125~2.JPG"
+  },
+  {
+    "id": "1-esQH9pFP3i5WYQnl3g4jdOwOUhZbC56",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5130~3.JPG"
+  },
+  {
+    "id": "1zJN04MEY_09fOHNkqBezWs7Sv0foWi8n",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5133~2.JPG"
+  },
+  {
+    "id": "1oGpoc0UM_Gf3oFg0yCQZ_A27Y8n6pKqD",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5134~2.JPG"
+  },
+  {
+    "id": "13IYlRBDzg0WldXP_EQTVzfKyv0ervsNP",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/IMG_5136~2.JPG"
+  },
+  {
+    "id": "15JDYxA-r6-g_aZAi1beOaYMpy3uUwaYC",
+    "date": "2026-12-25",
+    "venue_id": 71,
+    "pathname": "Meetup/Christmas/2026/PXL_20261225_222443320.MP~2.jpg"
   },
   {
     "id": "1ZLrWqRLCkMWqjQB2p9VsW4L_41jPTBSR",
@@ -25294,7 +25708,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         var tags = (g.activities.length > 1 || g.noVenue) ? ev.activities.map(function (a) { return '<span class="tag">' + esc(a) + "</span>"; }).join("") : "";
         var ek = g.key + "|" + ev.date;
         return '<details class="event" data-kind="ev" data-key="' + esc(ek) + '"' + ((markAutoOpen() || (autoOpen && q && !gMatch)) || isOpen("ev", ek) ? " open" : "") + '><summary><span class="caret">&#9654;</span>' + dateLabel(ev, q) + tags + folderLabel(ev) +
-          '<span class="counts">' + photoCount(ev) + '</span></summary>' + photoList(ev, q, g.name) + "</details>";
+          '<span class="counts">' + photoCount(ev) + '</span>' + saveBtnHtml(g.name + ", " + (ev.date ? fmtDate(ev.date) : "Undated")) + '</summary>' + photoList(ev, q, g.name) + "</details>";
       }).join("");
       shown++; shownEvents += evs.length; shownPhotos += gPhotos;
       if (g.noVenue) nOther++; else nVenue++;
@@ -25336,7 +25750,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         var ek = mo.key + "|" + ev.venueKey + "|" + ev.date;
         return '<details class="event" data-kind="ev" data-key="' + esc(ek) + '"' + ((markAutoOpen() || (autoOpen && q && !mMatch)) || isOpen("ev", ek) ? " open" : "") + '><summary><span class="caret">&#9654;</span>' + dateLabel(ev, q) +
           dateVenueLabel(ev, q) + tags + folderLabel(ev) +
-          '<span class="counts">' + photoCount(ev) + '</span></summary>' + photoList(ev, q, ev.venue) + "</details>";
+          '<span class="counts">' + photoCount(ev) + '</span>' + saveBtnHtml(ev.venue + ", " + (ev.date ? fmtDate(ev.date) : "Undated")) + '</summary>' + photoList(ev, q, ev.venue) + "</details>";
       }).join("");
       shownMonths++; shownEvents += evs.length; shownPhotos += mPhotos;
       var counts = plural(evs.length, "event", "events") + " &middot; " + plural(mPhotos, "photo", "photos");
@@ -25367,7 +25781,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         var ek = ag.key + "|" + ev.venueKey + "|" + ev.date;
         return '<details class="event" data-kind="ev" data-key="' + esc(ek) + '"' + ((markAutoOpen() || (autoOpen && q && !aMatch)) || isOpen("ev", ek) ? " open" : "") + '><summary><span class="caret">&#9654;</span>' + dateLabel(ev, q) +
           dateVenueLabel(ev, q) + tags + folderLabel(ev) +
-          '<span class="counts">' + photoCount(ev) + '</span></summary>' + photoList(ev, q, ev.venue) + "</details>";
+          '<span class="counts">' + photoCount(ev) + '</span>' + saveBtnHtml(ev.venue + ", " + (ev.date ? fmtDate(ev.date) : "Undated")) + '</summary>' + photoList(ev, q, ev.venue) + "</details>";
       }).join("");
       shownActs++; shownEvents += evs.length; shownPhotos += aPhotos;
       var counts = plural(evs.length, "event", "events") + " &middot; " + plural(venues.length, "venue", "venues") + " &middot; " + plural(aPhotos, "photo", "photos");
@@ -25732,6 +26146,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
     document.getElementById("lb-count").textContent = (lb.index + 1) + " of " + n;
     document.getElementById("lb-file").textContent = p.name;
     document.getElementById("lb-drive").href = DRIVE + encodeURIComponent(p.id) + "/view";
+    var saveEl = document.getElementById("lb-save");
+    if (saveEl) { saveEl.href = "https://drive.google.com/uc?export=download&id=" + encodeURIComponent(p.id); saveEl.setAttribute("download", p.name || "photo"); }
     document.getElementById("lb-prev").hidden = n < 2;
     document.getElementById("lb-next").hidden = n < 2;
     lb.msg.hidden = true;
@@ -25800,6 +26216,17 @@ svg.leaflet-image-layer.leaflet-interactive path {
     lbOpen(+ul.getAttribute("data-lb"), +a.getAttribute("data-lb-i"), a);
   });
   document.getElementById("lb-close").addEventListener("click", lbClose);
+  document.getElementById("lb-save").addEventListener("click", function (e) {
+    var a = e.currentTarget, url = a.getAttribute("href");
+    if (!url || url === "#") return;
+    e.preventDefault();
+    var fr = document.createElement("iframe");
+    fr.style.display = "none";
+    fr.setAttribute("aria-hidden", "true");
+    fr.src = url;
+    document.body.appendChild(fr);
+    setTimeout(function () { if (fr.parentNode) fr.parentNode.removeChild(fr); }, 60000);
+  });
   document.getElementById("lb-prev").addEventListener("click", function () { lbStep(-1); });
   document.getElementById("lb-next").addEventListener("click", function () { lbStep(1); });
   // Backdrop: clicks on the empty stage area or the bars' empty space close the viewer.
@@ -26054,6 +26481,66 @@ svg.leaflet-image-layer.leaflet-interactive path {
   }
 
 
+  // ---------- User name setting (cookie + localStorage fallback, shown under page title) ----------
+  function readCookieVal(k) {
+    try {
+      var m = new RegExp("(?:^|;\\s*)" + k + "=([^;]*)").exec(document.cookie || "");
+      return m ? decodeURIComponent(m[1]).trim() : "";
+    } catch (e) { return ""; }
+  }
+  function writeCookieVal(k, v) {
+    try {
+      if (v) document.cookie = k + "=" + encodeURIComponent(v) + "; max-age=31536000; path=/; SameSite=Lax";
+      else document.cookie = k + "=; max-age=0; path=/; SameSite=Lax";
+    } catch (e) {}
+  }
+  function loadUserName() {
+    var f = readCookieVal("userFirst"), l = readCookieVal("userLast");
+    if (!f) { try { f = String(localStorage.getItem("userFirst") || "").trim(); } catch (e) {} }
+    if (!l) { try { l = String(localStorage.getItem("userLast") || "").trim(); } catch (e) {} }
+    return { first: f, last: l };
+  }
+  function saveUserName(f, l) {
+    f = String(f || "").trim(); l = String(l || "").trim();
+    writeCookieVal("userFirst", f);
+    writeCookieVal("userLast", l);
+    try {
+      if (f) localStorage.setItem("userFirst", f); else localStorage.removeItem("userFirst");
+      if (l) localStorage.setItem("userLast", l); else localStorage.removeItem("userLast");
+    } catch (e) {}
+    renderUserGreeting(f, l);
+  }
+  function renderUserGreeting(f, l) {
+    var el = document.getElementById("user-greeting");
+    if (!el) return;
+    var full = [f, l].filter(Boolean).join(" ").trim();
+    el.textContent = full;
+    el.hidden = !full;
+  }
+  (function initUserName() {
+    var u = loadUserName();
+    var fi = document.getElementById("user-first"), li = document.getElementById("user-last");
+    if (fi) fi.value = u.first;
+    if (li) li.value = u.last;
+    renderUserGreeting(u.first, u.last);
+    function commit(msg) {
+      saveUserName(fi ? fi.value : "", li ? li.value : "");
+      if (msg !== undefined) {
+        var m = document.getElementById("name-msg");
+        if (m) { m.textContent = msg; m.className = "set-msg" + (msg ? " ok" : ""); }
+      }
+    }
+    if (fi) fi.addEventListener("input", function () { commit(""); });
+    if (li) li.addEventListener("input", function () { commit(""); });
+    var sb = document.getElementById("name-save"), cb = document.getElementById("name-clear");
+    if (sb) sb.addEventListener("click", function () { commit("Saved."); });
+    if (cb) cb.addEventListener("click", function () {
+      if (fi) fi.value = "";
+      if (li) li.value = "";
+      commit("Cleared.");
+    });
+  })();
+
   // ---------- Icon size setting (bottom of page) ----------
   var iconSize = window.__iconSize || "64";
   function saveIconSize(v) {
@@ -26212,6 +26699,155 @@ svg.leaflet-image-layer.leaflet-interactive path {
       b.tabIndex = t === state.tab ? 0 : -1;
     });
   }
+
+
+  // ---------- Save buttons: download photos from Drive ----------
+  var SAVE_DL = "https://drive.google.com/uc?export=download&id=";
+  function saveBtnHtml(label, venueKey) {
+    var l = "Save photos" + (label ? " from " + label : "");
+    return '<button type="button" class="save-btn"' + (venueKey ? ' data-save-venue="' + esc(venueKey) + '"' : "") + ' aria-label="' + esc(l) + '" title="' + esc(l) + '">Save</button>';
+  }
+  function saveCollectFromDom(scope) {
+    var out = [], seen = {};
+    var lis = scope.querySelectorAll("ul.photos li[data-photo-id]");
+    for (var i = 0; i < lis.length; i++) {
+      var id = lis[i].getAttribute("data-photo-id");
+      if (!id || seen[id]) continue;
+      seen[id] = true;
+      var a = lis[i].querySelector("a.photo");
+      out.push({ id: id, name: a ? (a.getAttribute("title") || id) : id });
+    }
+    return out;
+  }
+  function saveCollectVenue(key) {
+    var q = norm(state.q), act = state.act, out = [], seen = {};
+    state.groups.forEach(function (g) {
+      if (g.key !== key) return;
+      if (act && g.activities.indexOf(act) < 0) return;
+      var gMatch = !q || g.search.indexOf(q) >= 0;
+      var evs = markFilterEvents(filterEvents(g.eventList, q, act, gMatch, null));
+      evs.forEach(function (ev) {
+        ev.photos.forEach(function (p) { if (!seen[p.id]) { seen[p.id] = true; out.push({ id: p.id, name: p.name }); } });
+      });
+    });
+    return out;
+  }
+  var saveJob = { queue: [], timer: 0, done: 0, total: 0, active: false, pending: null, hideTimer: 0, label: "" };
+  function saveBarEls() {
+    return { bar: document.getElementById("save-bar"), text: document.getElementById("save-bar-text"), start: document.getElementById("save-start"),
+      cancel: document.getElementById("save-cancel"), stop: document.getElementById("save-stop"), close: document.getElementById("save-close") };
+  }
+  function saveBarShow(text, opts) {
+    var e = saveBarEls();
+    clearTimeout(saveJob.hideTimer);
+    e.text.textContent = text;
+    e.start.hidden = !(opts && opts.confirm);
+    e.cancel.hidden = !(opts && opts.confirm);
+    e.stop.hidden = !(opts && opts.stop);
+    e.close.hidden = !(opts && opts.close);
+    e.bar.hidden = false;
+  }
+  function saveBarHide() { clearTimeout(saveJob.hideTimer); document.getElementById("save-bar").hidden = true; }
+  function saveTrigger(p) {
+    var f = document.createElement("iframe");
+    f.style.display = "none";
+    f.setAttribute("aria-hidden", "true");
+    f.setAttribute("tabindex", "-1");
+    f.src = SAVE_DL + encodeURIComponent(p.id);
+    document.body.appendChild(f);
+    setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 60000);
+  }
+  function saveStopJob(msg) {
+    clearTimeout(saveJob.timer);
+    saveJob.queue = [];
+    saveJob.active = false;
+    if (msg) { saveBarShow(msg, { close: true }); saveJob.hideTimer = setTimeout(saveBarHide, 6000); }
+  }
+  function saveNext() {
+    if (!saveJob.active) return;
+    if (!saveJob.queue.length) {
+      saveJob.active = false;
+      saveBarShow("Done \u2014 queued " + plural(saveJob.done, "photo", "photos") + ".", { close: true });
+      saveJob.hideTimer = setTimeout(saveBarHide, 6000);
+      return;
+    }
+    var p = saveJob.queue.shift();
+    saveJob.done++;
+    saveBarShow("Saving " + saveJob.done + " of " + saveJob.total + " photos\u2026 (If prompted, allow multiple downloads)", { stop: true });
+    saveTrigger(p);
+    saveJob.timer = setTimeout(saveNext, 600);
+  }
+  function saveStart(list) {
+    saveStopJob();
+    if (list.length === 1) {
+      saveTrigger(list[0]);
+      saveBarShow("Saving 1 photo\u2026", { close: true });
+      saveJob.hideTimer = setTimeout(saveBarHide, 4000);
+      return;
+    }
+    saveJob.queue = list.slice();
+    saveJob.total = list.length;
+    saveJob.done = 0;
+    saveJob.active = true;
+    saveNext();
+  }
+  function saveModalHide() {
+    var m = document.getElementById("save-modal");
+    if (m) m.hidden = true;
+    saveJob.pending = null;
+  }
+  function saveModalShow(list) {
+    saveJob.pending = list;
+    var t = document.getElementById("save-modal-text");
+    if (t) t.textContent = list.length === 1 ? "Do you want to save this photo?" : "Do you want to save all " + list.length + " photos?";
+    var m = document.getElementById("save-modal");
+    if (m) { m.hidden = false; var y = document.getElementById("save-yes"); if (y) y.focus(); }
+  }
+  function saveRequest(list, label) {
+    if (!list.length) { saveBarShow("No photos to save in this section.", { close: true }); saveJob.hideTimer = setTimeout(saveBarHide, 4000); return; }
+    saveModalShow(list);
+  }
+  listEl.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("button.save-btn") : null;
+    if (!b || !listEl.contains(b)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var list, label = b.getAttribute("aria-label") || "";
+    var vk = b.getAttribute("data-save-venue");
+    if (vk) list = saveCollectVenue(vk);
+    else {
+      var scope = b.closest("details");
+      list = scope ? saveCollectFromDom(scope) : [];
+    }
+    saveRequest(list, label);
+  }, true);
+  listEl.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    if (e.target && e.target.closest && e.target.closest("button.save-btn")) e.stopPropagation();
+  });
+  document.getElementById("save-yes").addEventListener("click", function () {
+    var list = saveJob.pending;
+    saveModalHide();
+    if (list && list.length) saveStart(list);
+  });
+  document.getElementById("save-no").addEventListener("click", saveModalHide);
+  document.getElementById("save-modal").addEventListener("click", function (e) {
+    if (e.target === e.currentTarget) saveModalHide();
+  });
+  document.addEventListener("keydown", function (e) {
+    var m = document.getElementById("save-modal");
+    if (m && !m.hidden && (e.key === "Escape" || e.key === "Esc")) { e.preventDefault(); saveModalHide(); }
+  });
+  document.getElementById("save-start").addEventListener("click", function () {
+    var list = saveJob.pending; saveJob.pending = null;
+    if (list && list.length) saveStart(list); else saveBarHide();
+  });
+  document.getElementById("save-cancel").addEventListener("click", function () { saveJob.pending = null; saveBarHide(); });
+  document.getElementById("save-stop").addEventListener("click", function () {
+    var n = saveJob.done;
+    saveStopJob("Stopped \u2014 queued " + plural(n, "photo", "photos") + ".");
+  });
+  document.getElementById("save-close").addEventListener("click", saveBarHide);
 
   var emb = embedded();
   if (location.protocol === "http:" || location.protocol === "https:") {
