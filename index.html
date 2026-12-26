@@ -15,8 +15,11 @@
   .wrap { max-width:72rem; margin:0 auto; padding:1.75rem 1.2rem 3rem; }
   h1 { margin:0 0 .3rem; font-size:clamp(1.5rem, 2.8vw, 2.05rem); letter-spacing:-.02em; font-weight:650; color:var(--head); text-align:center; }
   .back { margin:0 0 .5rem; font-size:.9rem; }
-  .disclaimer { margin:0 0 .55rem; font-size:.86rem; color:var(--muted); text-align:center; line-height:1.35; }
-  .lede { margin:0 0 .9rem; color:var(--muted); max-width:48rem; }
+  .disclaimer { margin:0 0 .6rem; font-size:1.08rem; color:var(--muted); text-align:center; line-height:1.4; }
+  .usage-note { margin:0 0 .75rem; font-size:.9rem; color:var(--muted); text-align:center; }
+  .usage-note a { color:var(--link); text-decoration:underline; text-underline-offset:2px; }
+  .usage-info { margin:1.75rem 0 0; padding-top:1rem; border-top:1px solid var(--line); }
+  .usage-info .lede { margin:0; color:var(--muted); max-width:56rem; font-size:.95rem; }
   a { color:var(--link); }
   .stats { display:flex; flex-wrap:wrap; gap:.4rem .6rem; margin:0 0 1rem; padding:0; list-style:none; }
   .stats li { background:#fff; border:1px solid var(--line); border-radius:6px; padding:.2rem .65rem; font-size:.92rem; }
@@ -1020,7 +1023,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <h1>Sarasota Over 50 Meetup Social Group Event Photos</h1>
     <p class="user-greeting" id="user-greeting" hidden></p>
     <p class="disclaimer">These photos are for the group's benefit.<br>No commercial use is allowed.</p>
-    <p class="lede">Meetup photos from Google Drive. Use <b>By Venue</b> to browse venues and their event dates, or <b>By Area</b> to see venues grouped by area on a map, or <b>By Activities</b> to browse events grouped by activity, or <b>By Date</b> to browse by month. Open an event to see its photo thumbnails. Click a thumbnail to view it large and swipe through that event's photos, or use &ldquo;Open in Drive&rdquo; for the full-size photo.</p>
+    <p class="usage-note"><a href="#usage-info">Usage info at bottom of page</a></p>
   </header>
   <ul class="stats" id="stats"></ul>
   <div class="tabs" role="tablist" aria-label="Browse photos">
@@ -1096,6 +1099,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
       </div>
       <p class="set-msg" id="import-msg" role="status" aria-live="polite"></p>
     </div>
+  </section>
+  <section id="usage-info" class="usage-info">
+    <p class="lede">Meetup photos from Google Drive. Use <b>By Venue</b> to browse venues and their event dates, or <b>By Area</b> to see venues grouped by area on a map, or <b>By Activities</b> to browse events grouped by activity, or <b>By Date</b> to browse by month. Open an event to see its photo thumbnails. Click a thumbnail to view it large and swipe through that event's photos, or use &ldquo;Open in Drive&rdquo; for the full-size photo.</p>
   </section>
   <footer class="gen"><span id="foot"></span><p class="copyright">&copy; Copyright by Tony Beckett. All rights reserved. Not for commercial use.</p></footer>
 <div class="save-bar" id="save-bar" hidden role="status" aria-live="polite">
