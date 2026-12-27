@@ -929,8 +929,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .lb-mark.lb-fav.on { color:#ff3b5c; background:rgba(255,255,255,.18); border-color:rgba(255,120,140,.8); }
   .lb-mark.lb-me.on { color:#ffc83d; background:rgba(255,255,255,.18); border-color:rgba(255,210,110,.8); }
   a.lb-save { text-decoration:none; }
-  a.lb-save svg { width:1.15rem; height:1.15rem; display:block; }
-  a.lb-save.is-saving { opacity:.55; cursor:progress; }
+  a.lb-save svg, button.lb-share svg { width:1.15rem; height:1.15rem; display:block; }
+  a.lb-save.is-saving, button.lb-share.is-saving { opacity:.55; cursor:progress; }
+  button.lb-share.copied { background:#1f7a3a; border-color:#1f7a3a; color:#fff; }
+  @media (max-width:600px) { .lb-marks { gap:.55rem; margin-right:.35rem; } }
   .mark-note { margin:-.3rem 0 .7rem; color:var(--muted); font-size:.9rem; }
 
   /* ---- Icon size setting ---- */
@@ -1129,6 +1131,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <div class="lb-top">
     <div class="lb-context"><span class="lb-venue" id="lb-venue"></span><span class="lb-date" id="lb-date"></span><span id="lb-acts"></span></div>
     <div class="lb-marks" role="group" aria-label="Mark this photo">
+      <button type="button" class="lb-mark lb-share" id="lb-share" aria-label="Share photo" title="Share photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></button>
       <a class="lb-mark lb-save" id="lb-save" href="#" aria-label="Save photo" title="Save photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
       <button type="button" class="lb-mark lb-fav" id="lb-fav" aria-pressed="false" aria-label="Add to Favorites" title="Add to Favorites">&#9825;</button>
       <button type="button" class="lb-mark lb-me" id="lb-me" aria-pressed="false" aria-label="Mark as Me" title="Mark as Me">&#9734;</button>
@@ -26397,6 +26400,86 @@ svg.leaflet-image-layer.leaflet-interactive path {
     lbOpen(+ul.getAttribute("data-lb"), +a.getAttribute("data-lb-i"), a);
   });
   document.getElementById("lb-close").addEventListener("click", lbClose);
+  var lbShareBusy = false;
+  var lbShareEl = document.getElementById("lb-share");
+  if (lbShareEl) {
+    lbShareEl.addEventListener("click", function (e) {
+      var btn = e.currentTarget;
+      e.preventDefault();
+      if (lbShareBusy || !lb.group) return;
+      var g = lb.group, p = g.photos[lb.index];
+      if (!p || !p.id) return;
+      var cx = p.venue != null ? p : g;
+      var driveUrl = DRIVE + encodeURIComponent(p.id) + "/view";
+      var parts = [];
+      if (cx.venue) parts.push(cx.venue);
+      if (cx.date) parts.push(fmtDate(cx.date));
+      var shareTitle = parts.length ? "Sarasota Over 50 Meetup Photo — " + parts.join(" · ") : "Sarasota Over 50 Meetup Photo";
+      var num = p.num || (lb.index + 1);
+      var act = cx.activities || g.activities || [];
+      function done() {
+        lbShareBusy = false;
+        btn.classList.remove("is-saving");
+        btn.removeAttribute("aria-busy");
+        btn.setAttribute("title", "Share photo");
+        btn.setAttribute("aria-label", "Share photo");
+      }
+      function fallbackCopy() {
+        copyText(driveUrl, function (ok) {
+          done();
+          if (ok) {
+            btn.classList.add("copied");
+            btn.setAttribute("title", "Photo link copied");
+            btn.setAttribute("aria-label", "Photo link copied");
+            clearTimeout(btn.__copyTimer);
+            btn.__copyTimer = setTimeout(function () {
+              btn.classList.remove("copied");
+              btn.setAttribute("title", "Share photo");
+              btn.setAttribute("aria-label", "Share photo");
+            }, 1500);
+          }
+        });
+      }
+      function shareUrlFallback() {
+        if (!navigator.share) { fallbackCopy(); return; }
+        try {
+          Promise.resolve(navigator.share({ title: shareTitle, url: driveUrl })).then(done, function (err) {
+            if (err && err.name === "AbortError") { done(); return; }
+            fallbackCopy();
+          });
+        } catch (err) {
+          if (err && err.name === "AbortError") { done(); return; }
+          fallbackCopy();
+        }
+      }
+      if (!navigator.share) { fallbackCopy(); return; }
+      lbShareBusy = true;
+      btn.classList.add("is-saving");
+      btn.setAttribute("aria-busy", "true");
+      btn.setAttribute("title", "Preparing photo…");
+      btn.setAttribute("aria-label", "Preparing photo to share…");
+      if (navigator.canShare && typeof File === "function" && typeof fetch === "function") {
+        fetch("https://lh3.googleusercontent.com/d/" + encodeURIComponent(p.id) + "=s0", { mode: "cors", referrerPolicy: "no-referrer" })
+          .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.blob(); })
+          .then(function (blob) {
+            if (!blob || !blob.size) throw new Error("empty");
+            var mime = blob.type || "image/jpeg";
+            var fname = buildSaveFilename(act, cx.date, num, mime, p.name, cx.venue);
+            var file = new File([blob], fname, { type: mime });
+            if (navigator.canShare({ files: [file] })) {
+              return Promise.resolve(navigator.share({ files: [file], title: shareTitle })).then(done, function (err) {
+                if (err && err.name === "AbortError") { done(); return; }
+                shareUrlFallback();
+              });
+            }
+            shareUrlFallback();
+          })
+          .catch(function () { shareUrlFallback(); });
+      } else {
+        shareUrlFallback();
+      }
+    });
+  }
   var lbSaveBusy = false;
   document.getElementById("lb-save").addEventListener("click", function (e) {
     var a = e.currentTarget;
@@ -27342,10 +27425,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     for (var k in params) if (params[k]) parts.push(encodeURIComponent(k) + "=" + encodeURIComponent(params[k]));
     return linkBaseUrl() + (parts.length ? "?" + parts.join("&") : "");
   }
-  var LINK_LABEL = "Copy direct link to this spot";
+  var LINK_LABEL = "Share link to this spot";
   function linkBtnHtml(url) {
     if (!url) return "";
-    return '<button type="button" class="link-btn" data-copy-link="' + esc(url) + '" aria-label="' + LINK_LABEL + '" title="' + LINK_LABEL + '">Link</button>';
+    return '<button type="button" class="link-btn" data-copy-link="' + esc(url) + '" aria-label="' + LINK_LABEL + '" title="' + LINK_LABEL + '">Share</button>';
   }
   function venueLinkSlug(g) { return venueDomId(g).replace(/^venue-/, ""); }
   function activityLinkSlug(ag) { return linkSlug(ag.name) || linkSlug(ag.key) || String(ag.key || ""); }
@@ -27538,7 +27621,23 @@ svg.leaflet-image-layer.leaflet-interactive path {
     btn.textContent = ok ? "Copied" : "Copy failed";
     btn.classList.toggle("copied", !!ok);
     clearTimeout(btn.__copyTimer);
-    btn.__copyTimer = setTimeout(function () { btn.textContent = "Link"; btn.classList.remove("copied"); }, 1500);
+    btn.__copyTimer = setTimeout(function () { btn.textContent = "Share"; btn.classList.remove("copied"); }, 1500);
+  }
+  function shareTitleFor(btn) {
+    var parts = [];
+    var card = btn.closest("details.card");
+    if (card) {
+      var vn = card.querySelector(":scope > summary .vname");
+      if (vn && vn.textContent) parts.push(vn.textContent.trim());
+    }
+    var ev = btn.closest("details.event");
+    if (ev) {
+      var dl = ev.querySelector(":scope > summary .dlabel");
+      if (dl && dl.textContent) parts.push(dl.textContent.trim());
+      var evv = ev.querySelector(":scope > summary .evvenue");
+      if (evv && evv.textContent && parts.indexOf(evv.textContent.trim()) < 0) parts.push(evv.textContent.trim());
+    }
+    return parts.length ? "Sarasota Over 50 Meetup Photos — " + parts.join(" · ") : document.title;
   }
   listEl.addEventListener("click", function (e) {
     var b = e.target && e.target.closest ? e.target.closest("button.link-btn") : null;
@@ -27546,6 +27645,23 @@ svg.leaflet-image-layer.leaflet-interactive path {
     e.preventDefault();
     e.stopPropagation();
     var url = b.getAttribute("data-copy-link") || "";
+    if (!url) return;
+    var title = shareTitleFor(b);
+    if (navigator.share) {
+      try {
+        var p = navigator.share({ title: title, url: url });
+        if (p && typeof p.then === "function") {
+          p.then(function () {}, function (err) {
+            if (err && err.name === "AbortError") return;
+            copyText(url, function (ok) { showCopied(b, ok); });
+          });
+          return;
+        }
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
     copyText(url, function (ok) { showCopied(b, ok); });
   }, true);
   listEl.addEventListener("keydown", function (e) {
