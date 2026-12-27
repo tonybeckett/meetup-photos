@@ -26493,7 +26493,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
       var parts = [];
       if (cx.venue) parts.push(cx.venue);
       if (cx.date) parts.push(fmtDate(cx.date));
-      var shareTitle = parts.length ? "Sarasota Over 50 Meetup Photo — " + parts.join(" · ") : "Sarasota Over 50 Meetup Photo";
+      var isVid = isVideoFile(p.name);
+      var kindLabel = isVid ? "Video" : "Photo";
+      var shareTitle = parts.length ? "Sarasota Over 50 Meetup " + kindLabel + " — " + parts.join(" · ") : "Sarasota Over 50 Meetup " + kindLabel;
       var num = p.num || (lb.index + 1);
       var act = cx.activities || g.activities || [];
       function done() {
@@ -26537,7 +26539,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       btn.setAttribute("aria-busy", "true");
       btn.setAttribute("title", "Preparing photo…");
       btn.setAttribute("aria-label", "Preparing photo to share…");
-      if (navigator.canShare && typeof File === "function" && typeof fetch === "function") {
+      if (!isVid && navigator.canShare && typeof File === "function" && typeof fetch === "function") {
         fetch("https://lh3.googleusercontent.com/d/" + encodeURIComponent(p.id) + "=s0", { mode: "cors", referrerPolicy: "no-referrer" })
           .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.blob(); })
           .then(function (blob) {
@@ -27059,6 +27061,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   // ---------- Save buttons: download full-resolution photos, named Over50_<Activity>_<YYYY-MM-DD>_<Number>.<ext> ----------
   var SAVE_DL = "https://drive.google.com/uc?export=download&id=";
   var SAVE_FULL = "https://lh3.googleusercontent.com/d/";
+  function isVideoFile(name) { return /\.(mp4|mov|m4v|webm|avi|mkv|3gp|wmv|mpg|mpeg)$/i.test(String(name || "")); }
   function saveBtnHtml(label, venueKey) {
     var l = "Save photos" + (label ? " from " + label : "");
     return '<button type="button" class="save-btn"' + (venueKey ? ' data-save-venue="' + esc(venueKey) + '"' : "") + ' aria-label="' + esc(l) + '" title="' + esc(l) + '">Save</button>';
@@ -27182,7 +27185,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   // Resolves "blob", "fallback", or "aborted". Never rejects.
   function saveDownloadPhoto(p, signal) {
     if (signal && signal.aborted) return Promise.resolve("aborted");
-    if (typeof fetch !== "function" || typeof URL === "undefined" || !URL.createObjectURL) { saveTrigger(p); return Promise.resolve("fallback"); }
+    if (isVideoFile(p.name) || typeof fetch !== "function" || typeof URL === "undefined" || !URL.createObjectURL) { saveTrigger(p); return Promise.resolve("fallback"); }
     var opts = { mode: "cors", credentials: "omit", referrerPolicy: "no-referrer" };
     if (signal) opts.signal = signal;
     return fetch(SAVE_FULL + encodeURIComponent(p.id) + "=s0", opts).then(function (res) {
