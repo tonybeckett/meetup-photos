@@ -193,6 +193,15 @@
     .lb-venue { font-size:1rem; }
   }
   @media (prefers-reduced-motion: reduce) { .lb-img { transition:none; } }
+  /* Videos: play badge on gallery thumbnails and embedded Drive player in the viewer */
+  .photos a.photo { position:relative; }
+  .photos a.photo .vid-badge { position:absolute; left:1px; top:1px; width:var(--thumb-size, 64px); height:var(--thumb-size, 64px); display:flex; align-items:center; justify-content:center; pointer-events:none; z-index:1; border-radius:6px; background:rgba(12,20,30,.12); }
+  .photos a.photo .vid-play { width:42%; height:42%; max-width:44px; max-height:44px; min-width:22px; min-height:22px; border-radius:50%; background:rgba(12,20,30,.62); border:1.5px solid rgba(255,255,255,.88); box-shadow:0 1px 4px rgba(0,0,0,.35); display:flex; align-items:center; justify-content:center; }
+  .photos a.photo .vid-play::after { content:""; display:block; width:0; height:0; margin-left:8%; border-style:solid; border-width:.42em 0 .42em .7em; border-color:transparent transparent transparent #fff; font-size:calc(var(--thumb-size, 64px) * .2); }
+  .photos a.photo .vid-pill { position:absolute; top:3px; right:3px; font-size:.5rem; line-height:1.3; font-weight:700; letter-spacing:.05em; color:#fff; background:rgba(12,20,30,.7); border-radius:3px; padding:0 .25rem; }
+  .lb-video { display:block; width:calc(100% - 1.2rem); height:calc(100% - 1.2rem); max-width:1280px; border:0; border-radius:6px; background:#000; box-shadow:0 2px 18px rgba(0,0,0,.45); }
+  .lb-video[hidden], .lb-img[hidden] { display:none !important; }
+  @media (max-width:600px) { .lb-video { width:100%; height:100%; border-radius:0; } }
   @media print { .tools, .tabs { display:none; } .lb { display:none !important; } }
   /* Leaflet 1.9.4 */
 /* required styles */
@@ -1140,6 +1149,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   </div>
   <div class="lb-stage" id="lb-stage">
     <img class="lb-img is-loading" id="lb-img" alt="" draggable="false">
+    <iframe class="lb-video" id="lb-video" title="Video player" allow="autoplay; fullscreen" allowfullscreen hidden></iframe>
     <div class="lb-spinner" id="lb-spinner" hidden></div>
     <div class="lb-msg" id="lb-msg" hidden>Preview unavailable. Use &ldquo;Open in Drive&rdquo; to view this photo.</div>
     <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous photo" title="Previous (&larr;)">&#8249;</button>
@@ -2381,6 +2391,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "date": "2024-08-07",
     "venue_id": 5,
     "pathname": "Meetup/Big top/Aug 2024/PXL_20240807_235844558~2.jpg"
+  },
+  {
+    "id": "1ag2q51qqbncmpWZOJIP48UNLKJ-4mxG_",
+    "date": "2024-08-07",
+    "venue_id": 5,
+    "pathname": "Meetup/Big top/Aug 2024/PXL_20240807_235858600.TS.mp4"
   },
   {
     "id": "1b-NAymbFxZPGt-63TXOWirn6tvqzM0aV",
@@ -6145,6 +6161,30 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "pathname": "Meetup/Dance class/2025 August 21/PXL_20250821_233722692.MP~2.jpg"
   },
   {
+    "id": "1l-3hPTLFIsJH84Q0awftNJjdaq70-Pno",
+    "date": "2025-08-21",
+    "venue_id": 75,
+    "pathname": "Meetup/Dance class/2025 August 21/Salsa_video.mp4"
+  },
+  {
+    "id": "1BKBG5_ulUKP_wEcD-8roTHD5A9vNi353",
+    "date": "2025-08-21",
+    "venue_id": 75,
+    "pathname": "Meetup/Dance class/2025 August 21/Salsa_video2.mp4"
+  },
+  {
+    "id": "1V3CF0kU_mTGuwdZe_3rX9drkz6rUSCwl",
+    "date": "2025-08-07",
+    "venue_id": 75,
+    "pathname": "Meetup/Dance class/2025 August 7/PXL_20250807_233255934.mp4"
+  },
+  {
+    "id": "1QgS19U9U6WUn2y_EZrhBk38tyHTfThUP",
+    "date": "2025-08-07",
+    "venue_id": 75,
+    "pathname": "Meetup/Dance class/2025 August 7/PXL_20250807_233536129.mp4"
+  },
+  {
     "id": "1jW1OAo9Cbbkgown1IWEho3xVLANJ3rzg",
     "date": "2025-08-07",
     "venue_id": 75,
@@ -9035,6 +9075,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "date": "2026-10-04",
     "venue_id": 61,
     "pathname": "Meetup/Drum circle/2026 October 4/PXL_20261004_223312653.MP~2.jpg"
+  },
+  {
+    "id": "1CkJcB9q8f49LpHXzAJg8ss_uuKTQSi8S",
+    "date": "2026-10-04",
+    "venue_id": 61,
+    "pathname": "Meetup/Drum circle/2026 October 4/PXL_20261004_223420147.mp4"
   },
   {
     "id": "1cvhw4TTwUcGuCC26pUOe4UQKKe4Li1N1",
@@ -25621,6 +25667,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
   function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
   function fileName(p) { var parts = String(p.pathname || "").split("/"); return parts[parts.length - 1] || p.id; }
   function folderOf(p) { var parts = String(p.pathname || "").split("/"); parts.pop(); if (parts[0] === "Meetup") parts.shift(); return parts.map(function (x) { return x.trim(); }).filter(Boolean).join(" / "); }
+  function isVideoName(name) { return /\.(mp4|mov|m4v|webm|avi|mkv)$/i.test(String(name || "")); }
+  function isVideoItem(p) { return !!p && (p.video === true || isVideoName(p.name)); }
   function extOf(name) { var m = /\.([A-Za-z0-9]{2,4})$/.exec(name); return m ? m[1].toUpperCase() : ""; }
   function fmtDate(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
@@ -25669,6 +25717,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       if (act && ev.activities.indexOf(act) < 0) ev.activities.push(act);
       if (folder && ev.folders.indexOf(folder) < 0) ev.folders.push(folder);
       var photo = { id: p.id, name: fileName(p), folder: folder, idx: idx };
+      if (isVideoName(photo.name)) photo.video = true;
       ev.photos.push(photo);
       g.count++;
       // month view: an event = one venue on one date
@@ -25736,11 +25785,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
   var THUMB = "https://drive.google.com/thumbnail?id=";
   function photoList(ev, q, venue) {
     var gi = lbGroups.length;
-    lbGroups.push({ venue: venue, date: ev.date, activities: ev.activities.slice(), photos: ev.photos.map(function (p, pi) { return { id: p.id, name: p.name, num: pi + 1 }; }) });
+    lbGroups.push({ venue: venue, date: ev.date, activities: ev.activities.slice(), photos: ev.photos.map(function (p, pi) { var o = { id: p.id, name: p.name, num: pi + 1 }; if (p.video) o.video = true; return o; }) });
     return '<ul class="photos" data-lb="' + gi + '">' + ev.photos.map(function (p, i) {
       var id = encodeURIComponent(p.id), name = esc(p.name);
-      return '<li data-photo-id="' + esc(p.id) + '"><a class="photo" data-lb-i="' + i + '" href="' + DRIVE + id + '/view" target="_blank" rel="noopener noreferrer" title="' + name + '">' +
+      var vid = isVideoItem(p);
+      return '<li data-photo-id="' + esc(p.id) + '"' + (vid ? ' data-video="1"' : '') + '><a class="photo' + (vid ? ' is-video' : '') + '" data-lb-i="' + i + '" href="' + DRIVE + id + '/view" target="_blank" rel="noopener noreferrer" title="' + name + '"' + (vid ? ' aria-label="Video: ' + name + '"' : '') + '>' +
         '<img src="' + THUMB + id + '&amp;sz=s' + iconSize + '" alt="' + name + '" loading="lazy" width="' + iconSize + '" height="' + iconSize + '" decoding="async">' +
+        (vid ? '<span class="vid-badge" aria-hidden="true"><span class="vid-play"></span><span class="vid-pill">VIDEO</span></span>' : '') +
         '<span class="cap"><span class="num">' + (i + 1) + '.</span>' + hl(p.name, q) + '</span></a>' +
         '<span class="mark-btns">' + markBtnHtml("favorites", p.id) + markBtnHtml("me", p.id) + "</span></li>";
     }).join("") + "</ul>";
@@ -26335,6 +26386,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     document.getElementById("lb-prev").hidden = n < 2;
     document.getElementById("lb-next").hidden = n < 2;
     lb.msg.hidden = true;
+    if (isVideoItem(p)) { lbShowVideo(p); lb.currentId = p.id; updateLbMarks(); return; }
+    lbHideVideo();
+    lb.img.hidden = false;
     lb.img.alt = p.name;
     lb.img.classList.add("is-loading");
     lb.img.classList.remove("is-error");
@@ -26357,6 +26411,29 @@ svg.leaflet-image-layer.leaflet-interactive path {
     if (lb.img.complete && lb.img.naturalWidth > 0) lb.img.onload();
     lb.currentId = p.id;
     updateLbMarks();
+  }
+  // ---- Videos: Google Drive embedded player inside the viewer ----
+  lb.video = document.getElementById("lb-video");
+  function lbHideVideo() {
+    var f = lb.video;
+    if (!f) return;
+    if (f.getAttribute("src") && f.getAttribute("src") !== "about:blank") f.src = "about:blank";
+    f.hidden = true;
+  }
+  function lbShowVideo(p) {
+    var f = lb.video;
+    lb.token++; // ignore any late load/error from the previous photo
+    clearTimeout(lb.spinTimer);
+    lb.spinner.hidden = true;
+    lb.img.onload = null; lb.img.onerror = null;
+    lb.img.removeAttribute("src");
+    lb.img.hidden = true;
+    lb.img.classList.remove("is-loading"); lb.img.classList.remove("is-error");
+    if (!f) return;
+    var src = DRIVE + encodeURIComponent(p.id) + "/preview";
+    f.title = "Video: " + (p.name || "");
+    if (f.getAttribute("src") !== src) f.src = src;
+    f.hidden = false;
   }
   function lbOpen(gi, pi, opener) {
     var g = lbGroups[gi];
@@ -26383,6 +26460,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
     lb.token++;
     clearTimeout(lb.spinTimer);
     lb.img.removeAttribute("src");
+    lbHideVideo();
+    lb.img.hidden = false;
     document.body.classList.remove("lb-open");
     window.scrollTo(0, lb.scrollY);
     if (lb.opener && document.contains(lb.opener)) { try { lb.opener.focus({ preventScroll: true }); } catch (e) {} }
@@ -26649,7 +26728,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         var p = g.photos[+as[i].getAttribute("data-lb-i")];
         if (!p || seen[p.id]) continue;
         seen[p.id] = true;
-        seq.push({ id: p.id, name: p.name, venue: g.venue, date: g.date, activities: g.activities, activity: g.activities, num: p.num || (+as[i].getAttribute("data-lb-i") + 1), el: as[i] });
+        seq.push({ id: p.id, video: !!p.video, name: p.name, venue: g.venue, date: g.date, activities: g.activities, activity: g.activities, num: p.num || (+as[i].getAttribute("data-lb-i") + 1), el: as[i] });
       }
     }
     return seq;
@@ -27416,9 +27495,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     if ((m = /^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/.exec(s))) return validYmd(m[3], m[1], m[2]);
     return "";
   }
+  var SHARE_BASE_URL = "https://tinyurl.com/9a4672dw";
   function linkBaseUrl() {
-    if (/^https?:$/.test(location.protocol) && location.origin && location.origin !== "null") return location.origin + location.pathname;
-    return location.href.split(/[?#]/)[0];
+    return SHARE_BASE_URL;
   }
   function directLinkUrl(params) {
     var parts = [];
