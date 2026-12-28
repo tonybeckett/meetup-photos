@@ -983,6 +983,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .set-msg:empty { display:none; }
   .set-msg.error { color:#9b1c1c; }
   .set-msg.ok { color:#1d5f3a; }
+  /* Global Sync (Favorites & Me) */
+  .gsync-row { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem .75rem; }
+  .settings-panel button.set-btn.gsync-toggle.on { background:#1d5f3a; border-color:#1d5f3a; color:#fff; }
+  .settings-panel button.set-btn.gsync-toggle.on:hover { background:#174d2f; }
+  .settings-panel button.set-btn[disabled] { opacity:.6; cursor:default; }
+  #gsync-now[hidden] { display:none; }
+  #gsync-status { font-weight:600; }
   .import-confirm { margin:.7rem 0 0; padding:.65rem .8rem; border:1px solid #e0a526; background:#fff8e6; border-radius:8px; }
   .import-confirm[hidden] { display:none; }
   .import-confirm p { margin:0 0 .5rem; color:var(--ink); }
@@ -1086,6 +1093,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <button type="button" id="name-clear">Clear</button>
       </div>
       <p class="set-msg" id="name-msg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="settings-card" id="gsync-card">
+      <h2>Global Sync (Favorites &amp; Me)</h2>
+      <p>Off by default: Favorites and Me are saved only on this device. Turn Global Sync on to share your Favorites and Me lists with your other devices, matched by the first and last name above. Your local lists stay saved on this device as a backup and come back when you turn Global Sync off.</p>
+      <div class="gsync-row">
+        <button type="button" class="set-btn gsync-toggle" id="gsync-toggle" aria-pressed="false">Global Sync: Off</button>
+        <button type="button" class="set-btn" id="gsync-now" hidden>Sync Now</button>
+      </div>
+      <p class="set-msg" id="gsync-status" role="status" aria-live="polite">Local only (default)</p>
     </div>
     <div class="settings-card">
       <h2>Icon size</h2>
@@ -26650,7 +26666,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   // ---------- Favorites / Me marks (localStorage keys "favorites" and "me") ----------
   var MARK_GLYPH = { favorites: { on: "\u2665", off: "\u2661" }, me: { on: "\u2605", off: "\u2606" } };
-  function readMarkList(key) {
+  // Global Sync state (must exist before the Favorites / Me lists are first read)
+  var gsync = { on: false, busy: false, seq: 0, timer: null, dirty: false, saving: false, again: false, name: "" };
+  function markKey(kind) { return gsync.on ? "global_" + kind : kind; }
+
+  function readMarkList(kind) {
+    var key = markKey(kind);
     var set = new Set();
     try {
       var raw = localStorage.getItem(key);
@@ -26658,7 +26679,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
     } catch (e) {}
     return set;
   }
-  function writeMarkList(key, set) {
+  function writeMarkList(kind, set) {
+    var key = markKey(kind);
     try { localStorage.setItem(key, Array.from(set).join(",")); } catch (e) {}
   }
   var marks = { favorites: readMarkList("favorites"), me: readMarkList("me") };
@@ -26741,6 +26763,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     var removing = set.has(id);
     if (removing) set.delete(id); else set.add(id);
     writeMarkList(kind, set);
+    gsScheduleSave();
     updateMarkBadges();
     var affectsView = removing && state.mark === kind;
     var lbWasOpen = lbIsOpen();
@@ -26825,7 +26848,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
   }
   // keep marks in sync if another tab/window changes localStorage
   window.addEventListener("storage", function (e) {
-    if (e.key !== "favorites" && e.key !== "me" && e.key !== null) return;
+    var gk = gsync.on ? "global_" : "";
+    if (e.key !== gk + "favorites" && e.key !== gk + "me" && e.key !== null) return;
     marks.favorites = readMarkList("favorites");
     marks.me = readMarkList("me");
     updateMarkBadges();
@@ -27036,6 +27060,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     var kind = pendingImport.kind, ids = pendingImport.ids;
     marks[kind] = new Set(ids);
     writeMarkList(kind, marks[kind]);
+    gsScheduleSave();
     hideImportConfirm();
     updateMarkBadges();
     updateMarkButtons();
@@ -27043,6 +27068,251 @@ svg.leaflet-image-layer.leaflet-interactive path {
     setMsg("import-msg", kind === "favorites" ? "Imported " + plural(ids.length, "Favorite", "Favorites") + "." : "Imported " + plural(ids.length, "Me photo", "Me photos") + ".", "ok");
   });
   document.getElementById("import-in").addEventListener("input", function () { hideImportConfirm(); setMsg("import-msg", "", ""); });
+
+
+  // ---------- Global Sync (Favorites & Me), per-device opt-in ----------
+  // When Global Sync is ON, the active lists live in localStorage "global_favorites" / "global_me";
+  // "favorites" / "me" stay untouched as this device's local backup.
+  var GSYNC_FLAG = "global_sync_enabled", GSYNC_NAME_KEY = "global_sync_name";
+  function gsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function gsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function gsRemove(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function gsUrl() { return atob("aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J6a015el9tRHV0dzFlYVpmVXd4SVRPRjd3dFZFalY5R1ZfQWUxYUlGdHozSjAwZjhXRmdBN0lvdC1sSVFUVHJHNC9leGVj"); }
+  function gsFullName() { var u = loadUserName(); return (u.first + " " + u.last).trim(); }
+  function gsNormName(n) { return String(n || "").trim().toLowerCase().replace(/\s+/g, " "); }
+  function gsChecksum(name) {
+    var s = gsNormName(name), h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+    return ("0000000" + (h >>> 0).toString(16)).slice(-8);
+  }
+  function gsParseList(raw) {
+    var set = new Set();
+    if (raw) String(raw).split(",").forEach(function (s) { s = s.trim(); if (s) set.add(s); });
+    return set;
+  }
+  function gsSameSet(a, b) {
+    if (a.size !== b.size) return false;
+    var same = true; a.forEach(function (x) { if (!b.has(x)) same = false; });
+    return same;
+  }
+  function gsTime() {
+    try { return new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); } catch (e) { return new Date().toLocaleTimeString(); }
+  }
+  function gsStatus(text, kind) {
+    var el = document.getElementById("gsync-status");
+    if (!el) return;
+    el.textContent = text || "";
+    el.className = "set-msg" + (kind ? " " + kind : "");
+  }
+  function gsUpdateControls() {
+    var t = document.getElementById("gsync-toggle"), n = document.getElementById("gsync-now");
+    if (t) {
+      t.textContent = gsync.on ? "Global Sync: On" : "Global Sync: Off";
+      t.setAttribute("aria-pressed", gsync.on ? "true" : "false");
+      t.classList.toggle("on", gsync.on);
+      t.disabled = gsync.busy;
+    }
+    if (n) { n.hidden = !gsync.on; n.disabled = gsync.busy; }
+  }
+  function gsRefreshMarks() {
+    marks.favorites = readMarkList("favorites");
+    marks.me = readMarkList("me");
+    updateMarkBadges();
+    updateMarkButtons();
+    refreshSettingsPanel();
+    if (state.mark !== "all") { var y = window.pageYOffset || 0; render(); window.scrollTo(0, y); }
+  }
+  function gsCounts() { return countInGallery(marks.favorites) + " favorites, " + countInGallery(marks.me) + " me"; }
+  function gsRequest(payload) {
+    return fetch(gsUrl(), { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload), redirect: "follow" })
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        var d;
+        try { d = JSON.parse(t); } catch (e) { throw new Error("unexpected response from the sync service"); }
+        if (!d || typeof d !== "object") throw new Error("unexpected response from the sync service");
+        return d;
+      });
+  }
+  function gsErrText(err, data) {
+    if (data && data.error) return String(data.error);
+    if (err && err.message) return err.message;
+    return "could not reach the sync service";
+  }
+  function gsEnableFlag(name) {
+    gsync.on = true; gsync.name = gsNormName(name);
+    gsSet(GSYNC_FLAG, "1"); gsSet(GSYNC_NAME_KEY, gsync.name);
+  }
+  function gsDisable(statusText, kind) {
+    gsync.seq++;
+    if (gsync.timer) { clearTimeout(gsync.timer); gsync.timer = null; }
+    gsync.dirty = false; gsync.busy = false;
+    gsync.on = false;
+    gsSet(GSYNC_FLAG, "0"); gsRemove(GSYNC_NAME_KEY);
+    gsRefreshMarks();
+    gsUpdateControls();
+    gsStatus(statusText, kind);
+  }
+  function gsTurnOn() {
+    var full = gsFullName();
+    if (!gsNormName(full)) { gsStatus("Enter your first or last name above before turning on Global Sync.", "error"); return; }
+    if (gsync.busy) return;
+    gsync.busy = true; gsUpdateControls();
+    gsStatus("Checking global...", "");
+    var seq = ++gsync.seq;
+    gsRequest({ action: "load", name: full, checksum: gsChecksum(full) }).then(function (d) {
+      if (seq !== gsync.seq) return;
+      gsync.busy = false;
+      if (!d.ok) { gsUpdateControls(); gsStatus("Sync error: " + gsErrText(null, d), "error"); return; }
+      if (d.found) {
+        var rf = gsParseList(d.favorites), rm = gsParseList(d.me);
+        var lf = readMarkList("favorites"), lm = readMarkList("me");
+        var hasLocal = lf.size > 0 || lm.size > 0;
+        if (hasLocal && !(gsSameSet(lf, rf) && gsSameSet(lm, rm))) {
+          var ok = window.confirm("Found global lists for " + full + " (" + rf.size + " favorites, " + rm.size + " me). Switch this device to your global lists? (Your local lists stay saved as a backup if you turn sync off.)");
+          if (!ok) { gsUpdateControls(); gsStatus("Global Sync canceled \u2014 staying on local lists.", ""); return; }
+        }
+        gsSet("global_favorites", Array.from(rf).join(","));
+        gsSet("global_me", Array.from(rm).join(","));
+        gsEnableFlag(full);
+        gsRefreshMarks();
+        gsUpdateControls();
+        gsStatus("Synced from global (" + gsCounts() + ")", "ok");
+      } else {
+        var create = window.confirm("No global Favorites & Me found for " + full + ". Do you want to use your local lists as the new global?");
+        if (!create) { gsUpdateControls(); gsStatus("Global Sync canceled \u2014 staying on local lists.", ""); return; }
+        var a = gsGet("favorites"), b = gsGet("me");
+        if (a == null) gsRemove("global_favorites"); else gsSet("global_favorites", a);
+        if (b == null) gsRemove("global_me"); else gsSet("global_me", b);
+        gsEnableFlag(full);
+        gsRefreshMarks();
+        gsUpdateControls();
+        gsSave("created");
+      }
+    }, function (err) {
+      if (seq !== gsync.seq) return;
+      gsync.busy = false; gsUpdateControls();
+      gsStatus("Sync error: " + gsErrText(err), "error");
+    });
+  }
+  function gsSave(manual) {
+    if (!gsync.on) return Promise.resolve();
+    if (gsync.saving) { gsync.again = true; return Promise.resolve(); }
+    var full = gsFullName();
+    if (gsNormName(full) !== gsync.name) { gsNameChanged(); return Promise.resolve(); }
+    gsync.saving = true; gsync.dirty = false;
+    gsStatus("Saving to global...", "");
+    var seq = gsync.seq;
+    var fav = Array.from(marks.favorites).join(","), me = Array.from(marks.me).join(",");
+    return gsRequest({ action: "save", name: full, checksum: gsChecksum(full), favorites: fav, me: me }).then(function (d) {
+      gsync.saving = false;
+      if (seq !== gsync.seq || !gsync.on) return;
+      if (!d.ok) { gsync.dirty = true; gsStatus("Sync error: " + gsErrText(null, d), "error"); }
+      else if (manual === "created") gsStatus("Created new global lists from local (" + gsCounts() + ")", "ok");
+      else gsStatus("Saved to global at " + gsTime(), "ok");
+      if (gsync.again) { gsync.again = false; gsScheduleSave(); }
+    }, function (err) {
+      gsync.saving = false;
+      if (seq !== gsync.seq || !gsync.on) return;
+      gsync.dirty = true;
+      gsStatus("Sync error: " + gsErrText(err), "error");
+      if (gsync.again) { gsync.again = false; gsScheduleSave(); }
+    });
+  }
+  function gsScheduleSave() {
+    if (!gsync.on) return;
+    gsync.dirty = true;
+    if (gsync.timer) clearTimeout(gsync.timer);
+    gsync.timer = setTimeout(function () { gsync.timer = null; gsSave(false); }, 500);
+  }
+  function gsSyncNow() {
+    if (!gsync.on || gsync.busy) return;
+    if (gsync.timer) { clearTimeout(gsync.timer); gsync.timer = null; }
+    if (gsync.dirty || gsync.saving) { gsSave(true); return; }
+    var full = gsFullName();
+    if (gsNormName(full) !== gsync.name) { gsNameChanged(); return; }
+    gsync.busy = true; gsUpdateControls();
+    gsStatus("Checking global...", "");
+    var seq = ++gsync.seq;
+    gsRequest({ action: "load", name: full, checksum: gsChecksum(full) }).then(function (d) {
+      if (seq !== gsync.seq || !gsync.on) return;
+      gsync.busy = false; gsUpdateControls();
+      if (!d.ok) { gsStatus("Sync error: " + gsErrText(null, d), "error"); return; }
+      if (!d.found) { gsSave(true); return; }
+      var rf = gsParseList(d.favorites), rm = gsParseList(d.me);
+      if (!gsSameSet(rf, marks.favorites) || !gsSameSet(rm, marks.me)) {
+        marks.favorites = rf; marks.me = rm;
+        writeMarkList("favorites", rf); writeMarkList("me", rm);
+        gsRefreshMarks();
+      }
+      gsStatus("Synced from global (" + gsCounts() + ")", "ok");
+    }, function (err) {
+      if (seq !== gsync.seq) return;
+      gsync.busy = false; gsUpdateControls();
+      gsStatus("Sync error: " + gsErrText(err), "error");
+    });
+  }
+  function gsBackgroundLoad() {
+    var full = gsFullName(), seq = ++gsync.seq;
+    gsRequest({ action: "load", name: full, checksum: gsChecksum(full) }).then(function (d) {
+      if (seq !== gsync.seq || !gsync.on) return;
+      if (!d.ok) { gsStatus("Sync error: " + gsErrText(null, d), "error"); return; }
+      if (!d.found) { gsStatus("No global file found for " + full + " yet \u2014 your next change (or Sync Now) will create one.", ""); return; }
+      if (gsync.dirty || gsync.saving || gsync.timer) return; // keep unsaved local changes
+      var rf = gsParseList(d.favorites), rm = gsParseList(d.me);
+      if (!gsSameSet(rf, marks.favorites) || !gsSameSet(rm, marks.me)) {
+        marks.favorites = rf; marks.me = rm;
+        writeMarkList("favorites", rf); writeMarkList("me", rm);
+        gsRefreshMarks();
+      }
+      gsStatus("Synced from global (" + gsCounts() + ")", "ok");
+    }, function (err) {
+      if (seq !== gsync.seq || !gsync.on) return;
+      gsStatus("Sync error: " + gsErrText(err), "error");
+    });
+  }
+  function gsNameChanged() {
+    if (!gsync.on) return;
+    var cur = gsNormName(gsFullName());
+    if (cur === gsync.name) return;
+    gsDisable("Your name changed, so Global Sync was turned off and your local lists were restored. Turn Global Sync on again to sync the new name.", "");
+  }
+  (function initGlobalSync() {
+    var flag = gsGet(GSYNC_FLAG) === "1";
+    var full = gsFullName();
+    var savedName = gsGet(GSYNC_NAME_KEY);
+    if (flag && gsNormName(full) && (savedName == null || savedName === gsNormName(full))) {
+      gsync.on = true; gsync.name = gsNormName(full);
+      if (savedName == null) gsSet(GSYNC_NAME_KEY, gsync.name);
+      marks.favorites = readMarkList("favorites");
+      marks.me = readMarkList("me");
+      updateMarkBadges();
+      gsUpdateControls();
+      gsStatus("Global Sync is on \u2014 checking global...", "");
+      gsBackgroundLoad();
+    } else {
+      if (flag) { gsSet(GSYNC_FLAG, "0"); gsRemove(GSYNC_NAME_KEY); }
+      gsUpdateControls();
+      gsStatus(flag ? "Your name changed, so Global Sync was turned off. Turn Global Sync on again to sync the new name." : "Local only (default)", "");
+    }
+    var t = document.getElementById("gsync-toggle"), n = document.getElementById("gsync-now");
+    if (t) t.addEventListener("click", function () {
+      if (gsync.busy) return;
+      if (gsync.on) gsDisable("Local only (local lists restored)", "");
+      else gsTurnOn();
+    });
+    if (n) n.addEventListener("click", gsSyncNow);
+    ["user-first", "user-last"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("change", gsNameChanged);
+    });
+    ["name-save", "name-clear"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("click", function () { setTimeout(gsNameChanged, 0); });
+    });
+    window.addEventListener("pagehide", function () {
+      if (gsync.on && gsync.timer) { clearTimeout(gsync.timer); gsync.timer = null; gsSave(false); }
+    });
+  })();
 
   if (location.hash === "#date") state.tab = "date";
   if (location.hash === "#area") state.tab = "area";
@@ -27498,8 +27768,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     if ((m = /^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/.exec(s))) return validYmd(m[3], m[1], m[2]);
     return "";
   }
-  var SHARE_BASE_URL = "https://tinyurl.com/9a4672dw";
+  var SHARE_BASE_URL = "";
   function linkBaseUrl() {
+    if (!SHARE_BASE_URL) SHARE_BASE_URL = atob("aHR0cHM6Ly90aW55dXJsLmNvbS85YTQ2NzJkdw==");
     return SHARE_BASE_URL;
   }
   function directLinkUrl(params) {
