@@ -12,7 +12,8 @@
   * { box-sizing: border-box; }
   html { color-scheme: light; }
   body { margin:0; background:var(--bg); color:var(--ink); font-family:"Palatino Linotype", Palatino, "Iowan Old Style", "Times New Roman", serif; line-height:1.45; }
-  .wrap { max-width:72rem; margin:0 auto; padding:1.75rem 1.2rem 3rem; }
+  .wrap { position:relative; max-width:72rem; margin:0 auto; padding:1.75rem 1.2rem 3rem; }
+  .top-emoji { position:absolute; top:0; left:1.2rem; font-size:1.75rem; line-height:1; pointer-events:none; user-select:none; }
   h1 { margin:0 0 .3rem; font-size:clamp(1.5rem, 2.8vw, 2.05rem); letter-spacing:-.02em; font-weight:650; color:var(--head); text-align:center; }
   .back { margin:0 0 .5rem; font-size:.9rem; }
   .disclaimer { margin:0 0 .6rem; font-size:1.08rem; color:var(--muted); text-align:center; line-height:1.4; }
@@ -147,6 +148,7 @@
   mark { background:#fff0b3; color:inherit; padding:0 .05em; }
   @media (max-width:600px) {
     .wrap { padding:1.1rem .7rem 2.25rem; }
+    .top-emoji { left:.7rem; font-size:1.1rem; }
     .tabs button { flex:1 1 0; padding:.5rem .6rem; font-size:1rem; }
     .counts { margin-left:1.5rem; flex-basis:100%; }
     .events { padding-left:.6rem; }
@@ -1022,16 +1024,114 @@ svg.leaflet-image-layer.leaflet-interactive path {
   #save-no:hover { background:#e6eef5; }
 
   /* ---- User name greeting & Settings card ---- */
-  .user-greeting { text-align:center; margin:.25rem 0 .2rem; font-size:1.12rem; font-weight:650; color:var(--accent); }
+  .user-greeting { position:absolute; top:0; right:1.2rem; margin:0; height:1.75rem; line-height:1.75rem; text-align:right; font-size:.95rem; font-weight:650; color:var(--accent); max-width:calc(100% - 4.5rem); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .user-greeting[hidden] { display:none; }
+  @media (max-width:600px) { .user-greeting { right:.7rem; height:1.1rem; line-height:1.1rem; font-size:.82rem; max-width:calc(100% - 3rem); } }
   .name-settings { display:flex; flex-wrap:wrap; align-items:flex-end; gap:.55rem .75rem; }
   .name-settings label { display:flex; flex-direction:column; gap:.2rem; font-size:.86rem; color:var(--muted); flex:1 1 140px; min-width:120px; }
-  .name-settings input[type="text"] { font:inherit; font-size:.95rem; padding:.35rem .55rem; border:1px solid #b9c3cc; border-radius:6px; background:#fff; color:var(--ink); }
-  .name-settings input[type="text"]:focus-visible { outline:3px solid #e0a526; outline-offset:2px; }
+  .name-settings input[type="text"], .name-settings input[type="password"] { font:inherit; font-size:.95rem; padding:.35rem .55rem; border:1px solid #b9c3cc; border-radius:6px; background:#fff; color:var(--ink); }
+  .name-settings input[type="text"]:focus-visible, .name-settings input[type="password"]:focus-visible { outline:3px solid #e0a526; outline-offset:2px; }
   .name-settings button { font:inherit; font-size:.9rem; font-weight:600; padding:.38rem .85rem; border-radius:999px; border:1px solid #9fb3c4; background:#e6eef5; color:var(--accent); cursor:pointer; }
   .name-settings button:hover { background:#d8e5f0; }
+  .name-settings label.pin-label { flex:0 1 190px; }
+  .pin-wrap { display:flex; align-items:stretch; gap:.35rem; }
+  .name-settings .pin-wrap input { flex:1 1 auto; min-width:0; width:7.5em; letter-spacing:.12em; }
+  .name-settings .pin-wrap button { flex:0 0 auto; padding:.3rem .6rem; font-size:.8rem; }
+  .pin-help { margin:.5rem 0 0; font-size:.86rem; color:var(--muted); }
   #name-save { background:var(--accent); color:#fff; border-color:var(--accent); }
   #name-save:hover { background:#1d3b57; }
+
+  /* ---- Night Mode ---- */
+  .night-row { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem .75rem; }
+  .night-row .is-note { font-size:.8rem; color:var(--muted); }
+  .settings-panel button.set-btn.night-toggle { min-height:2.4rem; min-width:9.5rem; }
+  .settings-panel button.set-btn.night-toggle.on { background:#2b3f5c; border-color:#2b3f5c; color:#fff; }
+  .settings-panel button.set-btn.night-toggle.on:hover { background:#23344d; }
+  html.night-mode { color-scheme: dark; --bg:#12161c; --ink:#e6e2d9; --muted:#b3ada2; --line:#343d48; --head:#f1ede4; --link:#8fbcf0; --chip:#24303c; }
+  html.night-mode body { background:var(--bg); color:var(--ink); }
+  html.night-mode a { color:var(--link); }
+  html.night-mode .stats li { background:#1b212a; border-color:var(--line); }
+  html.night-mode .stats b { color:#a9cbe8; }
+  html.night-mode .tabs { border-bottom-color:#3d5a78; }
+  html.night-mode .tabs button { background:#1e252e; border-color:#3a4654; color:#c9d8e6; }
+  html.night-mode .tabs button:hover { background:#28323d; }
+  html.night-mode .tabs button[aria-selected="true"] { background:#2f4d6b; color:#fff; border-color:#2f4d6b; }
+  html.night-mode .mark-tabs button .n { background:rgba(255,255,255,.12); }
+  html.night-mode .mark-tabs button[aria-selected="true"] .n { background:rgba(255,255,255,.22); }
+  html.night-mode .mark-tabs #mark-favorites .mk-ico { color:#ff6b81; }
+  html.night-mode .mark-tabs #mark-me .mk-ico { color:#f0c04a; }
+  html.night-mode .mark-tabs button[aria-selected="true"] .mk-ico { color:#fff; }
+  html.night-mode .tools { background:rgba(18,22,28,.96); border-color:var(--line); box-shadow:0 1px 4px rgba(0,0,0,.4); }
+  html.night-mode .tools input[type=search], html.night-mode .tools select { background:#1b212a; border-color:#46525f; color:var(--ink); }
+  html.night-mode .tools button { background:#1b212a; border-color:#6f93b3; color:#cfe0ef; }
+  html.night-mode .tools button:hover { background:#28384a; }
+  html.night-mode .alpha-btn { background:#1b212a; border-color:#5f93a8; color:#9fd3e4; }
+  html.night-mode .tools .alpha-btn:hover { background:#2f4d6b; border-color:#2f4d6b; color:#fff; }
+  html.night-mode .tools .alpha-btn:disabled, html.night-mode .tools .alpha-btn:disabled:hover { background:#181d24; border-color:#2c343e; color:#5c6874; }
+  html.night-mode .section-head { background:#1d3348; color:#f2f5f8; border:1px solid #2c4a66; }
+  html.night-mode .section-head.other { background:#1a3a46; border-color:#2a5566; }
+  html.night-mode .area-block > .section-head[style] { background-image:linear-gradient(rgba(8,12,18,.5), rgba(8,12,18,.5)) !important; }
+  html.night-mode .card { background:#181d24; border-color:#3a4a5a; box-shadow:0 1px 3px rgba(0,0,0,.4); }
+  html.night-mode .card > summary { background:#1c2c3c; }
+  html.night-mode .card > summary:hover { background:#23384c; }
+  html.night-mode .card[open] > summary { background:#23384c; border-bottom-color:#3a5570; }
+  html.night-mode .card > summary .tag { background:#243444; border-color:#3d556c; }
+  html.night-mode .caret { color:#7fc4d8; }
+  html.night-mode .vname, html.night-mode .evvenue { color:#cfe2f3; }
+  html.night-mode .tag { background:#24303c; color:#c5d8e8; }
+  html.night-mode .tag.none { background:#2c2820; color:#d2bf95; }
+  html.night-mode .dlabel.undated { color:#d2bf95; }
+  html.night-mode a.call-btn, html.night-mode .venue-site-btn, html.night-mode .counts .venue-expand-btn, html.night-mode button.top-btn, html.night-mode button.link-btn, html.night-mode button.save-btn { background:#1b212a; border-color:#5f93a8; color:#9fd3e4; }
+  html.night-mode a.call-btn:hover, html.night-mode a.call-btn:focus-visible, html.night-mode .venue-site-btn:hover, html.night-mode .venue-site-btn:focus-visible, html.night-mode .counts .venue-expand-btn:hover, html.night-mode .counts .venue-expand-btn:focus-visible, html.night-mode button.top-btn:hover, html.night-mode button.top-btn:focus-visible, html.night-mode button.link-btn:hover, html.night-mode button.link-btn:focus-visible, html.night-mode button.save-btn:hover, html.night-mode button.save-btn:focus-visible { background:#2f4d6b; border-color:#2f4d6b; color:#fff; }
+  html.night-mode button.link-btn.copied, html.night-mode button.link-btn.copied:hover { background:#1f7a3a; border-color:#1f7a3a; color:#fff; }
+  html.night-mode .event { border-top-color:#2a323c; }
+  html.night-mode .event > summary:hover { background:#1f2731; }
+  html.night-mode .photos a.photo img { border-color:#46525f; background:#232a33; }
+  html.night-mode .photos a.photo:hover img, html.night-mode .photos a.photo:focus-visible img { border-color:#7fc4d8; box-shadow:0 0 0 2px rgba(127,196,216,.4), 0 2px 6px rgba(0,0,0,.5); }
+  html.night-mode .empty, html.night-mode .map-fallback { background:#181d24; border-color:var(--line); }
+  html.night-mode mark { background:#6b5512; color:#fff6d6; }
+  html.night-mode details.card.venue.venue-flash > summary, html.night-mode details.event.link-flash > summary, html.night-mode details.card.activity.link-flash > summary { animation-name: venue-flash-night; }
+  @keyframes venue-flash-night { 0% { background:#5a4a16; box-shadow:inset 0 0 0 2px #e0a526; } 60% { background:#3d3518; box-shadow:inset 0 0 0 2px rgba(224,165,38,.5); } 100% { background:transparent; box-shadow:none; } }
+  html.night-mode .area-nav a, html.night-mode .area-nav button { background:#1f2e2a; border-color:#34504a; color:#cfe2f3; }
+  html.night-mode .area-nav a:hover, html.night-mode .area-nav a:focus-visible, html.night-mode .area-nav button:hover, html.night-mode .area-nav button:focus-visible { background:#28403a; color:#fff; outline-color:#8fbcf0; }
+  html.night-mode .map-swatch { border-color:rgba(255,255,255,.35); }
+  html.night-mode #venue-map { background:#1b212a; }
+  html.night-mode .leaflet-popup-content-wrapper, html.night-mode .leaflet-popup-tip { background:#1f2731; color:var(--ink); }
+  html.night-mode .leaflet-bar a { background-color:#1f2731; color:#cfe0ef; border-bottom-color:#3a4654; }
+  html.night-mode .leaflet-bar a:hover, html.night-mode .leaflet-bar a:focus { background-color:#2a3542; }
+  html.night-mode .leaflet-control-attribution { background:rgba(24,29,36,.85) !important; color:var(--muted); }
+  html.night-mode .leaflet-control-attribution a { color:var(--link); }
+  html.night-mode .map-popup h3 { color:#cfe2f3; }
+  html.night-mode ul.area-venues li { background:#181d24; border-color:#3a4654; box-shadow:0 1px 3px rgba(0,0,0,.4); }
+  html.night-mode .icon-settings { background:#181d24; }
+  html.night-mode .icon-settings .is-title { color:#a9cbe8; }
+  html.night-mode .icon-settings select { background:#1b212a; border-color:#46525f; color:var(--ink); }
+  html.night-mode .settings-card { background:#181d24; border-color:var(--line); }
+  html.night-mode .settings-card h2 { color:#a9cbe8; }
+  html.night-mode .settings-panel button.set-btn { background:#1b212a; border-color:#6f93b3; color:#cfe0ef; }
+  html.night-mode .settings-panel button.set-btn:hover { background:#28384a; }
+  html.night-mode .settings-panel button.set-btn.primary { background:#2f4d6b; border-color:#2f4d6b; color:#fff; }
+  html.night-mode .settings-panel button.set-btn.primary:hover { background:#3a5f82; border-color:#3a5f82; }
+  html.night-mode .settings-panel button.set-btn.gsync-toggle.on { background:#1f6b40; border-color:#2c8a55; color:#fff; }
+  html.night-mode .settings-panel button.set-btn.night-toggle.on { background:#3a5f82; border-color:#6f93b3; color:#fff; }
+  html.night-mode .settings-panel textarea { background:#141920; border-color:#46525f; color:var(--ink); }
+  html.night-mode .settings-panel textarea[readonly] { background:#1b212a; }
+  html.night-mode .set-msg.error { color:#ff8a80; }
+  html.night-mode .set-msg.ok { color:#7fd6a0; }
+  html.night-mode .import-confirm { background:#2e2814; border-color:#b98a1e; }
+  html.night-mode .name-settings input[type="text"], html.night-mode .name-settings input[type="password"] { background:#141920; border-color:#46525f; color:var(--ink); }
+  html.night-mode .name-settings button { background:#243444; border-color:#46596c; color:#cfe0ef; }
+  html.night-mode .name-settings button:hover { background:#2c4054; }
+  html.night-mode .user-greeting { color:#a9cbe8; }
+  html.night-mode #name-save { background:#2f4d6b; border-color:#2f4d6b; color:#fff; }
+  html.night-mode #name-save:hover { background:#3a5f82; }
+  html.night-mode .save-modal-box { background:#1b212a; border-color:#3a4654; }
+  html.night-mode .save-modal-box p { color:#cfe2f3; }
+  html.night-mode #save-yes { background:#2f4d6b; border-color:#2f4d6b; color:#fff; }
+  html.night-mode #save-yes:hover { background:#3a5f82; }
+  html.night-mode #save-no { background:#24303c; border-color:#46596c; color:#cfe0ef; }
+  html.night-mode #save-no:hover { background:#2c3a49; }
+  html.night-mode .lb-drive { background:#e6e2d9; color:#14293d; }
 </style>
 <script>
 /* Icon size: apply saved size before the gallery renders (localStorage "iconSize", then cookie, default 64). */
@@ -1046,13 +1146,25 @@ svg.leaflet-image-layer.leaflet-interactive path {
   document.documentElement.style.setProperty("--thumb-size", v + "px");
 })();
 </script>
+<script>
+/* Night Mode: apply saved preference before the page paints (localStorage "night_mode", then cookie, default off). */
+(function () {
+  var v = null;
+  try { var s = localStorage.getItem("night_mode"); if (s === "1" || s === "0") v = s; } catch (e) {}
+  if (v === null) {
+    try { var m = /(?:^|;\s*)night_mode=([^;]*)/.exec(document.cookie || ""); var c = m ? decodeURIComponent(m[1]).trim() : ""; if (c === "1" || c === "0") v = c; } catch (e) {}
+  }
+  window.__nightMode = v === "1";
+  if (window.__nightMode) document.documentElement.classList.add("night-mode");
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
-  <p class="back"><a href="index.html">&larr; Sarasota Events</a></p>
+  <span class="top-emoji" aria-hidden="true">&#x1F642;</span>
+  <p class="user-greeting" id="user-greeting" hidden></p>
   <header>
     <h1>Sarasota Over 50 Meetup Social Group Event Photos</h1>
-    <p class="user-greeting" id="user-greeting" hidden></p>
     <p class="disclaimer">These photos are for the group's benefit.<br>No commercial use is allowed.</p>
     <p class="usage-note"><a href="#usage-info">Usage info at bottom of page</a></p>
   </header>
@@ -1089,19 +1201,29 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <div class="name-settings">
         <label for="user-first">First name<input type="text" id="user-first" autocomplete="given-name" placeholder="First"></label>
         <label for="user-last">Last name<input type="text" id="user-last" autocomplete="family-name" placeholder="Last"></label>
+        <label for="user-pin" class="pin-label">6-digit PIN<span class="pin-wrap"><input type="password" id="user-pin" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6-digit PIN" pattern="[0-9]*"><button type="button" id="pin-show" aria-pressed="false" aria-controls="user-pin">Show</button></span></label>
         <button type="button" id="name-save">Save</button>
         <button type="button" id="name-clear">Clear</button>
       </div>
       <p class="set-msg" id="name-msg" role="status" aria-live="polite"></p>
+      <p class="pin-help" id="pin-help">6-digit PIN protects your global sync so others can't overwrite your lists.</p>
+      <p class="set-msg" id="pin-msg" role="status" aria-live="polite"></p>
     </div>
     <div class="settings-card" id="gsync-card">
       <h2>Global Sync (Favorites &amp; Me)</h2>
-      <p>Off by default: Favorites and Me are saved only on this device. Turn Global Sync on to share your Favorites and Me lists with your other devices, matched by the first and last name above. Your local lists stay saved on this device as a backup and come back when you turn Global Sync off.</p>
+      <p>Off by default: Favorites and Me are saved only on this device. Turn Global Sync on to share your Favorites and Me lists with your other devices, matched by the first and last name and 6-digit PIN above. Your local lists stay saved on this device as a backup and come back when you turn Global Sync off.</p>
       <div class="gsync-row">
         <button type="button" class="set-btn gsync-toggle" id="gsync-toggle" aria-pressed="false">Global Sync: Off</button>
         <button type="button" class="set-btn" id="gsync-now" hidden>Sync Now</button>
       </div>
       <p class="set-msg" id="gsync-status" role="status" aria-live="polite">Local only (default)</p>
+    </div>
+    <div class="settings-card" id="display-card">
+      <h2>Display</h2>
+      <div class="night-row">
+        <button type="button" class="set-btn night-toggle" id="night-toggle" aria-pressed="false">Night Mode: Off</button>
+        <span class="is-note">Saved on this device.</span>
+      </div>
     </div>
     <div class="settings-card">
       <h2>Icon size</h2>
@@ -1110,7 +1232,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <span class="is-note">Saved on this device.</span>
       </div>
     </div>
-    <div class="settings-card">
+    <div class="settings-card" id="export-card" hidden style="display:none">
       <h2>Export Favorites and Me</h2>
       <p>Export saves a copy of your Favorites or Me list as text you can copy and keep, or paste into Import on another device or browser. The photo IDs are scrambled so the text stays compact.</p>
       <div class="settings-row">
@@ -1124,7 +1246,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       </div>
       <p class="set-msg" id="export-msg" role="status" aria-live="polite"></p>
     </div>
-    <div class="settings-card">
+    <div class="settings-card" id="import-card" hidden style="display:none">
       <h2>Import Favorites and Me</h2>
       <p>Paste exported text below and click Import. You will be asked before your current list is overwritten.</p>
       <label class="ta-label" for="import-in">Exported text</label>
@@ -26667,7 +26789,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   // ---------- Favorites / Me marks (localStorage keys "favorites" and "me") ----------
   var MARK_GLYPH = { favorites: { on: "\u2665", off: "\u2661" }, me: { on: "\u2605", off: "\u2606" } };
   // Global Sync state (must exist before the Favorites / Me lists are first read)
-  var gsync = { on: false, busy: false, seq: 0, timer: null, dirty: false, saving: false, again: false, name: "" };
+  var gsync = { on: false, busy: false, seq: 0, timer: null, dirty: false, saving: false, again: false, name: "", pin: "" };
   function markKey(kind) { return gsync.on ? "global_" + kind : kind; }
 
   function readMarkList(kind) {
@@ -26948,6 +27070,30 @@ svg.leaflet-image-layer.leaflet-interactive path {
   document.getElementById("icon-size").addEventListener("change", function (e) { applyIconSize(e.target.value, true); });
 
 
+  // ---------- Night Mode (Settings > Display) ----------
+  function renderNightToggle(on) {
+    var b = document.getElementById("night-toggle");
+    if (!b) return;
+    b.textContent = on ? "Night Mode: On" : "Night Mode: Off";
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.classList.toggle("on", !!on);
+  }
+  function applyNightMode(on, save) {
+    on = !!on;
+    document.documentElement.classList.toggle("night-mode", on);
+    window.__nightMode = on;
+    renderNightToggle(on);
+    if (save) {
+      try { localStorage.setItem("night_mode", on ? "1" : "0"); } catch (e) {}
+      try { document.cookie = "night_mode=" + (on ? "1" : "0") + "; max-age=31536000; path=/; SameSite=Lax"; } catch (e) {}
+    }
+  }
+  applyNightMode(document.documentElement.classList.contains("night-mode"), false);
+  (function () {
+    var b = document.getElementById("night-toggle");
+    if (b) b.addEventListener("click", function () { applyNightMode(!document.documentElement.classList.contains("night-mode"), true); });
+  })();
+
   // ---------- Settings tab: export / import Favorites and Me ----------
   // Simple deterministic reversible substitution cipher over A-Za-z0-9_-, (rotation by 11).
   var CIPHER_ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-,";
@@ -27070,20 +27216,67 @@ svg.leaflet-image-layer.leaflet-interactive path {
   document.getElementById("import-in").addEventListener("input", function () { hideImportConfirm(); setMsg("import-msg", "", ""); });
 
 
-  // ---------- Global Sync (Favorites & Me), per-device opt-in ----------
+  // ---------- Global Sync (Favorites & Me), per-device opt-in, protected by a 6-digit PIN ----------
   // When Global Sync is ON, the active lists live in localStorage "global_favorites" / "global_me";
   // "favorites" / "me" stay untouched as this device's local backup.
-  var GSYNC_FLAG = "global_sync_enabled", GSYNC_NAME_KEY = "global_sync_name";
+  // The 6-digit PIN is saved on this device in localStorage "user_sync_pin" (cookie fallback) and is
+  // sent with every load/save so someone else using the same name cannot read or overwrite the lists.
+  var GSYNC_FLAG = "global_sync_enabled", GSYNC_NAME_KEY = "global_sync_name", GSYNC_PIN_KEY = "user_sync_pin";
   function gsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function gsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function gsRemove(k) { try { localStorage.removeItem(k); } catch (e) {} }
   function gsUrl() { return atob("aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J6a015el9tRHV0dzFlYVpmVXd4SVRPRjd3dFZFalY5R1ZfQWUxYUlGdHozSjAwZjhXRmdBN0lvdC1sSVFUVHJHNC9leGVj"); }
   function gsFullName() { var u = loadUserName(); return (u.first + " " + u.last).trim(); }
   function gsNormName(n) { return String(n || "").trim().toLowerCase().replace(/\s+/g, " "); }
-  function gsChecksum(name) {
-    var s = gsNormName(name), h = 0x811c9dc5;
+  function gsChecksum(name, pin) {
+    var s = gsNormName(name) + "|" + String(pin == null ? "" : pin).trim(), h = 0x811c9dc5;
     for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
     return ("0000000" + (h >>> 0).toString(16)).slice(-8);
+  }
+  function gsValidPin(p) { return /^\d{6}$/.test(String(p == null ? "" : p).trim()); }
+  function gsLoadPin() {
+    var p = String(gsGet(GSYNC_PIN_KEY) || "").trim();
+    if (!gsValidPin(p)) p = readCookieVal(GSYNC_PIN_KEY);
+    return gsValidPin(p) ? p : "";
+  }
+  function gsSavePin(p) {
+    p = gsValidPin(p) ? String(p).trim() : "";
+    if (p) gsSet(GSYNC_PIN_KEY, p); else gsRemove(GSYNC_PIN_KEY);
+    writeCookieVal(GSYNC_PIN_KEY, p);
+    var el = document.getElementById("user-pin");
+    if (el && el.value !== p) el.value = p;
+  }
+  function gsPinMsg(text, kind) {
+    var m = document.getElementById("pin-msg");
+    if (m) { m.textContent = text || ""; m.className = "set-msg" + (kind ? " " + kind : ""); }
+  }
+  // Returns the saved 6-digit PIN, or asks for one with a prompt and saves it locally.
+  function requestSyncPin(reasonText) {
+    var saved = gsLoadPin();
+    if (saved) return saved;
+    var msg = reasonText || "Enter your 6-digit PIN for Global Sync (numbers only):";
+    for (var attempt = 0; attempt < 2; attempt++) {
+      var ans = window.prompt(attempt === 0 ? msg : "PIN must be exactly 6 digits. " + msg, "");
+      if (ans === null) return ""; // canceled
+      ans = String(ans).replace(/\D/g, "");
+      if (gsValidPin(ans)) {
+        gsSavePin(ans);
+        gsPinMsg("", "");
+        return ans;
+      }
+    }
+    gsPinMsg("PIN must be exactly 6 digits.", "error");
+    return "";
+  }
+  function ensureSyncPin() { return requestSyncPin(); }
+  // Before turning sync on: use the saved PIN, else a valid PIN typed in #user-pin, else prompt.
+  function gsPinForSync() {
+    var saved = gsLoadPin();
+    if (saved) return saved;
+    var el = document.getElementById("user-pin");
+    var typed = el ? String(el.value || "").trim() : "";
+    if (gsValidPin(typed)) { gsSavePin(typed); gsPinMsg("", ""); return typed; }
+    return requestSyncPin();
   }
   function gsParseList(raw) {
     var set = new Set();
@@ -27138,31 +27331,52 @@ svg.leaflet-image-layer.leaflet-interactive path {
     if (err && err.message) return err.message;
     return "could not reach the sync service";
   }
-  function gsEnableFlag(name) {
-    gsync.on = true; gsync.name = gsNormName(name);
+  function gsLoadPayload(full, pin) { return { action: "load", name: full, checksum: gsChecksum(full, pin), pin: pin }; }
+  function gsMismatchText(full) { return "Incorrect PIN for " + full + " \u2014 global lists were not loaded or overwritten."; }
+  function gsEnableFlag(name, pin) {
+    gsync.on = true; gsync.name = gsNormName(name); gsync.pin = pin;
     gsSet(GSYNC_FLAG, "1"); gsSet(GSYNC_NAME_KEY, gsync.name);
   }
   function gsDisable(statusText, kind) {
     gsync.seq++;
     if (gsync.timer) { clearTimeout(gsync.timer); gsync.timer = null; }
-    gsync.dirty = false; gsync.busy = false;
+    gsync.dirty = false; gsync.busy = false; gsync.again = false;
     gsync.on = false;
     gsSet(GSYNC_FLAG, "0"); gsRemove(GSYNC_NAME_KEY);
     gsRefreshMarks();
     gsUpdateControls();
     gsStatus(statusText, kind);
   }
+  // Legacy global file created before PINs existed: write the PIN back so it is protected from now on.
+  function gsAttachPin(d, full, pin) {
+    if (!d || !d.needsPinSave) return;
+    var seq = gsync.seq;
+    var fav = Array.from(gsParseList(d.favorites)).join(","), me = Array.from(gsParseList(d.me)).join(",");
+    gsRequest({ action: "save", name: full, checksum: gsChecksum(full, pin), pin: pin, favorites: fav, me: me }).then(function (r) {
+      if (seq !== gsync.seq || !gsync.on) return;
+      if (!r.ok && r.pinMismatch) { gsDisable("Incorrect PIN \u2014 global lists were not overwritten.", "error"); return; }
+      if (!r.ok) gsStatus("Sync error: " + gsErrText(null, r), "error");
+    }, function () {});
+  }
   function gsTurnOn() {
     var full = gsFullName();
     if (!gsNormName(full)) { gsStatus("Enter your first or last name above before turning on Global Sync.", "error"); return; }
     if (gsync.busy) return;
+    var pin = gsPinForSync();
+    if (!gsValidPin(pin)) { gsStatus("A 6-digit PIN is required for Global Sync.", "error"); return; }
     gsync.busy = true; gsUpdateControls();
     gsStatus("Checking global...", "");
     var seq = ++gsync.seq;
-    gsRequest({ action: "load", name: full, checksum: gsChecksum(full) }).then(function (d) {
+    gsRequest(gsLoadPayload(full, pin)).then(function (d) {
       if (seq !== gsync.seq) return;
       gsync.busy = false;
-      if (!d.ok) { gsUpdateControls(); gsStatus("Sync error: " + gsErrText(null, d), "error"); return; }
+      if (!d.ok) {
+        gsUpdateControls();
+        if (d.pinMismatch) gsStatus(gsMismatchText(full), "error");
+        else if (d.pinRequired) gsStatus("A 6-digit PIN is required for Global Sync.", "error");
+        else gsStatus("Sync error: " + gsErrText(null, d), "error");
+        return;
+      }
       if (d.found) {
         var rf = gsParseList(d.favorites), rm = gsParseList(d.me);
         var lf = readMarkList("favorites"), lm = readMarkList("me");
@@ -27173,17 +27387,18 @@ svg.leaflet-image-layer.leaflet-interactive path {
         }
         gsSet("global_favorites", Array.from(rf).join(","));
         gsSet("global_me", Array.from(rm).join(","));
-        gsEnableFlag(full);
+        gsEnableFlag(full, pin);
         gsRefreshMarks();
         gsUpdateControls();
         gsStatus("Synced from global (" + gsCounts() + ")", "ok");
+        gsAttachPin(d, full, pin);
       } else {
         var create = window.confirm("No global Favorites & Me found for " + full + ". Do you want to use your local lists as the new global?");
         if (!create) { gsUpdateControls(); gsStatus("Global Sync canceled \u2014 staying on local lists.", ""); return; }
         var a = gsGet("favorites"), b = gsGet("me");
         if (a == null) gsRemove("global_favorites"); else gsSet("global_favorites", a);
         if (b == null) gsRemove("global_me"); else gsSet("global_me", b);
-        gsEnableFlag(full);
+        gsEnableFlag(full, pin);
         gsRefreshMarks();
         gsUpdateControls();
         gsSave("created");
@@ -27199,13 +27414,19 @@ svg.leaflet-image-layer.leaflet-interactive path {
     if (gsync.saving) { gsync.again = true; return Promise.resolve(); }
     var full = gsFullName();
     if (gsNormName(full) !== gsync.name) { gsNameChanged(); return Promise.resolve(); }
+    var pin = gsLoadPin();
+    if (!gsValidPin(pin) || (gsync.pin && pin !== gsync.pin)) { gsPinChanged(); return Promise.resolve(); }
     gsync.saving = true; gsync.dirty = false;
     gsStatus("Saving to global...", "");
     var seq = gsync.seq;
     var fav = Array.from(marks.favorites).join(","), me = Array.from(marks.me).join(",");
-    return gsRequest({ action: "save", name: full, checksum: gsChecksum(full), favorites: fav, me: me }).then(function (d) {
+    return gsRequest({ action: "save", name: full, checksum: gsChecksum(full, pin), pin: pin, favorites: fav, me: me }).then(function (d) {
       gsync.saving = false;
       if (seq !== gsync.seq || !gsync.on) return;
+      if (!d.ok && d.pinMismatch) {
+        gsDisable("Incorrect PIN \u2014 global lists were not overwritten.", "error");
+        return;
+      }
       if (!d.ok) { gsync.dirty = true; gsStatus("Sync error: " + gsErrText(null, d), "error"); }
       else if (manual === "created") gsStatus("Created new global lists from local (" + gsCounts() + ")", "ok");
       else gsStatus("Saved to global at " + gsTime(), "ok");
@@ -27226,18 +27447,29 @@ svg.leaflet-image-layer.leaflet-interactive path {
   }
   function gsSyncNow() {
     if (!gsync.on || gsync.busy) return;
-    if (gsync.timer) { clearTimeout(gsync.timer); gsync.timer = null; }
-    if (gsync.dirty || gsync.saving) { gsSave(true); return; }
     var full = gsFullName();
     if (gsNormName(full) !== gsync.name) { gsNameChanged(); return; }
+    var pin = gsLoadPin();
+    if (!gsValidPin(pin)) {
+      pin = requestSyncPin();
+      if (!gsValidPin(pin)) { gsDisable("6-digit PIN required for Global Sync \u2014 using local lists.", ""); return; }
+      gsync.pin = pin;
+    }
+    if (gsync.pin && pin !== gsync.pin) { gsPinChanged(); return; }
+    if (gsync.timer) { clearTimeout(gsync.timer); gsync.timer = null; }
+    if (gsync.dirty || gsync.saving) { gsSave(true); return; }
     gsync.busy = true; gsUpdateControls();
     gsStatus("Checking global...", "");
     var seq = ++gsync.seq;
-    gsRequest({ action: "load", name: full, checksum: gsChecksum(full) }).then(function (d) {
+    gsRequest(gsLoadPayload(full, pin)).then(function (d) {
       if (seq !== gsync.seq || !gsync.on) return;
       gsync.busy = false; gsUpdateControls();
-      if (!d.ok) { gsStatus("Sync error: " + gsErrText(null, d), "error"); return; }
+      if (!d.ok) {
+        if (d.pinMismatch) { gsDisable(gsMismatchText(full), "error"); return; }
+        gsStatus("Sync error: " + gsErrText(null, d), "error"); return;
+      }
       if (!d.found) { gsSave(true); return; }
+      if (gsync.dirty || gsync.saving || gsync.timer) return;
       var rf = gsParseList(d.favorites), rm = gsParseList(d.me);
       if (!gsSameSet(rf, marks.favorites) || !gsSameSet(rm, marks.me)) {
         marks.favorites = rf; marks.me = rm;
@@ -27245,6 +27477,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         gsRefreshMarks();
       }
       gsStatus("Synced from global (" + gsCounts() + ")", "ok");
+      gsAttachPin(d, full, pin);
     }, function (err) {
       if (seq !== gsync.seq) return;
       gsync.busy = false; gsUpdateControls();
@@ -27253,11 +27486,17 @@ svg.leaflet-image-layer.leaflet-interactive path {
   }
   function gsBackgroundLoad() {
     var full = gsFullName(), seq = ++gsync.seq;
-    gsRequest({ action: "load", name: full, checksum: gsChecksum(full) }).then(function (d) {
+    var pin = gsLoadPin();
+    if (!gsValidPin(pin)) { gsDisable("6-digit PIN required for Global Sync \u2014 using local lists.", ""); return; }
+    gsync.pin = pin;
+    gsRequest(gsLoadPayload(full, pin)).then(function (d) {
       if (seq !== gsync.seq || !gsync.on) return;
-      if (!d.ok) { gsStatus("Sync error: " + gsErrText(null, d), "error"); return; }
+      if (!d.ok) {
+        if (d.pinMismatch) { gsDisable(gsMismatchText(full), "error"); return; }
+        gsStatus("Sync error: " + gsErrText(null, d), "error"); return;
+      }
       if (!d.found) { gsStatus("No global file found for " + full + " yet \u2014 your next change (or Sync Now) will create one.", ""); return; }
-      if (gsync.dirty || gsync.saving || gsync.timer) return; // keep unsaved local changes
+      if (gsync.dirty || gsync.saving || gsync.timer) { gsAttachPin(d, full, pin); return; } // keep unsaved local changes
       var rf = gsParseList(d.favorites), rm = gsParseList(d.me);
       if (!gsSameSet(rf, marks.favorites) || !gsSameSet(rm, marks.me)) {
         marks.favorites = rf; marks.me = rm;
@@ -27265,6 +27504,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         gsRefreshMarks();
       }
       gsStatus("Synced from global (" + gsCounts() + ")", "ok");
+      gsAttachPin(d, full, pin);
     }, function (err) {
       if (seq !== gsync.seq || !gsync.on) return;
       gsStatus("Sync error: " + gsErrText(err), "error");
@@ -27276,7 +27516,62 @@ svg.leaflet-image-layer.leaflet-interactive path {
     if (cur === gsync.name) return;
     gsDisable("Your name changed, so Global Sync was turned off and your local lists were restored. Turn Global Sync on again to sync the new name.", "");
   }
+  function gsPinChanged() {
+    if (!gsync.on) return;
+    gsDisable("Your PIN changed, so Global Sync was turned off and your local lists were restored. Turn Global Sync on again to verify your new PIN.", "");
+  }
+  // Commit the PIN typed in Settings (#user-pin). Called on blur / Save / Clear.
+  function gsCommitPinField() {
+    var el = document.getElementById("user-pin");
+    if (!el) return;
+    var raw = String(el.value || "").trim();
+    var prev = gsLoadPin();
+    if (raw && !gsValidPin(raw)) {
+      gsPinMsg("PIN must be exactly 6 digits.", "error");
+      return; // do not save an invalid PIN
+    }
+    var v = raw;
+    if (v && !gsValidPin(v)) {
+      gsPinMsg("PIN must be exactly 6 digits.", "error");
+      return; // do not save an invalid PIN
+    }
+    gsPinMsg("", "");
+    if (v === prev) return;
+    gsSavePin(v);
+    if (gsync.on && v !== gsync.pin) gsPinChanged();
+  }
   (function initGlobalSync() {
+    var pinEl = document.getElementById("user-pin");
+    if (pinEl) pinEl.value = gsLoadPin();
+    var showBtn = document.getElementById("pin-show");
+    if (showBtn && pinEl) showBtn.addEventListener("click", function () {
+      var show = pinEl.type === "password";
+      pinEl.type = show ? "text" : "password";
+      showBtn.textContent = show ? "Hide" : "Show";
+      showBtn.setAttribute("aria-pressed", show ? "true" : "false");
+    });
+    if (pinEl) {
+      pinEl.addEventListener("input", function () {
+        var clean = pinEl.value.replace(/\D/g, "").slice(0, 6);
+        if (pinEl.value !== clean) pinEl.value = clean;
+        if (!clean || gsValidPin(clean)) gsPinMsg("", "");
+      });
+      pinEl.addEventListener("blur", gsCommitPinField);
+      pinEl.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); gsCommitPinField(); } });
+    }
+    var sb = document.getElementById("name-save");
+    if (sb) sb.addEventListener("click", function () {
+      gsCommitPinField();
+      var m = document.getElementById("name-msg"), pm = document.getElementById("pin-msg");
+      if (m && pm && pm.textContent && m.textContent === "Saved.") { m.textContent = "Name saved."; }
+    });
+    var cb = document.getElementById("name-clear");
+    if (cb) cb.addEventListener("click", function () {
+      gsSavePin("");
+      gsPinMsg("", "");
+      if (gsync.on) gsDisable("Local only (local lists restored)", "");
+    });
+
     var flag = gsGet(GSYNC_FLAG) === "1";
     var full = gsFullName();
     var savedName = gsGet(GSYNC_NAME_KEY);
@@ -27287,8 +27582,24 @@ svg.leaflet-image-layer.leaflet-interactive path {
       marks.me = readMarkList("me");
       updateMarkBadges();
       gsUpdateControls();
-      gsStatus("Global Sync is on \u2014 checking global...", "");
-      gsBackgroundLoad();
+      if (gsLoadPin()) {
+        gsStatus("Global Sync is on \u2014 checking global...", "");
+        gsBackgroundLoad();
+      } else {
+        // Startup with Global Sync ON but no PIN saved on this device: ask for the PIN once the page is visible.
+        gsStatus("Global Sync is on \u2014 6-digit PIN needed...", "");
+        setTimeout(function () {
+          if (!gsync.on) return;
+          var pin = requestSyncPin();
+          if (!gsync.on) return;
+          if (gsValidPin(pin)) {
+            gsStatus("Global Sync is on \u2014 checking global...", "");
+            gsBackgroundLoad();
+          } else {
+            gsDisable("6-digit PIN required for Global Sync \u2014 using local lists.", "");
+          }
+        }, 0);
+      }
     } else {
       if (flag) { gsSet(GSYNC_FLAG, "0"); gsRemove(GSYNC_NAME_KEY); }
       gsUpdateControls();
