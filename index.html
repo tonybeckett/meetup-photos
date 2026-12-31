@@ -1204,6 +1204,20 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .ss-msg { position:absolute; left:0; right:0; top:45%; text-align:center; color:#ddd; font-size:1rem; pointer-events:none; }
   .ss-msg[hidden] { display:none; }
   body.ss-playing { overflow:hidden; }
+  /* Slideshow: Save to MP4 */
+  .ss-ctl button.ss-save { width:auto; min-width:3.1rem; padding:0 .85rem; border-radius:999px; font-size:.95rem; font-weight:700; }
+  .ss-ctl button.ss-save[hidden] { display:none !important; }
+  .ss-ctl button.ss-save.saving { background:#a3201a; border-color:#ff8a80; }
+  .ss-saving { position:absolute; top:calc(8.2rem + env(safe-area-inset-top, 0px)); left:50%; transform:translateX(-50%); z-index:4; display:flex; align-items:center; gap:.4rem; padding:.3rem .55rem .3rem .6rem; border-radius:999px; background:rgba(0,0,0,.62); color:#fff; font-size:.95rem; font-weight:700; animation:ssBlink 1s ease-in-out infinite; }
+  .ss-saving[hidden] { display:none !important; }
+  .ss-saving-dot { width:.75rem; height:.75rem; border-radius:50%; background:#ff3b30; box-shadow:0 0 6px rgba(255,59,48,.9); }
+  .ss-saving-x { font:inherit; font-size:.85rem; line-height:1; width:1.5rem; height:1.5rem; border-radius:50%; border:1px solid rgba(255,255,255,.6); background:transparent; color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  @keyframes ssBlink { 0%, 100% { opacity:1; } 50% { opacity:.25; } }
+  @media (max-width:600px) { .ss-saving { top:calc(7.6rem + env(safe-area-inset-top, 0px)); } }
+  @media (prefers-reduced-motion: reduce) { .ss-saving { animation:none; } }
+  .ss-save-msg { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:5; max-width:86%; padding:.7rem 1.1rem; border-radius:10px; background:rgba(10,14,20,.88); color:#fff; font-size:1.05rem; text-align:center; pointer-events:none; }
+  .ss-save-msg[hidden] { display:none !important; }
+  .ss-save-msg.err { background:rgba(120,20,16,.92); }
 </style>
 <script>
 /* Icon size: apply saved size before the gallery renders (localStorage "iconSize", then cookie, default 64). */
@@ -26127,7 +26141,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <button type="button" id="ss-prev" aria-label="Previous photo" title="Previous">&#10094;</button>
     <button type="button" id="ss-toggle" aria-label="Pause" title="Pause">&#10074;&#10074;</button>
     <button type="button" id="ss-next" aria-label="Next photo" title="Next">&#10095;</button>
+    <button type="button" class="ss-save" id="ss-save" aria-label="Save slideshow as MP4 video" title="Save as MP4 video" hidden>Save</button>
   </div>
+  <div class="ss-saving" id="ss-saving" hidden role="status" aria-live="polite"><span class="ss-saving-dot" aria-hidden="true"></span><span id="ss-saving-text">Saving&hellip;</span><button type="button" class="ss-saving-x" id="ss-saving-cancel" aria-label="Cancel saving" title="Cancel saving">&#10005;</button></div>
+  <div class="ss-save-msg" id="ss-save-msg" hidden></div>
   <div class="ss-cap" id="ss-cap" aria-live="polite"><span id="ss-cap-text"></span><span class="ss-cap-n" id="ss-cap-n"></span></div>
 </div>
 <script>
@@ -29054,6 +29071,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     }
     function ssClose() {
       if (!ss.open) return;
+      if (rec.active) {
+        if (!window.confirm("The slideshow video is still saving. Close and cancel saving?")) return;
+        ssRecCancel(true);
+      }
       ss.open = false;
       ss.token++;
       ssClearTimer();
@@ -29138,6 +29159,253 @@ svg.leaflet-image-layer.leaflet-interactive path {
       document.addEventListener("keydown", function (e) { if (!prompt.hidden && (e.key === "Escape" || e.key === "Esc")) { e.preventDefault(); hidePrompt(); } });
       try { play.focus({ preventScroll: true }); } catch (e) {}
     })();
+
+    // ---------- Save slideshow as MP4 (only when the browser can record MP4) ----------
+    var rec = { active: false, cancel: false, recorder: null, stream: null, raf: 0, timer: 0, chunks: [], wake: null, msgTimer: 0, canvas: null, ctx: null, list: [], year: "", speed: 3 };
+    var saveBtn = document.getElementById("ss-save");
+    var savingEl = document.getElementById("ss-saving"), savingText = document.getElementById("ss-saving-text");
+    var saveMsgEl = document.getElementById("ss-save-msg");
+    function ssMp4Type() {
+      try {
+        if (!window.MediaRecorder || !window.HTMLCanvasElement || !HTMLCanvasElement.prototype.captureStream || typeof MediaRecorder.isTypeSupported !== "function") return "";
+        var types = ["video/mp4;codecs=avc1.42E01E", "video/mp4;codecs=avc1", "video/mp4"];
+        for (var i = 0; i < types.length; i++) if (MediaRecorder.isTypeSupported(types[i])) return types[i];
+      } catch (e) {}
+      return "";
+    }
+    var SS_MP4_TYPE = ssMp4Type();
+    if (saveBtn) saveBtn.hidden = !SS_MP4_TYPE;
+    function ssSaveMsg(text, isErr, ms) {
+      if (!saveMsgEl) return;
+      if (rec.msgTimer) { clearTimeout(rec.msgTimer); rec.msgTimer = 0; }
+      if (!text) { saveMsgEl.hidden = true; return; }
+      saveMsgEl.textContent = text;
+      saveMsgEl.classList.toggle("err", !!isErr);
+      saveMsgEl.hidden = false;
+      rec.msgTimer = setTimeout(function () { rec.msgTimer = 0; saveMsgEl.hidden = true; }, ms || 3000);
+    }
+    function ssRecWakeAcquire() {
+      try {
+        if (navigator.wakeLock && navigator.wakeLock.request && !rec.wake) {
+          navigator.wakeLock.request("screen").then(function (w) {
+            if (!rec.active) { try { w.release(); } catch (e) {} return; }
+            rec.wake = w;
+            w.addEventListener("release", function () { if (rec.wake === w) rec.wake = null; });
+          }).catch(function () {});
+        }
+      } catch (e) {}
+    }
+    function ssRecWakeRelease() { var w = rec.wake; rec.wake = null; if (w) { try { w.release(); } catch (e) {} } }
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && rec.active) ssRecWakeAcquire(); });
+    function ssRecUrl(id) { return "https://lh3.googleusercontent.com/d/" + encodeURIComponent(id) + "=w1600"; }
+    function ssRecLoad(p) {
+      if (p._recImg) return p._recImg;
+      p._recImg = new Promise(function (resolve) {
+        var im = new Image();
+        im.crossOrigin = "anonymous";
+        im.onload = function () { resolve(im.naturalWidth > 0 ? im : null); };
+        im.onerror = function () { resolve(null); };
+        im.src = ssRecUrl(p.id);
+      });
+      return p._recImg;
+    }
+    function ssRecDrawPhoto(ctx, img, alpha) {
+      if (!img || alpha <= 0) return;
+      var cw = 1280, ch = 720;
+      var s = Math.min(cw / img.naturalWidth, ch / img.naturalHeight);
+      var w = img.naturalWidth * s, h = img.naturalHeight * s;
+      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+      ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+      ctx.globalAlpha = 1;
+    }
+    function ssRecCaption(ctx, p, alpha) {
+      if (!p || alpha <= 0) return;
+      var cw = 1280;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+      var g = ctx.createLinearGradient(0, 0, 0, 190);
+      g.addColorStop(0, "rgba(0,0,0,.78)"); g.addColorStop(0.65, "rgba(0,0,0,.45)"); g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, cw, 190);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      ctx.fillStyle = "#fff";
+      ctx.shadowColor = "rgba(0,0,0,.9)"; ctx.shadowBlur = 6; ctx.shadowOffsetY = 2;
+      var y = 18;
+      if (p.venue) {
+        ctx.font = "650 44px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+        ctx.fillText(p.venue, cw / 2, y, cw - 160);
+        y += 56;
+      }
+      ctx.font = "600 37px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+      ctx.fillText(fmtDate(p.date), cw / 2, y, cw - 160);
+      ctx.restore();
+    }
+    function ssRecFrame(prev, prevImg, cur, curImg, fade) {
+      var ctx = rec.ctx;
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, 1280, 720);
+      if (prev && fade < 1) { ssRecDrawPhoto(ctx, prevImg, 1); ssRecCaption(ctx, prev, 1); }
+      ssRecDrawPhoto(ctx, curImg, fade);
+      ssRecCaption(ctx, cur, fade);
+    }
+    function ssRecProgress(i, n) {
+      if (savingText) savingText.textContent = "Saving\u2026 " + ssFmt(Math.min(i + 1, n)) + " / " + ssFmt(n);
+    }
+    function ssRecStopStream() {
+      if (rec.stream) { try { rec.stream.getTracks().forEach(function (tr) { tr.stop(); }); } catch (e) {} rec.stream = null; }
+    }
+    function ssRecFinishUi() {
+      rec.active = false;
+      if (rec.raf) { cancelAnimationFrame(rec.raf); rec.raf = 0; }
+      if (rec.timer) { clearInterval(rec.timer); rec.timer = 0; }
+      ssRecStopStream();
+      ssRecWakeRelease();
+      if (savingEl) savingEl.hidden = true;
+      if (saveBtn) { saveBtn.textContent = "Save"; saveBtn.classList.remove("saving"); saveBtn.setAttribute("aria-label", "Save slideshow as MP4 video"); saveBtn.title = "Save as MP4 video"; }
+      if (!ss.playing && ss.open) ssWakeRelease();
+    }
+    function ssRecFileName() {
+      var y = rec.year === "all" ? "All" : String(rec.year || "").replace(/[^0-9A-Za-z]/g, "");
+      var d = new Date();
+      var ds = d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+      return "Over50_Slideshow_" + (y || "All") + "_" + ds + ".mp4";
+    }
+    function ssRecDownload(blob) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = ssRecFileName();
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { try { document.body.removeChild(a); } catch (e) {} URL.revokeObjectURL(url); }, 4000);
+      return a.download;
+    }
+    function ssRecCancel(silent) {
+      if (!rec.active) return;
+      rec.cancel = true;
+      var r = rec.recorder;
+      rec.recorder = null;
+      try { if (r && r.state !== "inactive") r.stop(); } catch (e) {}
+      rec.chunks = [];
+      ssRecFinishUi();
+      if (!silent) ssSaveMsg("Saving canceled.", false, 2500);
+    }
+    function ssRecWait(promise, ms) {
+      return new Promise(function (resolve) {
+        var done = false;
+        var to = setTimeout(function () { if (!done) { done = true; resolve(null); } }, ms);
+        promise.then(function (v) { if (!done) { done = true; clearTimeout(to); resolve(v); } }, function () { if (!done) { done = true; clearTimeout(to); resolve(null); } });
+      });
+    }
+    async function ssRecRun() {
+      var list = rec.list, n = list.length;
+      var speedMs = rec.speed * 1000, fadeMs = 800;
+      // Load slides in order, skipping failures; returns {p, img, idx} or null at end.
+      var loadedCount = 0;
+      async function nextGood(from) {
+        for (var j = from; j < n; j++) {
+          if (rec.cancel) return null;
+          if (j + 1 < n) ssRecLoad(list[j + 1]);
+          if (j + 2 < n) ssRecLoad(list[j + 2]);
+          var img = await ssRecWait(ssRecLoad(list[j]), 20000);
+          if (img) return { p: list[j], img: img, idx: j };
+        }
+        return null;
+      }
+      try {
+        var cur = await nextGood(0);
+        if (rec.cancel) return;
+        if (!cur) throw new Error("No photos could be loaded for the video.");
+        rec.canvas = document.createElement("canvas");
+        rec.canvas.width = 1280; rec.canvas.height = 720;
+        rec.ctx = rec.canvas.getContext("2d");
+        ssRecFrame(null, null, cur.p, cur.img, 1);
+        rec.stream = rec.canvas.captureStream(30);
+        rec.chunks = [];
+        var opts = { mimeType: SS_MP4_TYPE, videoBitsPerSecond: 5000000 };
+        var mr;
+        try { mr = new MediaRecorder(rec.stream, opts); } catch (e) { mr = new MediaRecorder(rec.stream, { mimeType: SS_MP4_TYPE }); }
+        rec.recorder = mr;
+        mr.ondataavailable = function (e) { if (e.data && e.data.size) rec.chunks.push(e.data); };
+        var stopped = new Promise(function (resolve, reject) { mr.onstop = function () { resolve(); }; mr.onerror = function (e) { reject(e && e.error ? e.error : new Error("Recording failed")); }; });
+        mr.start(500);
+        ssRecProgress(cur.idx, n);
+        var prev = null, prevImg = null;
+        while (cur && !rec.cancel) {
+          var isLast = cur.idx >= n - 1;
+          var start = performance.now();
+          var nextP = null;
+          // Draw until this slide's time is up.
+          await new Promise(function (resolve) {
+            var done = false;
+            function tick() {
+              if (done) return;
+              if (rec.cancel) { done = true; resolve(); return; }
+              var el = performance.now() - start;
+              var fade = prev ? Math.min(1, el / fadeMs) : 1;
+              ssRecFrame(prev ? prev.p : null, prevImg, cur.p, cur.img, fade);
+              if (el >= speedMs) { done = true; resolve(); return; }
+            }
+            function loop() { if (done) return; tick(); if (!done) rec.raf = requestAnimationFrame(loop); }
+            rec.raf = requestAnimationFrame(loop);
+            rec.timer = setInterval(tick, 33);
+          });
+          if (rec.timer) { clearInterval(rec.timer); rec.timer = 0; }
+          if (rec.cancel) break;
+          if (isLast) break;
+          nextP = await nextGood(cur.idx + 1);
+          if (rec.cancel) break;
+          if (!nextP) break;
+          prev = cur; prevImg = cur.img;
+          cur = nextP;
+          ssRecProgress(cur.idx, n);
+        }
+        if (rec.cancel) return;
+        // brief hold of final frame already included; stop recorder
+        var r = rec.recorder;
+        try { if (r && r.state !== "inactive") r.stop(); } catch (e) {}
+        await stopped;
+        if (rec.cancel) return;
+        var blob = new Blob(rec.chunks, { type: "video/mp4" });
+        rec.chunks = [];
+        if (!blob.size) throw new Error("The video came out empty.");
+        var name = ssRecDownload(blob);
+        ssRecFinishUi();
+        ssSaveMsg("Saved " + name, false, 4000);
+      } catch (err) {
+        if (rec.cancel) return;
+        try { if (rec.recorder && rec.recorder.state !== "inactive") rec.recorder.stop(); } catch (e) {}
+        rec.recorder = null;
+        ssRecFinishUi();
+        ssSaveMsg("Could not save the video. " + (err && err.message ? err.message : ""), true, 6000);
+      }
+    }
+    function ssRecStart() {
+      if (rec.active || !SS_MP4_TYPE || !ss.list.length) return;
+      var list = ss.list.map(function (p) { return { id: p.id, date: p.date, venue: p.venue, name: p.name }; });
+      var speed = ssSpeedSec();
+      var secs = list.length * speed;
+      var est = ssFmtTime(secs);
+      if (!window.confirm("Save this slideshow as an MP4 video? It records in real time, about " + est + ". Keep this screen open.")) return;
+      rec.active = true; rec.cancel = false; rec.list = list; rec.year = ss.year; rec.speed = speed;
+      if (ss.playing) ssSetPlaying(false);
+      if (saveBtn) { saveBtn.textContent = "Cancel"; saveBtn.classList.add("saving"); saveBtn.setAttribute("aria-label", "Cancel saving"); saveBtn.title = "Cancel saving"; }
+      if (savingEl) savingEl.hidden = false;
+      ssRecProgress(0, list.length);
+      ssWakeUi();
+      ssRecWakeAcquire();
+      ssRecRun();
+    }
+    if (saveBtn) saveBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (rec.active) ssRecCancel(false); else ssRecStart();
+      ssWakeUi();
+    });
+    var savingCancel = document.getElementById("ss-saving-cancel");
+    if (savingCancel) savingCancel.addEventListener("click", function (e) { e.stopPropagation(); ssRecCancel(false); });
 
     panel.querySelectorAll(".ss-play").forEach(function (b) {
       b.addEventListener("click", function () { ssOpen(b.getAttribute("data-ss-year")); });
